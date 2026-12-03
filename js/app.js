@@ -101,7 +101,7 @@ function shell(content, active) {
     return '<a class="tab' + (k === '' ? ' tab-home' : '') + (active === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>';
   }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(active) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>المزيد</span></a>';
   return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Finishes</b><small>نيلو للتشطيبات</small></div></div><nav>' + searchLink + navGrouped(active, 'nav-item') + '</nav>' +
-    '<div class="side-foot">من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside>' +
+    '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-freelance/" target="_blank" rel="noopener">انتقل إلى Nilo Freelance</a><br>من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside>' +
     '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Finishes</b></div><span class="grow"></span>' +
     '<a class="iconbtn" href="#/search" aria-label="بحث">' + icon('search') + '</a>' +
     '<button type="button" class="iconbtn" data-act="menu" aria-label="القائمة">' + icon('menu') + '</button></header>' +
@@ -112,7 +112,7 @@ function shell(content, active) {
     '<button type="button" class="iconbtn" data-act="menu-close" aria-label="إغلاق">×</button></div>' +
     '<a class="dsearch" href="#/search">' + icon('search') + '<span>ابحث في المكتبة والأدوات والمشاريع</span></a>' +
     '<nav>' + navGrouped(active, 'd-item') + '</nav>' +
-    '<div class="side-foot">من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside></div></div>';
+    '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-freelance/" target="_blank" rel="noopener">انتقل إلى Nilo Freelance</a><br>من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside></div></div>';
 }
 
 /* ---------- library ---------- */

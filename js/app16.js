@@ -11,7 +11,8 @@ function projPayload(p) {
     v: 1, n: p.name, c: p.client || '', h: p.handover || '',
     t: { min: Math.round(t.min), max: Math.round(t.max) },
     st: p.stages && p.stages.length ? [p.stages.filter(s => s.done).length, p.stages.length] : null,
-    items: p.items.slice(0, 80).map(e => [e.name, e.qtyLabel || '', Math.round(entryTotals(e).min), Math.round(entryTotals(e).max)])
+    items: p.items.slice(0, 80).map(e => [e.name, e.qtyLabel || '', Math.round(entryTotals(e).min), Math.round(entryTotals(e).max)]),
+    log: (p.dayLog || []).slice(-14).map(l => [l.date, l.text, l.pct || 0])
   };
 }
 function viewProjShare(pid) {
@@ -21,7 +22,7 @@ function viewProjShare(pid) {
   const payload = btoa(unescape(encodeURIComponent(JSON.stringify(projPayload(p)))));
   const link = location.origin + location.pathname + '#/proj-shared/' + payload;
   return pg('مشاركة المشروع مع العميل',
-    '<p class="muted">رابط قراءة فقط لعميلك: ملخص «' + esc(p.name) + '» ببنوده وقيمته التقديرية وتقدم مراحله - بدون تحرير وبدون بياناتك الأخرى.</p>' +
+    '<p class="muted">رابط قراءة فقط لعميلك: ملخص «' + esc(p.name) + '» ببنوده وقيمته التقديرية وتقدم مراحله وآخر يومية الموقع - بدون تحرير وبدون بياناتك الأخرى.</p>' +
     '<div class="card"><div class="card-h"><h3>رابط العميل</h3><span class="chip">' + p.items.length + ' بند</span></div>' +
     '<label class="fld"><input id="ps-link" readonly value="' + esc(link) + '" dir="ltr" style="font-size:11px"></label>' +
     '<div class="row wrap">' +
@@ -55,6 +56,8 @@ function viewProjShared(payload) {
     (d.st ? '<div class="stat"><small>تقدم المراحل</small><b>' + d.st[0] + '/' + d.st[1] + '</b><em>مرحلة مكتملة</em></div>' : '') +
     '<div class="stat warn"><small>القيمة التقديرية</small><b>' + money(d.t.min) + ' - ' + money(d.t.max) + '</b><em>تقريبية بأسعار المكتبة</em></div></div></div>' +
     '<div class="card"><div class="card-h"><h3>البنود</h3><span class="chip">' + d.items.length + '</span></div><ul class="list">' + rows + '</ul></div>' +
+    (d.log && d.log.length ? '<div class="card"><div class="card-h"><h3>آخر يومية الموقع</h3><span class="chip">' + d.log.length + '</span></div><ul class="list">' +
+      d.log.map(l => '<li><div class="grow"><b>' + esc(l[0]) + '</b><br><small>' + esc(l[1]) + '</small></div>' + (l[2] ? '<span class="chip">' + l[2] + '%</span>' : '') + '</li>').join('') + '</ul></div>' : '') +
     (d.h ? '<p class="muted">التسليم الابتدائي: ' + esc(d.h) + '</p>' : '') +
     '<p class="muted">ملخص قراءة فقط أُرسل إليك من مقاولك عبر Nilo Finishes - الأدوات والأسعار التفصيلية متاحة في التطبيق.</p>');
 }
