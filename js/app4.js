@@ -15,7 +15,7 @@ const P2_CELL = 26; /* px per grid cell */
 let p2 = null;      /* current plan */
 let p2Tool = 'room';
 let p2Sel = -1;
-let p2Undo = [];
+let p2Undo = [], p2Redo = [];
 let p2Drag = null;
 
 function p2NewPlan(name) {
@@ -39,6 +39,9 @@ function viewPlan2D() {
   return pg('مصمم المخطط 2D',
     '<div class="card">' +
       '<div class="p2-bar">' +
+        '<button class="btn primary sm" id="p2-undo" title="Ctrl+Z">↩ تراجع</button>' +
+        '<button class="btn ghost sm" id="p2-redo" title="Ctrl+Y">إعادة ↪</button>' +
+        '<span class="grow"></span>' +
         '<input id="p2-name" class="input" placeholder="اسم المخطط">' +
         '<select id="p2-plans" class="input"><option value="">+ مخطط جديد</option>' + opts + '</select>' +
         '<select id="p2-scale" class="input">' +
@@ -49,7 +52,6 @@ function viewPlan2D() {
       '<p class="muted" id="p2-hint" style="margin:6px 0 10px">' + P2_TOOLS[0][2] + '</p>' +
       '<div class="p2-wrap"><canvas id="p2-cv"></canvas></div>' +
       '<div class="p2-bar" style="margin-top:10px">' +
-        '<button class="btn ghost sm" id="p2-undo">تراجع</button>' +
         '<button class="btn ghost sm" id="p2-del" disabled>حذف المحدد</button>' +
         '<button class="btn ghost sm" id="p2-clear">مسح الكل</button>' +
         '<span class="grow"></span>' +
@@ -89,13 +91,13 @@ function initPlan2D() {
   storeInit();
   if (!store.plans) store.plans = [];
   p2 = p2NewPlan();
-  p2Sel = -1; p2Tool = 'room'; p2Undo = [];
+  p2Sel = -1; p2Tool = 'room'; p2Undo = []; p2Redo = [];
   $('#p2-name').value = p2.name;
 
   function loadPlan(id) {
     const p = store.plans.find(x => x.id === id);
     p2 = p ? JSON.parse(JSON.stringify(p)) : p2NewPlan();
-    p2Sel = -1; p2Undo = [];
+    p2Sel = -1; p2Undo = []; p2Redo = [];
     $('#p2-name').value = p2.name;
     $('#p2-scale').value = String(p2.cellM);
     draw(); summary();
@@ -104,6 +106,21 @@ function initPlan2D() {
   function pushUndo() {
     p2Undo.push(JSON.stringify(p2.items));
     if (p2Undo.length > 50) p2Undo.shift();
+    p2Redo = [];
+  }
+  function doUndo() {
+    if (!p2Undo.length) { toast('لا يوجد ما يُراجع'); return; }
+    p2Redo.push(JSON.stringify(p2.items));
+    p2.items = JSON.parse(p2Undo.pop());
+    p2Sel = -1; $('#p2-del').disabled = true;
+    draw(); summary();
+  }
+  function doRedo() {
+    if (!p2Redo.length) { toast('لا يوجد ما يُعاد'); return; }
+    p2Undo.push(JSON.stringify(p2.items));
+    p2.items = JSON.parse(p2Redo.pop());
+    p2Sel = -1; $('#p2-del').disabled = true;
+    draw(); summary();
   }
 
   function draw() {
@@ -400,12 +417,15 @@ function initPlan2D() {
     $('#p2-hint').textContent = P2_TOOLS.find(t => t[0] === p2Tool)[2];
     if (p2Tool !== 'select') { p2Sel = -1; $('#p2-del').disabled = true; draw(); }
   });
-  $('#p2-undo').onclick = () => {
-    if (!p2Undo.length) { toast('لا يوجد ما يُراجع'); return; }
-    p2.items = JSON.parse(p2Undo.pop());
-    p2Sel = -1; $('#p2-del').disabled = true;
-    draw(); summary();
+  $('#p2-undo').onclick = doUndo;
+  $('#p2-redo').onclick = doRedo;
+  if (window.__p2key) document.removeEventListener('keydown', window.__p2key);
+  window.__p2key = e => {
+    if (!location.hash.startsWith('#/plan2d')) return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); doUndo(); }
+    else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || e.key === 'Y' || (e.shiftKey && (e.key === 'z' || e.key === 'Z')))) { e.preventDefault(); doRedo(); }
   };
+  document.addEventListener('keydown', window.__p2key);
   $('#p2-del').onclick = () => {
     if (p2Sel < 0) return;
     pushUndo(); p2.items.splice(p2Sel, 1);

@@ -90,6 +90,7 @@ function invoicePDF(q) {
     '<div class="g"><span>ض.ق.م ' + vatRate + '%</span><b>' + money(Math.round(vat)) + '</b></div>' +
     '<div class="g"><span>الإجمالي المستحق</span><b>' + money(Math.round(tot)) + '</b></div></div>' +
     (q.sig ? '<div class="p-note"><b>توقيع العميل:</b><br><img src="' + q.sig + '" style="max-height:70px"></div>' : '') +
+    '<div class="p-note">هذا نموذج فاتورة للطباعة وليس فاتورة أو إيصالًا إلكترونيًا بمنظومة مصلحة الضرائب المصرية؛ المعاملة الضريبية ونسبتها تختلف حسب طبيعة التعامل.</div>' +
     '<div class="p-foot">أُعدّ بواسطة Nilo Finishes · Nilowave Studio</div>' +
     '</div></div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<' + '/script></body></html>');
   w.document.close();

@@ -317,7 +317,7 @@ function viewContractor() {
       '<label class="fld"><span>اسم الشركة / المقاول</span><input id="ct-name" value="' + esc(c.name) + '" placeholder="مثال: شركة النيل للتشطيبات"></label>' +
       '<label class="fld"><span>الهاتف</span><input id="ct-phone" value="' + esc(c.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></label></div>' +
       '<label class="fld"><span>سطر تعريفي (اختياري)</span><input id="ct-tag" value="' + esc(c.tagline) + '" placeholder="تشطيبات على المفتاح بضمان"></label>' +
-      '<div class="two"><label class="fld"><span>نسبة ض.ق.م على الفواتير %</span><input id="ct-vat" type="number" min="0" max="30" inputmode="decimal" value="' + (store.vatRate == null ? 14 : store.vatRate) + '"></label><label class="fld"><span></span><small class="muted" style="margin-top:22px">تُطبق عند إصدار أي فاتورة من السجل.</small></label></div>' +
+      '<div class="two"><label class="fld"><span>نسبة ض.ق.م على الفواتير %</span><input id="ct-vat" type="number" min="0" max="30" inputmode="decimal" value="' + (store.vatRate == null ? 14 : store.vatRate) + '"></label><label class="fld"><span></span><small class="muted" style="margin-top:22px">تُطبق عند إصدار أي فاتورة من السجل. هذا نموذج فاتورة للطباعة وليس فاتورة أو إيصالًا إلكترونيًا بمنظومة مصلحة الضرائب؛ المعاملة الضريبية ونسبتها تختلف حسب طبيعة التعامل.</small></label></div>' +
       '<div class="two"><label class="fld"><span>العنوان (اختياري)</span><input id="ct-addr" value="' + esc(c.address) + '"></label>' +
       '<label class="fld"><span>السجل التجاري / رقم القيد (اختياري)</span><input id="ct-reg" value="' + esc(c.reg) + '"></label></div>' +
       '<div class="fld"><span>الشعار (اختياري)</span><div class="row wrap">' + (c.logo ? '<img class="ct-logo" src="' + c.logo + '" alt="شعار الشركة">' : '') +
@@ -419,9 +419,9 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'installment', 'rental', 'appliances', 'colors']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'installment', 'rental', 'appliances', 'colors']],
   ['أدلة ومراجع', ['labor', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
-  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor']],
+  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'site']],
   ['إلهام', ['styles', 'gallery']]
 ];
 function viewTools() {
@@ -486,6 +486,7 @@ function route3(h) {
   if (h.startsWith('quote-sign/')) { const no = h.slice(11); app.innerHTML = viewQuoteSign(no); initQuoteSign(no); return true; }
   if (h.startsWith('shared/')) { app.innerHTML = viewShared(h.slice(7)); return true; }
   if (h.startsWith('plan-shared/')) { app.innerHTML = viewSharedPlan(h.slice(12)); return true; }
+  if (typeof route6 === 'function' && route6(h)) return true;
   return false;
 }
 function bind3() {

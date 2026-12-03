@@ -328,18 +328,35 @@ function projectTotals(p) {
   p.items.forEach(e => { const t = entryTotals(e); min += t.min; max += t.max; });
   return { min, max };
 }
+let projFilter = 'all';
 function viewProjects() {
-  const list = store.projects.map(p => {
+  if (typeof ensureP6 === 'function') store.projects.forEach(ensureP6);
+  const stName = { active: 'نشط', done: 'مكتمل', archived: 'مؤرشف' };
+  const shown = store.projects.filter(p => projFilter === 'all' || (p.status || 'active') === projFilter);
+  const list = shown.map(p => {
     const t = projectTotals(p);
+    const pr = (typeof siteProgress === 'function') ? siteProgress(p) : { st: 0 };
     return '<a class="card click" href="#/project/' + p.id + '"><div class="linkcard">' + icon('folder') +
-      '<div class="grow"><h3>' + esc(p.name) + '</h3><small>' + p.items.length + ' بند · أُنشئ ' + esc(p.created) + '</small></div>' +
-      '<div style="text-align:end"><b class="gold-t">' + range(t.min, t.max) + '</b><br><small>تقريبي</small></div>' +
+      '<div class="grow"><h3>' + esc(p.name) + (p.client ? ' <small>· ' + esc(p.client) + '</small>' : '') + '</h3>' +
+      '<small>' + p.items.length + ' بند · أُنشئ ' + esc(p.created) + (p.stages && p.stages.length ? ' · تنفيذ ' + pr.st + '%' : '') + '</small></div>' +
+      '<div style="text-align:end"><b class="gold-t">' + range(t.min, t.max) + '</b><br><span class="chip">' + stName[p.status || 'active'] + '</span></div>' +
       '</div></a>';
-  }).join('') || '<div class="empty">لا مشاريع بعد. احسب أي خامة من المكتبة وأضفها إلى مشروعك الأول.</div>';
+  }).join('') || '<div class="empty">' + (store.projects.length ? 'لا مشاريع في هذه الحالة.' : 'لا مشاريع بعد. احسب أي خامة من المكتبة وأضفها إلى مشروعك الأول.') + '</div>';
+  const active = store.projects.filter(p => (p.status || 'active') === 'active');
+  let dash = '';
+  if (store.projects.length) {
+    let actMin = 0, actMax = 0, actReal = 0;
+    active.forEach(p => { const t = projectTotals(p); actMin += t.min; actMax += t.max; p.items.forEach(e => { if (e.actual != null) actReal += e.actual; }); });
+    dash = '<div class="stats"><div class="stat"><small>مشاريع نشطة</small><b>' + active.length + '</b><em>من ' + store.projects.length + ' إجمالًا</em></div>' +
+      '<div class="stat warn"><small>إجمالي ميزانيات النشطة</small><b>' + range(actMin, actMax) + '</b><em>تقريبي</em></div>' +
+      '<div class="stat"><small>المصروف الفعلي المسجل</small><b>' + money(actReal) + '</b><em>عبر كل المشاريع</em></div></div>';
+  }
+  const chips = '<div class="tf-chips">' + [['all', 'الكل (' + store.projects.length + ')'], ['active', 'نشط'], ['done', 'مكتمل'], ['archived', 'مؤرشف']].map(f =>
+    '<button type="button" class="tf-chip' + (projFilter === f[0] ? ' on' : '') + '" data-pf="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>';
   return shell(
     '<div class="page-h"><h1>مشاريعي</h1><div class="row"><a class="btn ghost" href="#/compare">' + icon('compare', 'ic tiny') + ' قارن</a><button type="button" class="btn primary" id="p-new">' + icon('plus', 'ic tiny') + ' مشروع جديد</button></div></div>' +
-    '<p class="muted">كل مشروع هو ميزانية تشطيب مستقلة: خامات ومصنعيات مقسمة على المراحل، مع تصدير PDF وExcel.</p>' +
-    list, 'projects');
+    '<p class="muted">كل مشروع هو ميزانية تشطيب مستقلة بعميلها وحالتها وموقعها. من صفحة المشروع تدخل «إدارة الموقع» للمراحل والدفعات والعمال.</p>' +
+    dash + chips + list, 'projects');
 }
 function viewProject(id) {
   const p = store.projects.find(x => x.id === id);
@@ -367,6 +384,7 @@ function viewProject(id) {
     '<div class="row">' +
     '<button type="button" class="btn ghost small" id="p-pdf">' + icon('pdf', 'ic tiny') + ' PDF</button>' +
     '<a class="btn ghost small" href="#/purchase/' + p.id + '">' + icon('lib', 'ic tiny') + ' المشتريات</a>' +
+    '<a class="btn primary small" href="#/site/' + p.id + '">' + icon('bricks', 'ic tiny') + ' إدارة الموقع</a>' +
     '<button type="button" class="btn ghost small" id="p-csv">' + icon('xls', 'ic tiny') + ' Excel</button>' +
     '<button type="button" class="btn danger small" id="p-del">' + icon('trash', 'ic tiny') + ' حذف</button></div></div>' +
     '<h1>' + esc(p.name) + '</h1>' +
@@ -518,6 +536,7 @@ function bind() {
     cmpSel = Array.from(document.querySelectorAll('.cmp:checked')).map(x => x.value);
     route();
   });
+  document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { projFilter = b.dataset.pf; route(); });
   const th = $('#theme-sel');
   if (th) { th.value = currentTheme(); th.onchange = () => { applyTheme(th.value); toast('تم تغيير المظهر'); }; }
 }
