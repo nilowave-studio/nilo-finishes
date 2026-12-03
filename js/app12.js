@@ -73,6 +73,8 @@ const L10N_TOOLS = {
   gallery: ['Before & after gallery', 'Renovation examples with costs computed from library prices.'],
   index: ['Finishing price index', 'Average material price movement since launch.'],
   summary: ['Price digest', 'What changed in the library since the last snapshot you approved.'],
+  quickest: ['Quick estimate', 'Answer simple questions and get a preliminary min-max cost range.'],
+  qeprices: ['Quick estimate prices', 'Edit the default planning prices to fit your area.'],
   leftovers: ['Leftover materials tracker', 'Materials left after your projects, with their cost value and resale estimate.'],
   changeorders: ['Change order log', 'Every scope change with its cost impact and client approval status.'],
   colorlog: ['Flat paint-color log', 'The brand, code and type of paint used in each room, ready for future touch-ups.'],
