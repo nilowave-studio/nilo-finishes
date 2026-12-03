@@ -15,7 +15,7 @@ Free Arabic RTL web app for the Egyptian finishing market, by Nilowave Studio.
   calculator (Egyptian tiered tariff, Nov 2026), style boards, before/after gallery,
   weekly price index, home record with maintenance reminders, room-by-room wizard,
   color visualizer, contractor mode with branded estimate PDF, curated FAQ.
-- Contractors directory and store deals ship as "coming soon" shells with newsletter signup.
+- Contractors directory and store deals ship as real, source-dated pages (v1.3). v1.4 adds favorites + share links, price alerts, monthly price summary, glossary + tips, personal ratings, room-photo recolor, full contractor mode, collapsible sections.
 
 Prices are indicative from published Egyptian sources and carry their review date.
 All user data stays on the device (localStorage). Offline-first PWA.

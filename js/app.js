@@ -127,7 +127,8 @@ function viewLibrary() {
   else if (libState.sort === 'hi') list = list.slice().sort((a, b) => b.max - a.max);
   else list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
 
-  const cards = list.map(i => {
+  const searching = !!libState.q || libState.cat !== 'all';
+  const card = i => {
     const c = catOf(i.cat);
     return '<a class="card click mcard" href="#/item/' + i.id + '">' +
       '<div class="mvis">' + icon(c.icon, 'ic big') + '</div>' +
@@ -136,6 +137,11 @@ function viewLibrary() {
       '<div class="mrow mprice"><b>' + range(i.min, i.max) + '</b><span class="muted">/ ' + esc(i.unit) + '</span></div>' +
       '<div class="mrow"><span class="chip">' + icon('date', 'ic tiny') + ' ' + esc(i.date) + '</span>' + (i.est ? '<span class="chip warn-chip">تقديري</span>' : '') + '</div>' +
       '</div></a>';
+  };
+  const cards = CATS.map((c, ix) => {
+    const its = list.filter(i => i.cat === c.id);
+    if (!its.length) return '';
+    return acc('lib-' + c.id, icon(c.icon) + ' ' + esc(c.name), '<div class="cards">' + its.map(card).join('') + '</div>', ix === 0, its.length + ' خامة', searching);
   }).join('') || '<div class="empty">لا نتائج مطابقة للبحث.</div>';
 
   return shell(
@@ -143,8 +149,8 @@ function viewLibrary() {
     '<p class="muted">أسعار استرشادية محدثة بالجنيه المصري مع تاريخ آخر مراجعة ومصدرها. اضغط على أي خامة لحساب الكمية والتكلفة.</p>' +
     '<div class="row" style="margin-bottom:12px"><div class="grow" style="position:relative"><input class="search" id="q" placeholder="ابحث عن خامة أو ماركة..." value="' + esc(libState.q) + '"></div>' +
     '<select id="sort" class="inline-sel"><option value="name">بالاسم</option><option value="lo">السعر: من الأقل</option><option value="hi">السعر: من الأعلى</option></select></div>' +
-    chips +
-    '<div class="cards">' + cards + '</div>' +
+    chips + (searching ? '' : accBar()) +
+    cards +
     '<div class="card" style="margin-top:14px"><small>' + esc(DISCLAIMER) + '</small></div>', 'library');
 }
 
@@ -260,7 +266,7 @@ function viewItem(id) {
     '<button type="button" class="btn primary big" id="c-go">احسب</button></div></div>' +
     '</div>' +
 
-    '<div id="c-result"></div>', '');
+    itemExtras(i) + '<div id="c-result"></div>', '');
 }
 
 function runCalc(i) {
@@ -401,41 +407,6 @@ function viewCompare() {
 }
 
 /* ---------- about / roadmap ---------- */
-function viewAbout() {
-  return shell(
-    '<div class="page-h"><h1>عن Nilo Finishes</h1></div>' +
-    '<div class="card"><p>أداة مجانية من Nilowave Studio لأصحاب التشطيبات في مصر: مكتبة خامات بأسعار محدثة وموثقة بتاريخها ومصدرها، حاسبات كميات لكل بند، وميزانيات مشاريع كاملة تصدّرها PDF أو Excel.</p>' +
-    '<p class="muted">كل البيانات تُحفظ على جهازك فقط. لا تسجيل ولا خوادم.</p></div>' +
-    '<div class="card"><div class="card-h"><h3>المظهر</h3></div>' +
-    '<p class="muted" style="margin-top:0">الداكن بهوية نايلو ويف هو الافتراضي. اختر ما يريح عينك.</p>' +
-    '<select id="theme-sel" class="sel">' + THEMES.map(t => '<option value="' + t.id + '">' + t.name + '</option>').join('') + '</select></div>' +
-    '<div class="card"><div class="card-h"><h3>من Nilowave Studio</h3></div><ul class="list">' +
-    '<li><span class="grow">موقع الاستوديو وكل الأدوات المجانية</span><a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">nilowave.pages.dev</a></li>' +
-    '<li><span class="grow">متجر القوالب والمنتجات الرقمية</span><a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></li>' +
-    '<li><span class="grow">قناة يوتيوب: كورسات مجانية للفريلانسر</span><a href="https://www.youtube.com/@Nilowave" target="_blank" rel="noopener">@Nilowave</a></li>' +
-    '<li><span class="grow">كورس Claude للمعماريين</span><span class="chip">قيد الإنتاج - قريبًا</span></li>' +
-    '</ul></div>' +
-    '<div class="card founder"><p class="kicker">المؤسس</p>' +
-    '<p class="founder-name">محمد عبد الرحيم</p>' +
-    '<p class="founder-bio">أنا مؤسس نايلو ويف، استوديو رقمي مستقل يطوّر أدوات عملية وكورسات منظّمة للمستقلين. يقوم منهجي على تعريف واضح لكل مشروع، وسجل واحد منظّم لسياق كل عميل، ومراجعة منهجية لكل عمل قبل تسليمه. تقدّم كورساتي هذا المنهج كما يجري في جلسات عمل حقيقية، بما فيها الحالات التي يحتاج فيها الناتج إلى تصحيح. وكل مواد نايلو ويف تسعى لأن تكون دقيقة وصريحة إزاء قدرات الأدوات التي تعلّمها وحدودها.</p>' +
-    '<div class="founder-links">' +
-    '<a href="https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/" target="_blank" rel="noopener" aria-label="محمد عبد الرحيم على لينكدإن"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>لينكدإن</span></a>' +
-    '<a href="https://www.instagram.com/raheem_universe/" target="_blank" rel="noopener" aria-label="محمد عبد الرحيم على إنستجرام"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg><span>إنستجرام</span></a>' +
-    '</div>' +
-    '<div class="founder-advisor"><p class="a-name">محمد رأفت</p><p class="a-role">مستشار ومختبِر للمسائل القانونية والمالية</p><p class="a-desc">يقدّم الاستشارة ويختبر المحتوى القانوني والمالي في حاسبات وأدوات نايلو ويف.</p></div>' +
-    '</div>' +
-    '<div class="card"><div class="card-h"><h3>النشرة البريدية</h3></div>' +
-    '<p class="muted" style="margin-top:0">رسالة قصيرة عند إطلاق أداة أو قالب جديد. بلا إزعاج.</p>' +
-    '<form class="frm" action="https://buttondown.com/api/emails/embed-subscribe/nilowave" method="post" target="_blank" rel="noopener">' +
-    '<input type="email" name="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">' +
-    '<button type="submit">اشترك</button></form>' +
-    '<p class="note">ستصلك رسالة تأكيد أولًا. عبر Buttondown.</p></div>' +
-    '<div class="card"><p style="margin:0"><a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">nilowave.pages.dev</a> · من أرض النيل إلى العالم</p></div>' +
-    '<div class="card"><small>' + esc(DISCLAIMER) + '</small></div>' +
-    '<h1 style="margin-top:18px">قريبًا</h1>' +
-    '<p class="muted">النسخة الحالية مجانية بالكامل. هذه المزايا على خارطة الطريق:</p>' +
-    '<div class="cards">' + ROADMAP.map(r => '<div class="card"><div class="mrow"><h3>' + esc(r.title) + '</h3><span class="chip">قريبًا</span></div><small>' + esc(r.desc) + '</small></div>').join('') + '</div>', 'about');
-}
 
 /* ---------- export ---------- */
 function exportCSV(p) {

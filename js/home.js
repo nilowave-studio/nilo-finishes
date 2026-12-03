@@ -19,14 +19,14 @@ function viewHome() {
     '<section class="nh-hero"><div class="nh-sun"></div>' +
     '<p class="nh-kicker">من أرض النيل إلى العالم</p>' +
     '<h1>شطّب بيتك <span class="nh-w">بحساب</span>،<br>مش بالتخمين.</h1>' +
-    '<p class="nh-tag">مكتبة خامات التشطيب المصرية بأسعار بالجنيه وتاريخ مراجعتها، وحاسبات كميات وميزانيات مشاريع مع تصدير إلى PDF أو Excel. كل شيء على جهازك، مجانًا.</p>' +
+    '<p class="nh-tag"><span>أسعار موثقة بالجنيه، بتاريخها ومصدرها.</span><span>حاسبات كميات لكل بند.</span><span>ميزانيات جاهزة للتصدير إلى <bdi>PDF</bdi> و<bdi>Excel</bdi>.</span><span class="nh-tag-sub">مجانًا. تعمل بلا إنترنت، وبياناتك تبقى على جهازك.</span></p>' +
     '<div class="nh-actions"><a class="nh-btn nh-gold" href="#/library">تصفح المكتبة</a><a class="nh-btn nh-ghost" href="#/projects">ابدأ مشروعك</a></div>' +
     '<a class="dsearch nh-search" href="#/search">' + icon('search') + '<span>ابحث عن خامة أو أداة أو مشروع</span></a>' + WAVES + '</section>' +
     '<div class="nh-stats"><div><b>' + ITEMS.length + '</b><small>خامة بأسعار موثقة</small></div><div><b>' + CATS.length + '</b><small>قسم تشطيب</small></div><div><b>' + NAV2.length + '</b><small>أداة وحاسبة</small></div></div>' +
     '<p class="nh-kicker nh-k2">الأقسام</p><div class="nh-cats">' + cats + '</div>' +
     '<p class="nh-kicker nh-k2">أدوات تستخدمها كل يوم</p>' +
     '<div class="cards">' + tools.map(n => '<a class="card click nh-card" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) + '<div><h3>' + n.label + '</h3><small>' + n.desc + '</small></div></div></a>').join('') + '</div>' +
-    '<div class="nh-end"><p>من Nilowave Studio. أدوات عملية بإتقان، بتشتغل بدون إنترنت وبدون تسجيل.</p><a class="nh-btn nh-ghost" href="https://nilowave.pages.dev" target="_blank" rel="noopener">زيارة Nilowave</a></div>',
+    '<div class="nh-end"><p>من Nilowave Studio. أدوات عملية، بلا تسجيل، وتعمل دون إنترنت.</p><a class="nh-btn nh-ghost" href="https://nilowave.pages.dev" target="_blank" rel="noopener">زيارة Nilowave</a></div>',
     '');
 }
 
@@ -48,6 +48,7 @@ function searchGroups(q) {
   add('الأدوات', NAV2.filter(n => sHit(q, [n.label, n.desc])).map(n => ({ t: n.label, s: n.desc, go: '#/' + n.route, ic: n.icon })));
   add('الخامات', ITEMS.filter(i => sHit(q, [i.name, i.brands.join(' '), catOf(i.cat).name])).map(i => ({ t: i.name, s: catOf(i.cat).name + ' · ' + range(i.min, i.max) + ' / ' + i.unit, go: '#/item/' + i.id, ic: catOf(i.cat).icon })));
   add('مشاريعي', store.projects.filter(p => sHit(q, [p.name])).map(p => ({ t: p.name, s: p.items.length + ' بند', go: '#/project/' + p.id, ic: 'folder' })));
+  add('المصطلحات', GLOSSARY.filter(x => sHit(q, [x.t, x.d])).map(x => ({ t: x.t, s: x.d, go: '#/glossary', ic: 'lib' })));
   add('أسئلة شائعة', FAQ.filter(f => sHit(q, [f.q, f.a])).map(f => ({ t: f.q, s: '', go: '#/faq', ic: 'info' })));
   return g;
 }

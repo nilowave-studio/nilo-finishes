@@ -3,38 +3,35 @@
 'use strict';
 
 const NAV2 = [
-  { route: 'labor', icon: 'bricks', label: 'دليل المصنعيات', desc: 'أسعار التشطيب على المفتاح حسب المدينة وأسعار المصنعيات المنشورة للبنود.' },
-  { route: 'checklists', icon: 'shield', label: 'قوائم الاستلام', desc: 'قائمة فحص لكل بند قبل الدفع: علّم على ما راجعته.' },
-  { route: 'timeline', icon: 'date', label: 'الجدول الزمني', desc: 'ترتيب مراحل التشطيب والمدد المعتادة لشقة 100-150 م².' },
-  { route: 'wizard', icon: 'calc', label: 'معالج الغرفة بغرفة', desc: 'أدخل غرف شقتك واختر مستوى الخامات لتحصل على مشروع جاهز.' },
-  { route: 'colors', icon: 'paint', label: 'مجسم الألوان', desc: 'جرّب ألوان الدهانات على غرفة افتراضية قبل الشراء.' },
-  { route: 'appliances', icon: 'bulb', label: 'الأجهزة والفاتورة', desc: 'قارن استهلاك الأجهزة للكهرباء واحسب فاتورتك الشهرية المتوقعة.' },
-  { route: 'installment', icon: 'calc', label: 'حاسبة التقسيط', desc: 'قسّط تكلفة التشطيب على دفعات شهرية بفائدة أو بدون.' },
-  { route: 'rental', icon: 'calc', label: 'حاسبة العائد الإيجاري', desc: 'هل يستحق التشطيب قبل التأجير؟ احسب العائد وسنوات الاسترداد.' },
-  { route: 'styles', icon: 'lib', label: 'لوحات الستايلات', desc: 'ستايلات تشطيب جاهزة مع قائمة الخامات المطابقة وأسعارها.' },
-  { route: 'gallery', icon: 'compare', label: 'معرض قبل وبعد', desc: 'أمثلة تجديد بتكاليف محسوبة من أسعار المكتبة الحالية.' },
-  { route: 'index', icon: 'compare', label: 'مؤشر أسعار التشطيب', desc: 'رقم أسبوعي لحركة متوسط أسعار الخامات منذ الإطلاق.' },
-  { route: 'home-record', icon: 'folder', label: 'سجل البيت', desc: 'العقود والضمانات وتذكيرات الصيانة على جهازك.' },
-  { route: 'contractor', icon: 'pdf', label: 'وضع المقاول', desc: 'مقايسة PDF باسم شركتك وبياناتك لعملائك.' },
-  { route: 'contractors', icon: 'compare', label: 'دليل المقاولين', desc: 'شركات تشطيب وموردون موثقون من مواقعهم الرسمية بتاريخ المراجعة.' },
-  { route: 'deals', icon: 'bulb', label: 'عروض المخازن', desc: 'روابط صفحات العروض الرسمية لمخازن التشطيب الكبرى.' },
-  { route: 'faq', icon: 'info', label: 'أسئلة شائعة', desc: 'إجابات محررة عن أكثر أسئلة التشطيب تكرارًا.' }
+  { route: 'wizard', icon: 'calc', label: 'معالج الغرفة بغرفة', desc: 'أدخل غرف شقتك واحصل على مشروع جاهز.' },
+  { route: 'labor', icon: 'bricks', label: 'دليل المصنعيات', desc: 'أسعار التشطيب على المفتاح حسب المدينة، ومصنعيات بنود منشورة.' },
+  { route: 'colors', icon: 'paint', label: 'مجسم الألوان', desc: 'جرّب الدهانات على غرفة افتراضية أو على صورة غرفتك.' },
+  { route: 'checklists', icon: 'shield', label: 'قوائم الاستلام', desc: 'قائمة فحص لكل بند قبل صرف الدفعة.' },
+  { route: 'installment', icon: 'calc', label: 'حاسبة التقسيط', desc: 'قسّط تكلفة التشطيب على دفعات شهرية.' },
+  { route: 'alerts', icon: 'bell', label: 'تنبيهات الأسعار', desc: 'تابع خامات بعينها وتنبّه عند تغير سعرها.' },
+  { route: 'timeline', icon: 'date', label: 'الجدول الزمني', desc: 'مراحل التشطيب بترتيبها ومددها المعتادة.' },
+  { route: 'appliances', icon: 'bulb', label: 'الأجهزة والفاتورة', desc: 'قارن استهلاك الأجهزة واحسب فاتورة الكهرباء الشهرية.' },
+  { route: 'rental', icon: 'calc', label: 'حاسبة العائد الإيجاري', desc: 'احسب العائد وسنوات استرداد تكلفة التشطيب.' },
+  { route: 'styles', icon: 'lib', label: 'لوحات الستايلات', desc: 'ستايلات جاهزة بقوائم خاماتها وأسعارها.' },
+  { route: 'gallery', icon: 'compare', label: 'معرض قبل وبعد', desc: 'أمثلة تجديد بتكاليف محسوبة من أسعار المكتبة.' },
+  { route: 'index', icon: 'compare', label: 'مؤشر أسعار التشطيب', desc: 'حركة متوسط أسعار الخامات منذ الإطلاق.' },
+  { route: 'summary', icon: 'date', label: 'ملخص الأسعار', desc: 'ما تغيّر في المكتبة منذ آخر لقطة اعتمدتها.' },
+  { route: 'favs', icon: 'heart', label: 'مفضلتي', desc: 'احفظ خاماتك وشاركها برابط.' },
+  { route: 'ratings', icon: 'star', label: 'تقييماتي', desc: 'قيّم الخامات والماركات التي جربتها. تبقى على جهازك.' },
+  { route: 'home-record', icon: 'folder', label: 'سجل البيت', desc: 'العقود والضمانات وتذكيرات الصيانة.' },
+  { route: 'contractor', icon: 'pdf', label: 'وضع المقاول', desc: 'مقايسات وعروض أسعار بهوية شركتك.' },
+  { route: 'contractors', icon: 'compare', label: 'دليل المقاولين', desc: 'شركات وموردون موثقون من مواقعهم الرسمية.' },
+  { route: 'deals', icon: 'bulb', label: 'عروض المخازن', desc: 'روابط صفحات العروض الرسمية للمخازن الكبرى.' },
+  { route: 'glossary', icon: 'lib', label: 'قاموس المصطلحات', desc: 'مصطلحات التشطيب والعقود بتعريفات مختصرة.' },
+  { route: 'tips', icon: 'info', label: 'نصائح التشطيب', desc: 'إرشادات عملية مرتبة بمراحل المشروع.' },
+  { route: 'faq', icon: 'info', label: 'أسئلة شائعة', desc: 'إجابات مختصرة لأكثر أسئلة التشطيب تكرارًا.' }
 ];
 
 function storeInit() {
   if (!store.checks) store.checks = {};
   if (!store.homeRecords) store.homeRecords = [];
   if (!store.contractor) store.contractor = { name: '', phone: '', tagline: '' };
-}
-
-/* ---------- tools hub ---------- */
-function viewTools() {
-  return shell(
-    '<div class="page-h"><h1>الأدوات</h1></div>' +
-    '<p class="muted">كل أدوات التشطيب في مكان واحد: أدلة وحاسبات ومعارض مجانية.</p>' +
-    '<div class="cards">' + NAV2.map(n =>
-      '<a class="card click" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) +
-      '<div><h3>' + n.label + '</h3><small>' + n.desc + '</small></div></div></a>').join('') + '</div>', 'tools');
+  if (typeof s3 === 'function' && !store.__s3) { store.__s3 = 1; s3(); }
 }
 
 /* ---------- labor directory ---------- */
@@ -417,60 +414,8 @@ function viewColors() {
     '<div class="card"><div class="card-h"><h3>الغرفة الافتراضية</h3><span class="chip">معاينة</span></div>' + roomSVG() +
     '<div class="row wrap" style="margin-top:10px">' + floors.map(f =>
       '<button type="button" class="btn small ghost fl-pick" data-c="' + f.c + '"><span class="swatch" style="background:' + f.c + '"></span> ' + f.n + '</button>').join('') + '</div></div>' +
-    picker('walls', 'لون الحوائط') + picker('accent', 'الحائط المميز') + picker('ceil', 'السقف') +
+    photoCard() + picker('walls', 'لون الحوائط') + picker('accent', 'الحائط المميز') + picker('ceil', 'السقف') +
     '<div class="card"><small>' + esc(COLORS_NOTE) + '</small></div>', 'tools');
-}
-
-/* ---------- contractor mode ---------- */
-function viewContractor() {
-  storeInit();
-  const c = store.contractor;
-  const projOpts = store.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
-  return shell(
-    '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>وضع المقاول</h1></div>' +
-    '<p class="muted">جهّز مقايسة PDF باسم شركتك وبياناتك من أي مشروع، لترسلها لعميلك.</p>' +
-    '<div class="card"><div class="card-h"><h3>بيانات شركتك</h3></div><div class="form"><div class="two">' +
-    '<label class="fld"><span>اسم الشركة / المقاول</span><input id="ct-name" value="' + esc(c.name) + '" placeholder="مثال: شركة النيل للتشطيبات"></label>' +
-    '<label class="fld"><span>الهاتف</span><input id="ct-phone" value="' + esc(c.phone) + '" placeholder="01xxxxxxxxx"></label></div>' +
-    '<label class="fld"><span>سطر تعريفي (اختياري)</span><input id="ct-tag" value="' + esc(c.tagline) + '" placeholder="تشطيبات على المفتاح بضمان"></label>' +
-    '<button type="button" class="btn primary" id="ct-save">حفظ البيانات</button></div></div>' +
-    '<div class="card"><div class="card-h"><h3>إصدار مقايسة</h3></div>' +
-    (store.projects.length ?
-      '<div class="row wrap"><select id="ct-proj" class="inline-sel grow">' + projOpts + '</select>' +
-      '<button type="button" class="btn primary" id="ct-pdf">' + icon('pdf', 'ic tiny') + ' مقايسة PDF باسمك</button></div>' +
-      '<small class="note">تظهر أسعار المكتبة الاسترشادية كمرجع داخل المقايسة مع توضيح أنها قابلة للتفاوض.</small>'
-      : '<div class="empty">أنشئ مشروعًا أولًا من المكتبة أو معالج الغرف.</div>') + '</div>', 'tools');
-}
-function contractorPDF(p) {
-  storeInit();
-  const c = store.contractor;
-  const t = projectTotals(p);
-  let body = '';
-  PHASES.forEach(ph => {
-    const items = p.items.filter(e => e.phase === ph);
-    if (!items.length) return;
-    let pMin = 0, pMax = 0;
-    const rows = items.map(e => {
-      const et = entryTotals(e); pMin += et.min; pMax += et.max;
-      return '<tr><td>' + esc(e.name) + '<br><small style="color:#6b7488">' + esc(e.qtyLabel) + '</small></td><td class="n">' + range(et.min, et.max) + '</td></tr>';
-    }).join('');
-    body += '<tr><td colspan="2" style="background:#f0ead9;font-weight:700">' + esc(ph) + '</td></tr>' + rows +
-      '<tr><td class="n"><b>إجمالي المرحلة</b></td><td class="n"><b>' + range(pMin, pMax) + '</b></td></tr>';
-  });
-  const w = window.open('', '_blank');
-  w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مقايسة - ' + esc(c.name || p.name) + '</title>' +
-    '<link rel="stylesheet" href="css/app.css"><style>body{background:#fff}.print-stage{background:#fff;padding:0}</style></head><body>' +
-    '<div class="print-stage"><div class="paper">' +
-    '<div class="p-head"><div class="p-id"><div><b style="font-size:15pt">' + esc(c.name || 'مقايسة تشطيب') + '</b><br>' +
-    '<span style="color:#6b7488">' + esc(c.tagline || '') + (c.phone ? ' · ' + esc(c.phone) : '') + '</span></div></div>' +
-    '<div class="p-title"><h1>مقايسة تقديرية</h1><div class="p-num">' + esc(p.name) + '</div></div></div>' +
-    '<div class="p-meta"><div>التاريخ: ' + new Date().toISOString().slice(0, 10) + '</div><div>صالحة لمدة 14 يومًا</div></div>' +
-    '<table class="p-tbl"><thead><tr><th>البند</th><th class="n">الإجمالي التقديري</th></tr></thead><tbody>' + body + '</tbody></table>' +
-    '<div class="p-tot"><div class="g"><span>إجمالي المقايسة</span><b>' + range(t.min, t.max) + '</b></div></div>' +
-    '<div class="p-note">الأسعار تقديرية مبنية على أسعار سوق منشورة بتاريخها، وقابلة للتفاوض حسب المواصفات النهائية والمعاينة.</div>' +
-    '<div class="p-foot">أُعدت بواسطة Nilo Finishes · Nilowave Studio</div>' +
-    '</div></div><script>window.onload=function(){window.print()}<' + '/script></body></html>');
-  w.document.close();
 }
 
 /* ---------- verified contractors directory ---------- */
@@ -541,9 +486,11 @@ function route2(h) {
   if (h === 'contractors') { app.innerHTML = viewContractors(); return true; }
   if (h === 'deals') { app.innerHTML = viewDeals(); return true; }
   if (h === 'faq') { app.innerHTML = viewFaq(); return true; }
+  if (typeof route3 === 'function' && route3(h)) return true;
   return false;
 }
 function bind2() {
+  if (typeof bind3 === 'function') bind3();
   const ig = $('#i-go'); if (ig) ig.onclick = runInstallment;
   const rg = $('#r-go'); if (rg) rg.onclick = runRental;
   const ag = $('#a-go'); if (ag) ag.onclick = runAppliances;
@@ -573,17 +520,6 @@ function bind2() {
   const wz = $('#wz-go'); if (wz) wz.onclick = runWizard;
   document.querySelectorAll('.swatch.pick').forEach(s => s.onclick = () => { viz[s.dataset.k] = s.dataset.c; route(); });
   document.querySelectorAll('.fl-pick').forEach(s => s.onclick = () => { viz.floor = s.dataset.c; route(); });
-  const cts = $('#ct-save');
-  if (cts) cts.onclick = () => {
-    storeInit();
-    store.contractor = { name: $('#ct-name').value.trim(), phone: $('#ct-phone').value.trim(), tagline: $('#ct-tag').value.trim() };
-    save(); toast('تم حفظ بيانات الشركة');
-  };
-  const ctp = $('#ct-pdf');
-  if (ctp) ctp.onclick = () => {
-    const p = store.projects.find(x => x.id === $('#ct-proj').value);
-    if (p) contractorPDF(p);
-  };
 }
 
 /* initial route */
