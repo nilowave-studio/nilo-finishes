@@ -74,7 +74,11 @@ const NAV2 = [
   { route: 'deals', icon: 'bulb', label: 'عروض المخازن', desc: 'روابط صفحات العروض الرسمية للمخازن الكبرى.' },
   { route: 'glossary', icon: 'lib', label: 'قاموس المصطلحات', desc: 'مصطلحات التشطيب والعقود بتعريفات مختصرة.' },
   { route: 'tips', icon: 'info', label: 'نصائح التشطيب', desc: 'إرشادات عملية مرتبة بمراحل المشروع.' },
-  { route: 'faq', icon: 'info', label: 'أسئلة شائعة', desc: 'إجابات مختصرة لأكثر أسئلة التشطيب تكرارًا.' }
+  { route: 'faq', icon: 'info', label: 'أسئلة شائعة', desc: 'إجابات مختصرة لأكثر أسئلة التشطيب تكرارًا.' },
+  { route: 'leftovers', icon: 'lib', label: 'بواقي الخامات', desc: 'الخامات الباقية من مشاريعك بقيمتها وتقدير بيعها.' },
+  { route: 'changeorders', icon: 'doc', label: 'سجل أوامر التغيير', desc: 'كل تعديل على النطاق بأثره على التكلفة وحالة موافقة العميل.' },
+  { route: 'colorlog', icon: 'paint', label: 'سجل ألوان الشقة', desc: 'ماركة وكود ونوع لون كل غرفة - جاهز لأي إصلاح مستقبلًا.' },
+  { route: 'pricehist', icon: 'gantt', label: 'منحنى أسعار الخامات', desc: 'تطور سعر أي خامة من سجلك الميداني على خط زمني.' }
 ];
 
 function storeInit() {
