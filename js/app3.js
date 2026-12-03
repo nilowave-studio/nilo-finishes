@@ -419,10 +419,10 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'lvlcmp', 'concrete', 'currency', 'installment', 'rental', 'appliances', 'colors', 'paintcalc', 'loads', 'duration', 'gypsum', 'waterproof', 'transport', 'wallpaper', 'hdf']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'lvlcmp', 'concrete', 'currency', 'installment', 'rental', 'appliances', 'colors', 'paintcalc', 'loads', 'duration', 'gypsum', 'waterproof', 'transport', 'wallpaper', 'hdf', 'aluminum', 'flatcmp']],
   ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure', 'pricelog']],
-  ['أدلة ومراجع', ['labor', 'quotecompare', 'duel', 'pricecmp', 'citycmp', 'contractors', 'deals', 'negotiate', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
-  ['خاصّ بك على جهازك', ['favs', 'alerts', 'projalerts', 'summary', 'ratings', 'home-record', 'contractor', 'cprofile', 'profits', 'quickadd', 'contract', 'site', 'gantt', 'dues', 'forget', 'handover', 'closeout', 'assistant', 'suppliers', 'supplies', 'clientreport', 'inspect', 'boq', 'export', 'backup']],
+  ['أدلة ومراجع', ['labor', 'quotecompare', 'duel', 'pricecmp', 'citycmp', 'contractors', 'deals', 'negotiate', 'mistakes', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
+  ['خاصّ بك على جهازك', ['favs', 'alerts', 'projalerts', 'summary', 'ratings', 'home-record', 'contractor', 'cprofile', 'profits', 'quickadd', 'contract', 'site', 'gantt', 'dues', 'forget', 'handover', 'closeout', 'assistant', 'suppliers', 'supplies', 'clientreport', 'inspect', 'suppnotes', 'maint', 'boq', 'export', 'backup']],
   ['إلهام', ['styles', 'gallery']]
 ];
 function viewTools() {
@@ -501,6 +501,7 @@ function route3(h) {
   if (typeof route17 === 'function' && route17(h)) return true;
   if (typeof route18 === 'function' && route18(h)) return true;
   if (typeof route19 === 'function' && route19(h)) return true;
+  if (typeof route20 === 'function' && route20(h)) return true;
   return false;
 }
 function bind3() {
