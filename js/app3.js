@@ -421,8 +421,8 @@ function logoLoad(file) {
 const TOOL_GROUPS = [
   ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'installment', 'rental', 'appliances', 'colors']],
   ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure', 'pricelog']],
-  ['أدلة ومراجع', ['labor', 'quotecompare', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
-  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'assistant', 'backup']],
+  ['أدلة ومراجع', ['labor', 'quotecompare', 'pricecmp', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
+  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'assistant', 'suppliers', 'export', 'backup']],
   ['إلهام', ['styles', 'gallery']]
 ];
 function viewTools() {
@@ -490,6 +490,7 @@ function route3(h) {
   if (typeof route6 === 'function' && route6(h)) return true;
   if (typeof route7 === 'function' && route7(h)) return true;
   if (typeof route8 === 'function' && route8(h)) return true;
+  if (typeof route9 === 'function' && route9(h)) return true;
   return false;
 }
 function bind3() {

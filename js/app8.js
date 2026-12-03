@@ -250,10 +250,16 @@ document.addEventListener('click', e => {
     const iid = $('#pl-item').value, pr = num(($('#pl-price') || {}).value);
     if (!pr) { toast('اكتب السعر'); return; }
     const i = itemOf(iid);
-    store.priceLog.push({ id: uid(), itemId: iid, itemName: i ? i.name : '', unit: i ? i.unit : '', price: pr, place: ($('#pl-place') || {}).value.trim(), date: today(), img: plImg });
+    const plc = ($('#pl-place') || {}).value.trim();
+    const prev = store.priceLog.filter(l => l.itemId === iid && (l.place || '') === plc).slice(-1)[0];
+    store.priceLog.push({ id: uid(), itemId: iid, itemName: i ? i.name : '', unit: i ? i.unit : '', price: pr, place: plc, date: today(), img: plImg });
     plImg = null;
     try { save(); } catch (err) { store.priceLog.pop(); toast('مساحة الجهاز ممتلئة'); return; }
-    route(); toast('سُجل السعر');
+    route();
+    if (prev && prev.price !== pr) {
+      const pct = Math.round((pr - prev.price) / prev.price * 100);
+      toast(pct > 0 ? 'تنبيه: السعر ارتفع ' + pct + '% عن آخر تسجيل هنا' : 'السعر انخفض ' + Math.abs(pct) + '% عن آخر تسجيل هنا');
+    } else toast('سُجل السعر');
   } else if (act === 'pldel') { store.priceLog = store.priceLog.filter(x => x.id !== parts[1]); save(); route();
   } else if (act === 'plreview') { store.lastPriceReview = today(); save(); route(); toast('سُجلت المراجعة - نراك الأسبوع القادم');
   } else if (act === 'bkexp') { bkExport(); route(); }
