@@ -110,7 +110,7 @@ summary .chip{margin-inline-start:auto}
   animation:nhHalo 5.5s ease-in-out infinite alternate}
 @keyframes nhSunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes nhSpin{to{transform:rotate(360deg)}}
-@keyframes nhHalo{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes nhHalo{from{transform:scale(.94)}to{transform:scale(1.06)}}
 .nh-waves path{animation:nhWaveMove 9s linear infinite}
 .nh-waves path:nth-child(2){animation-duration:14s;animation-direction:reverse}
 .nh-waves path:nth-child(3){animation-duration:21s}
@@ -122,7 +122,7 @@ summary .chip{margin-inline-start:auto}
 .nh-hero>*:nth-child(5){animation-delay:.32s}
 .nh-hero>*:nth-child(6){animation-delay:.4s}
 .nh-hero>*:nth-child(7){animation-delay:.48s}
-@keyframes nhRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nhRise{from{transform:translateY(16px)}to{transform:none}}
 .nh-stats>div{animation:nhRise .6s cubic-bezier(.2,.7,.2,1) both}
 .nh-stats>div:nth-child(2){animation-delay:.12s}
 .nh-stats>div:nth-child(3){animation-delay:.24s}
@@ -133,7 +133,7 @@ summary .chip{margin-inline-start:auto}
 .content>*:nth-child(4){animation-delay:.15s}
 .content>*:nth-child(5){animation-delay:.2s}
 .content>*:nth-child(n+6){animation-delay:.24s}
-@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{transform:translateY(12px)}to{transform:none}}
 .cards>.card:nth-child(2){animation-delay:.06s}
 .cards>.card:nth-child(3){animation-delay:.12s}
 .cards>.card:nth-child(4){animation-delay:.18s}
@@ -215,8 +215,10 @@ textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px soli
 .qe-opts{display:grid;gap:10px}.qe-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}.qe-opt small{color:var(--mute)}.qe-opt.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;color:var(--gold)}
 
 /* animated app emblem (replaces the sun) */
-.nh-emb{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-emb{animation:embF 4s ease-in-out infinite;position:relative;opacity:1;visibility:visible;width:124px;height:124px;margin:0 auto 18px}
 .nh-emb svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
-.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);animation:embG 3.6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes embG{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.nh-embglow{animation:none}}
+.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);opacity:1;pointer-events:none}
+@keyframes embF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.nh-emb{animation:none}}
+
+.nh-emb svg,.mini-logo,.brand svg,.brand-m svg{opacity:1 !important;visibility:visible !important;display:block;flex:none}
