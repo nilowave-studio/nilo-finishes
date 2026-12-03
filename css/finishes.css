@@ -50,3 +50,17 @@
 .trow-total td{border-top:2px solid var(--gold)}
 details.card{margin-bottom:10px}
 summary .chip{margin-inline-start:auto}
+
+/* founder section (same wording as nilowave site, app identity) */
+.founder{text-align:center}
+.founder .kicker{color:var(--gold);font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+.founder .founder-name{font-size:22px;font-weight:800;margin:0 0 10px}
+.founder .founder-bio{color:var(--mute);font-size:14px;line-height:1.95;margin:0 auto 16px;max-width:640px}
+.founder .founder-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.founder .founder-links a{display:inline-flex;align-items:center;gap:7px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:7px 16px;font-size:13px;transition:border-color .25s,background .25s}
+.founder .founder-links a:hover{border-color:var(--gold);background:rgba(201,162,75,.08)}
+.founder .founder-links svg{width:16px;height:16px;fill:currentColor}
+.founder .founder-advisor{margin:22px auto 0;max-width:480px;border-top:1px solid rgba(201,162,75,.14);padding-top:16px}
+.founder .founder-advisor .a-name{font-size:16px;font-weight:700;color:var(--text);margin:0}
+.founder .founder-advisor .a-role{color:var(--gold);font-size:13px;font-weight:500;margin:4px 0 6px}
+.founder .founder-advisor .a-desc{color:var(--mute);font-size:13px;line-height:1.8;margin:0}
