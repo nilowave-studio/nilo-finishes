@@ -79,7 +79,7 @@ const NAV = [
   { route: 'tools', icon: 'calc', label: 'الأدوات' },
   { route: 'about', icon: 'info', label: 'حول' }
 ];
-const MOBILE_NAV = ['', 'library', 'projects', 'tools'];
+const MOBILE_NAV = ['projects', 'library', '', 'tools'];
 const NAV_GROUPS = [
   ['', ['']],
   ['الخامات والميزانية', ['library', 'projects', 'compare']],
@@ -98,7 +98,7 @@ function shell(content, active) {
   const searchLink = '<a class="nav-item' + (active === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>بحث</span></a>';
   const bottom = MOBILE_NAV.map(k => {
     const n = NAV.find(x => x.route === k);
-    return '<a class="tab' + (active === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>';
+    return '<a class="tab' + (k === '' ? ' tab-home' : '') + (active === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>';
   }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(active) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>المزيد</span></a>';
   return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Finishes</b><small>نيلو للتشطيبات</small></div></div><nav>' + searchLink + navGrouped(active, 'nav-item') + '</nav>' +
     '<div class="side-foot">من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside>' +
