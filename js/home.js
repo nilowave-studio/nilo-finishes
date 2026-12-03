@@ -13,7 +13,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(
 
 function viewHome() {
   const WAVES = '<svg class="nh-waves" viewBox="0 0 720 60" fill="none" aria-hidden="true"><path d="M0 30c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#3f7d8c" stroke-width="2" opacity=".55"/><path d="M0 42c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#c9a24b" stroke-width="2" opacity=".35"/><path d="M0 18c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#e8d5a3" stroke-width="1.5" opacity=".25"/></svg>';
-  const tools = NAV2.filter(n => !/^(contractors|deals)$/.test(n.route)).slice(0, 6);
+  const tools = NAV2.slice(0, 6);
   const cats = CATS.map(c => '<a class="nh-cat" href="#/library" data-hcat="' + c.id + '">' + icon(c.icon) + '<span>' + esc(c.name) + '</span></a>').join('');
   return shell(
     '<section class="nh-hero"><div class="nh-sun"></div>' +

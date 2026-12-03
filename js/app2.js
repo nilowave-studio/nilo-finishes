@@ -16,8 +16,8 @@ const NAV2 = [
   { route: 'index', icon: 'compare', label: 'مؤشر أسعار التشطيب', desc: 'رقم أسبوعي لحركة متوسط أسعار الخامات منذ الإطلاق.' },
   { route: 'home-record', icon: 'folder', label: 'سجل البيت', desc: 'العقود والضمانات وتذكيرات الصيانة على جهازك.' },
   { route: 'contractor', icon: 'pdf', label: 'وضع المقاول', desc: 'مقايسة PDF باسم شركتك وبياناتك لعملائك.' },
-  { route: 'contractors', icon: 'compare', label: 'دليل المقاولين', desc: 'قريبًا: مقاولون وموردون موثوقون بتقييمات.' },
-  { route: 'deals', icon: 'bulb', label: 'عروض المخازن', desc: 'قريبًا: تجميع عروض وخصومات مخازن التشطيب.' },
+  { route: 'contractors', icon: 'compare', label: 'دليل المقاولين', desc: 'شركات تشطيب وموردون موثقون من مواقعهم الرسمية بتاريخ المراجعة.' },
+  { route: 'deals', icon: 'bulb', label: 'عروض المخازن', desc: 'روابط صفحات العروض الرسمية لمخازن التشطيب الكبرى.' },
   { route: 'faq', icon: 'info', label: 'أسئلة شائعة', desc: 'إجابات محررة عن أكثر أسئلة التشطيب تكرارًا.' }
 ];
 
@@ -473,17 +473,44 @@ function contractorPDF(p) {
   w.document.close();
 }
 
-/* ---------- coming soon shells ---------- */
-function comingSoon(title, desc) {
+/* ---------- verified contractors directory ---------- */
+function dirPhones(phones) {
+  if (!phones.length) return '';
+  return phones.map(p => '<a class="dir-phone" href="tel:+2' + p + '" dir="ltr">' + icon('phone', 'ic tiny') + ' ' + esc(p) + '</a>').join('');
+}
+function dirWeb(url, label) {
+  return '<a class="dir-web" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon('link', 'ic tiny') + ' ' + esc(label) + '</a>';
+}
+function viewContractors() {
+  const cs = CONTRACTORS.map(c =>
+    '<div class="card dir-card"><div class="card-h"><h3>' + esc(c.name) + '</h3><span class="chip">' + esc(c.kind) + '</span></div>' +
+    '<p class="dir-line">' + esc(c.services) + '</p>' +
+    '<p class="dir-line muted">' + icon('home', 'ic tiny') + ' ' + esc(c.areas) + '</p>' +
+    '<div class="dir-actions">' + dirPhones(c.phones) + dirWeb(c.web, c.src) + '</div></div>').join('');
+  const ss = SUPPLIERS.map(s =>
+    '<div class="card dir-card"><div class="card-h"><h3>' + esc(s.name) + '</h3><span class="chip">' + esc(s.contact) + '</span></div>' +
+    '<p class="dir-line">' + esc(s.what) + '</p>' +
+    '<p class="dir-line muted">' + icon('home', 'ic tiny') + ' ' + esc(s.areas) + '</p>' +
+    '<div class="dir-actions">' + dirWeb(s.web, s.src) + '</div></div>').join('');
   return shell(
-    '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>' + esc(title) + '</h1></div>' +
-    '<div class="card" style="text-align:center;padding:40px 16px"><div class="mvis" style="margin:0 auto 14px">' + icon('date', 'ic huge') + '</div>' +
-    '<h2>قريبًا</h2><p class="muted">' + esc(desc) + '</p></div>' +
-    '<div class="card"><div class="card-h"><h3>سجّل ليصلك إطلاقها أولًا</h3></div>' +
-    '<form class="frm" action="https://buttondown.com/api/emails/embed-subscribe/nilowave" method="post" target="_blank" rel="noopener">' +
-    '<input type="email" name="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">' +
-    '<button type="submit">سجّل معنا</button></form>' +
-    '<p class="note">ستصلك رسالة تأكيد أولًا. عبر Buttondown.</p></div>', 'tools');
+    '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>دليل المقاولين</h1></div>' +
+    '<div class="card dir-note"><p>شركات وموردون حقيقيون وثّقنا بياناتهم من مواقعهم الرسمية بتاريخ ' + esc(DIR_REVIEW) + '. الدليل للتعريف فقط وليس توصية أو ضمانًا لأي جهة: قارن العروض، وافحص سابقة الأعمال، واكتب عقدًا واضح البنود قبل أي تعاقد. لا ننشر تقييمات إلا عندما تتوفر من مصدر موثق.</p></div>' +
+    '<p class="nh-kicker nh-k2">شركات التشطيب</p>' + cs +
+    '<p class="nh-kicker nh-k2">موردون وماركات</p>' + ss, 'tools');
+}
+
+/* ---------- store deals: official offers pages ---------- */
+function viewDeals() {
+  const ds = DEALS.map(d =>
+    '<div class="card dir-card"><div class="card-h"><h3>' + esc(d.store) + '</h3><span class="chip">' + esc(d.title) + '</span></div>' +
+    '<p class="dir-line">' + esc(d.desc) + '</p>' +
+    '<div class="dir-actions">' + dirWeb(d.url, 'صفحة العروض الرسمية (' + d.src + ')') + '</div></div>').join('');
+  return shell(
+    '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>عروض المخازن</h1></div>' +
+    '<div class="card dir-note"><p>العروض تتغير باستمرار ولا يمكن تثبيتها داخل تطبيق يعمل دون إنترنت، لذلك نجمع هنا روابط صفحات العروض الرسمية للمخازن الكبرى لتتفقدها بنفسك. كل مصدر راجعناه بتاريخ ' + esc(DIR_REVIEW) + '. تأكد من السعر النهائي وشروط العرض على صفحة المخزن قبل الشراء.</p></div>' +
+    ds +
+    '<div class="card"><div class="card-h"><h3>نصائح قبل استغلال أي عرض</h3></div>' +
+    '<ul class="list"><li>قارن سعر العرض بأسعار المكتبة هنا لتعرف قيمة الخصم الحقيقية.</li><li>اسأل عن تاريخ الصلاحية وشروط الاسترجاع والاستبدال قبل الدفع.</li><li>اطلب فاتورة رسمية باسم الصنف والكمية لضمان حقك.</li></ul></div>', 'tools');
 }
 
 /* ---------- FAQ ---------- */
@@ -511,8 +538,8 @@ function route2(h) {
   if (h === 'wizard') { app.innerHTML = viewWizard(); return true; }
   if (h === 'colors') { app.innerHTML = viewColors(); return true; }
   if (h === 'contractor') { app.innerHTML = viewContractor(); return true; }
-  if (h === 'contractors') { app.innerHTML = comingSoon('دليل المقاولين', 'نجهز دليلًا لمقاولين وموردين موثوقين بتقييمات حقيقية من المستخدمين. يحتاج شراكات على أرض الواقع، لذلك يطلق بعد التحقق من أول مجموعة مقاولين.'); return true; }
-  if (h === 'deals') { app.innerHTML = comingSoon('عروض المخازن', 'سنجمع عروض وخصومات مخازن التشطيب الكبرى في مكان واحد. يعتمد على اتفاقات مع المخازن، ويطلق فور جاهزية أول عروض موثقة.'); return true; }
+  if (h === 'contractors') { app.innerHTML = viewContractors(); return true; }
+  if (h === 'deals') { app.innerHTML = viewDeals(); return true; }
   if (h === 'faq') { app.innerHTML = viewFaq(); return true; }
   return false;
 }

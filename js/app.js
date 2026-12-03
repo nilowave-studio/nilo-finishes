@@ -16,6 +16,8 @@ const IC = {
   bolt: '<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>',
   bulb: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10c-.8.8-1 1.5-1 3h-6c0-1.5-.2-2.2-1-3a6 6 0 0 1 4-10z"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  link: '<path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   bricks: '<path d="M3 8h18v12H3z"/><path d="M3 12h18M3 16h18M9 8v4M15 12v4M9 16v4"/>',
   lib: '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01"/>',

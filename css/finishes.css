@@ -94,3 +94,70 @@ summary .chip{margin-inline-start:auto}
 .nh-end{text-align:center;margin:26px 0 8px;color:var(--mute)}
 .nh-end p{margin-bottom:14px}
 
+
+/* v1.3 motion layer: animated sun, parallax waves, richer entrances and transitions */
+@media screen{
+.nh-sun{position:relative;animation:nhSunFloat 7s ease-in-out infinite}
+.nh-sun::before{content:'';position:absolute;inset:-30px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(201,162,75,.55) 0deg 3deg,transparent 3deg 22deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));
+  animation:nhSpin 36s linear infinite}
+.nh-sun::after{content:'';position:absolute;inset:-52px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(201,162,75,.32),transparent 62%);
+  animation:nhHalo 5.5s ease-in-out infinite alternate}
+@keyframes nhSunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes nhSpin{to{transform:rotate(360deg)}}
+@keyframes nhHalo{from{opacity:.5;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+.nh-waves path{animation:nhWaveMove 9s linear infinite}
+.nh-waves path:nth-child(2){animation-duration:14s;animation-direction:reverse}
+.nh-waves path:nth-child(3){animation-duration:21s}
+@keyframes nhWaveMove{to{transform:translateX(-180px)}}
+.nh-hero>*{animation:nhRise .7s cubic-bezier(.2,.7,.2,1) both}
+.nh-hero>*:nth-child(2){animation-delay:.08s}
+.nh-hero>*:nth-child(3){animation-delay:.16s}
+.nh-hero>*:nth-child(4){animation-delay:.24s}
+.nh-hero>*:nth-child(5){animation-delay:.32s}
+.nh-hero>*:nth-child(6){animation-delay:.4s}
+.nh-hero>*:nth-child(7){animation-delay:.48s}
+@keyframes nhRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.nh-stats>div{animation:nhRise .6s cubic-bezier(.2,.7,.2,1) both}
+.nh-stats>div:nth-child(2){animation-delay:.12s}
+.nh-stats>div:nth-child(3){animation-delay:.24s}
+/* view transitions: every block rises in with a light stagger on every route */
+.content>*{animation:viewIn .5s cubic-bezier(.2,.7,.2,1) both}
+.content>*:nth-child(2){animation-delay:.05s}
+.content>*:nth-child(3){animation-delay:.1s}
+.content>*:nth-child(4){animation-delay:.15s}
+.content>*:nth-child(5){animation-delay:.2s}
+.content>*:nth-child(n+6){animation-delay:.24s}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cards>.card:nth-child(2){animation-delay:.06s}
+.cards>.card:nth-child(3){animation-delay:.12s}
+.cards>.card:nth-child(4){animation-delay:.18s}
+.cards>.card:nth-child(5){animation-delay:.24s}
+.cards>.card:nth-child(n+6){animation-delay:.3s}
+.card.click{transition:transform .3s,border-color .3s}
+.card.click:hover{transform:translateY(-3px)}
+.card.click:active{transform:translateY(0) scale(.99)}
+.btn:active,.nh-btn:active{transform:scale(.96)}
+.nh-cat{transition:transform .25s,border-color .25s,color .25s}
+.nh-cat:hover{transform:translateY(-2px)}
+.nh-card .ic{transition:transform .3s}
+.nh-card:hover .ic{transform:translateY(-2px) scale(1.08)}
+/* verified directory + deals */
+.dir-card .dir-line{margin:0 0 8px;line-height:1.85;font-size:14px}
+.dir-card .dir-line .ic{width:15px;height:15px;vertical-align:-3px;color:var(--gold)}
+.dir-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dir-phone,.dir-web{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:6px 14px;font-size:13px;text-decoration:none;color:var(--gold);transition:border-color .25s,background .25s,transform .25s}
+.dir-phone:hover,.dir-web:hover{border-color:var(--gold);background:rgba(201,162,75,.08);transform:translateY(-1px)}
+.dir-phone .ic,.dir-web .ic{width:14px;height:14px}
+.dir-note{border-inline-start:3px solid var(--gold)}
+.dir-note p{margin:0;line-height:1.9;font-size:13.5px;color:var(--mute)}
+}
+@media screen and (prefers-reduced-motion: reduce){
+  .nh-sun,.nh-sun::before,.nh-sun::after{animation:none}
+  .nh-waves path{animation:none}
+  .nh-hero>*,.nh-stats>div,.content>*,.cards>.card{animation:none}
+  .card.click,.nh-cat,.nh-card .ic,.dir-phone,.dir-web{transition:none}
+}

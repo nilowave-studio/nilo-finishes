@@ -94,3 +94,11 @@ html[data-theme=dark]{background:#0b1220}
   [data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:none}
   [data-theme=dark] .bar i{transition:none !important}
 }
+/* v1.3: gold shimmer on the hero accent word (dark theme) */
+@media screen{
+[data-theme=dark] .nh-w{background:linear-gradient(100deg,var(--gold-v) 25%,var(--papyrus-v) 50%,var(--gold-v) 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nhShimmer 4.5s ease-in-out infinite}
+@keyframes nhShimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+}
+@media screen and (prefers-reduced-motion: reduce){
+  [data-theme=dark] .nh-w{animation:none}
+}
