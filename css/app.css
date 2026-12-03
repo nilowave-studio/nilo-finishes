@@ -363,3 +363,8 @@ input[type=file]::file-selector-button{background:var(--card);color:var(--gold,#
 .star{background:none;border:0;font-size:18px;color:var(--mute);cursor:pointer;padding:0 2px}
 .star.on{color:var(--gold,#C9A24B)}
 .chip.warn-chip{color:var(--warn)}
+
+/* v1.14.0 - LTR polish for English UI */
+[dir=ltr] .chat-row.me{justify-content:flex-end}
+[dir=ltr] .chat-row.bot{justify-content:flex-start}
+[dir=ltr] .net-dot{inset-inline-start:auto;left:12px}

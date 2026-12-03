@@ -19,7 +19,7 @@ function viewHome() {
     '<section class="nh-hero"><div class="nh-sun"></div>' +
     '<p class="nh-kicker">من أرض النيل إلى العالم</p>' +
     '<h1>شطّب بيتك <span class="nh-w">بحساب</span>،<br>مش بالتخمين.</h1>' +
-    '<p class="nh-tag"><span>أسعار موثقة بالجنيه، بتاريخها ومصدرها.</span><span>حاسبات كميات لكل بند.</span><span>ميزانيات جاهزة للتصدير إلى <bdi>PDF</bdi> و<bdi>Excel</bdi>.</span><span class="nh-tag-sub">مجانًا. تعمل بلا إنترنت، وبياناتك تبقى على جهازك.</span></p>' +
+    '<p class="nh-tag"><span>أسعار موثقة بالجنيه، بتاريخها ومصدرها.</span><span>حاسبات كميات لكل بند.</span><span>ميزانيات جاهزة للتصدير إلى <bdi>PDF</bdi> و <bdi>Excel</bdi>.</span><span class="nh-tag-sub">مجانًا. تعمل بلا إنترنت، وبياناتك تبقى على جهازك.</span></p>' +
     '<div class="nh-actions"><a class="nh-btn nh-gold" href="#/library">تصفح المكتبة</a><a class="nh-btn nh-ghost" href="#/projects">ابدأ مشروعك</a></div>' +
     '<a class="dsearch nh-search" href="#/search">' + icon('search') + '<span>ابحث عن خامة أو أداة أو مشروع</span></a>' + WAVES + '</section>' +
     '<div class="nh-stats"><div><b>' + ITEMS.length + '</b><small>خامة بأسعار موثقة</small></div><div><b>' + CATS.length + '</b><small>قسم تشطيب</small></div><div><b>' + NAV2.length + '</b><small>أداة وحاسبة</small></div></div>' +
