@@ -384,6 +384,7 @@ function viewProject(id) {
     '<div class="row">' +
     '<button type="button" class="btn ghost small" id="p-pdf">' + icon('pdf', 'ic tiny') + ' PDF</button>' +
     '<a class="btn ghost small" href="#/purchase/' + p.id + '">' + icon('lib', 'ic tiny') + ' المشتريات</a>' +
+    '<a class="btn ghost small" href="#/projshare/' + p.id + '">' + icon('share', 'ic tiny') + ' مشاركة</a>' +
     '<a class="btn primary small" href="#/site/' + p.id + '">' + icon('bricks', 'ic tiny') + ' إدارة الموقع</a>' +
     '<button type="button" class="btn ghost small" id="p-csv">' + icon('xls', 'ic tiny') + ' Excel</button>' +
     '<button type="button" class="btn danger small" id="p-del">' + icon('trash', 'ic tiny') + ' حذف</button></div></div>' +

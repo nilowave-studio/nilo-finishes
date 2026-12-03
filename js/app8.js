@@ -206,6 +206,14 @@ function bkImport(file) {
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
+      if (d && d.nf === 'project' && d.project && Array.isArray(d.project.items)) {
+        const np = d.project;
+        if (store.projects.some(x => x.id === np.id)) np.id = uid();
+        store.projects.push(np); save();
+        toast('استُورد المشروع «' + (np.name || '') + '»');
+        location.hash = '#/project/' + np.id;
+        return;
+      }
       if (!d || !d.store || !Array.isArray(d.store.projects)) { toast('الملف ليس نسخة Nilo Finishes'); return; }
       if (!confirm('استبدال كل بيانات هذا الجهاز بمحتوى النسخة بتاريخ ' + (d.date || 'غير معروف') + '؟')) return;
       store = d.store; save(); route(); toast('استُرجعت النسخة');

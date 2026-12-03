@@ -112,6 +112,7 @@ function closeoutPDF() {
     '<div class="p-note"><b>القيمة التقديرية:</b> ' + range(t.min, t.max) + ' بأسعار المكتبة المنشورة.</div>' +
     '<div class="p-note"><b>الدفعات:</b> تحصّل ' + money(paid) + (total ? ' من إجمالي مجدول ' + money(total) : '') + '.</div>' +
     (warrRows ? '<div class="p-note"><b>ضمانات الصنعة:</b><table class="p-tbl"><thead><tr><th>المرحلة</th><th>الضمان</th></tr></thead><tbody>' + warrRows + '</tbody></table></div>' : '') +
+    (p.photos && p.photos.length ? '<div class="p-note"><b>صور التوثيق (' + p.photos.length + '):</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">' + p.photos.slice(0, 12).map(x => '<figure style="margin:0"><img src="' + x.img + '" style="width:100%;border:1px solid #ddd;border-radius:6px"><figcaption style="font-size:8pt;color:#555">' + esc(x.caption || '') + ' · ' + esc(x.date || '') + '</figcaption></figure>').join('') + '</div>' + (p.photos.length > 12 ? '<small>+ ' + (p.photos.length - 12) + ' صورة أخرى في سجل التطبيق.</small>' : '') + '</div>' : '') +
     '<div class="p-note"><b>تقييم العميل:</b> ' + esc(starsTxt) + (r.note ? '<br>«' + esc(r.note) + '»' : '') + '</div>' +
     '<div class="p-note" style="display:flex;justify-content:space-between;margin-top:28px"><span>توقيع المقاول<br><br>...............</span><span>توقيع العميل<br><br>...............</span></div>' +
     '<div class="p-note">تقرير توثيقي أُعدّ بواسطة Nilo Finishes وليس محضر استلام قانونيًا ما لم يوقّعه الطرفان.</div>' +

@@ -30,6 +30,8 @@ const L10N_TOOLS = {
   duel: ['Two-quote item duel', 'The same item from two contractors - who is cheaper per item and overall.'],
   lvlcmp: ['Finishing level comparison', 'Published turnkey per-meter prices for both levels side by side in your city.'],
   citycmp: ['Cross-city price comparison', 'Your logged prices grouped by each supplier city - cheapest city first.'],
+  profits: ['Project profits dashboard', 'All your projects: cost, value, expected profit and per-item margin.'],
+  cprofile: ['Contractor profile', 'Your identity, works and client ratings in one page.'],
   assistant: ['Smart assistant', 'Ask about any material or tool - answers instantly from your device.'],
   contract: ['Contract generator', 'A printable contracting agreement with clauses and payments from your project.'],
   quotecompare: ['Compare contractor quotes', 'Log received quotes and compare them to the published range per city.'],
