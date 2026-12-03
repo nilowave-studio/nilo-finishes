@@ -1,5 +1,5 @@
 /* Offline cache: app shell only. No data ever leaves the device. */
-const CACHE = 'nilo-finishes-v1.3.0';
+const CACHE = 'nilo-finishes-v1.3.1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/theme.css', 'css/finishes.css',
   'js/data.js', 'js/data2.js', 'js/data3.js', 'js/home.js', 'js/app.js', 'js/app2.js', 'js/shell.js',
@@ -13,5 +13,5 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r => r || fetch(e.request)));
 });
