@@ -419,9 +419,9 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'concrete', 'currency', 'installment', 'rental', 'appliances', 'colors', 'paintcalc', 'loads', 'duration']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'lvlcmp', 'concrete', 'currency', 'installment', 'rental', 'appliances', 'colors', 'paintcalc', 'loads', 'duration']],
   ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure', 'pricelog']],
-  ['أدلة ومراجع', ['labor', 'quotecompare', 'pricecmp', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
+  ['أدلة ومراجع', ['labor', 'quotecompare', 'duel', 'pricecmp', 'citycmp', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
   ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'gantt', 'dues', 'forget', 'handover', 'closeout', 'assistant', 'suppliers', 'boq', 'export', 'backup']],
   ['إلهام', ['styles', 'gallery']]
 ];
@@ -496,6 +496,7 @@ function route3(h) {
   if (typeof route11 === 'function' && route11(h)) return true;
   if (typeof route13 === 'function' && route13(h)) return true;
   if (typeof route14 === 'function' && route14(h)) return true;
+  if (typeof route15 === 'function' && route15(h)) return true;
   return false;
 }
 function bind3() {

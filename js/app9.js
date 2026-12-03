@@ -100,10 +100,18 @@ function viewPriceCmp() {
     const min = entries.length ? entries[0].price : 0;
     const name = logs[0].itemName || (itemOf(logs[0].itemId) || {}).name || 'خامة';
     const unit = logs[0].unit || '';
+    const lib = itemOf(logs[0].itemId);
+    const libChip = l => {
+      if (!lib || !lib.min) return '';
+      if (l.price < lib.min) return '<span class="chip st-active">أقل من المكتبة ' + Math.round((lib.min - l.price) / lib.min * 100) + '%</span>';
+      if (l.price > lib.max) return '<span class="chip warn-chip">أعلى من المكتبة ' + Math.round((l.price - lib.max) / lib.max * 100) + '%</span>';
+      return '<span class="chip">داخل نطاق المكتبة</span>';
+    };
     const rows = entries.map(l =>
       '<tr><td>' + esc(l.place || 'بدون مكان') + '</td><td class="num"><b>' + money(l.price) + '</b> <small>/ ' + esc(unit) + '</small></td>' +
-      '<td>' + esc(l.date) + '</td><td>' + (l.price === min && entries.length > 1 ? '<span class="chip st-active">أقل سعر</span>' : '') + priceChangeChip(l.itemId, l.place || '', l) + '</td></tr>').join('');
+      '<td>' + esc(l.date) + '</td><td>' + (l.price === min && entries.length > 1 ? '<span class="chip st-active">أقل سعر</span>' : '') + priceChangeChip(l.itemId, l.place || '', l) + libChip(l) + '</td></tr>').join('');
     return '<div class="card"><div class="card-h"><h3>' + esc(name) + '</h3><span class="chip">' + entries.length + ' مصدر</span></div>' +
+      (lib && lib.min ? '<p class="muted" style="margin:0 4px 8px">نطاق المكتبة: ' + range(lib.min, lib.max) + ' / ' + esc(lib.unit || unit) + '</p>' : '') +
       '<div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>المكان</th><th class="num">آخر سعر</th><th>التاريخ</th><th>المقارنة</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
   }).join('');
   return pg('مقارنة أسعار الموردين',

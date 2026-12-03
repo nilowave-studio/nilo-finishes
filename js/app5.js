@@ -45,21 +45,25 @@ function viewPurchase(pid) {
   const p = store.projects.find(x => x.id === pid);
   if (!p) { location.hash = '#/projects'; return ''; }
   const groups = {};
-  p.items.forEach(e => {
+  p.items.forEach((e, ix) => {
     const it = itemOf(e.key.split('@')[0]);
     const g = (it && CATS.find(c => c.id === it.cat) || {}).name || 'أخرى';
-    (groups[g] = groups[g] || []).push(e);
+    (groups[g] = groups[g] || []).push({ e: e, ix: ix });
   });
+  const boughtCount = p.items.filter(e => e.bought).length;
   const cards = Object.keys(groups).map(g => {
-    const rows = groups[g].map(e => {
-      const t = entryTotals(e);
-      return '<li><div class="grow"><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + '</small></div><b>' + range(t.min, t.max) + '</b></li>';
+    const rows = groups[g].map(x => {
+      const e = x.e, t = entryTotals(e);
+      return '<li><label class="crow" style="gap:8px;align-items:center"><input type="checkbox" data-q5="pubuy:' + p.id + ':' + x.ix + '"' + (e.bought ? ' checked' : '') + '>' +
+        '<div class="grow"' + (e.bought ? ' style="opacity:.55;text-decoration:line-through"' : '') + '><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + '</small></div><b>' + range(t.min, t.max) + '</b></label></li>';
     }).join('');
-    const t = groups[g].reduce((s2, e) => { const tt = entryTotals(e); return { min: s2.min + tt.min, max: s2.max + tt.max }; }, { min: 0, max: 0 });
+    const t = groups[g].reduce((s2, x) => { const tt = entryTotals(x.e); return { min: s2.min + tt.min, max: s2.max + tt.max }; }, { min: 0, max: 0 });
     return '<div class="card"><div class="card-h"><h3>' + esc(g) + '</h3><b class="gold-t">' + range(t.min, t.max) + '</b></div><ul class="list">' + rows + '</ul></div>';
   }).join('');
+  const boughtStat = p.items.length ? '<div class="stats"><div class="stat"><small>تم شراؤه</small><b>' + boughtCount + '/' + p.items.length + '</b><em>علّم ما اشتريته ليبقى محفوظًا</em></div></div>' : '';
   return shell('<div class="page-h"><a class="btn ghost small" href="#/project/' + p.id + '">' + icon('back', 'ic tiny') + ' ' + esc(p.name) + '</a><h1>قائمة المشتريات</h1></div>' +
     '<p class="muted">بنود «' + esc(p.name) + '» مجمعة حسب قسم المورد - اطبعها أو انسخها لكل مورد.</p>' +
+    boughtStat +
     '<div class="row wrap" style="margin-bottom:10px"><button type="button" class="btn ghost small" data-q5="puprint:' + p.id + '">' + icon('pdf', 'ic tiny') + ' طباعة / PDF</button>' +
     '<button type="button" class="btn ghost small" data-q5="puwa:' + p.id + '">نسخ نص واتساب</button></div>' +
     (cards || '<div class="empty">لا بنود بعد.</div>'), 'projects');
@@ -183,7 +187,11 @@ document.addEventListener('click', e => {
   const n = e.target.closest && e.target.closest('[data-q5]');
   if (!n) return;
   const a = n.dataset.q5.split(':'), act = a[0], id = a[1];
-  if (act === 'qinv') { const q = q5Find(id); if (q) invoicePDF(q); }
+  if (act === 'pubuy') {
+    const p = store.projects.find(x => x.id === id);
+    if (p && p.items[+a[2]]) { p.items[+a[2]].bought = !p.items[+a[2]].bought; save(); $('#app').innerHTML = viewPurchase(id); }
+  }
+  else if (act === 'qinv') { const q = q5Find(id); if (q) invoicePDF(q); }
   else if (act === 'qappr') {
     const q = q5Find(id); if (!q) return;
     const link = approvalLink(q);
