@@ -419,7 +419,8 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'installment', 'rental', 'appliances', 'colors']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'installment', 'rental', 'appliances', 'colors']],
+  ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure']],
   ['أدلة ومراجع', ['labor', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
   ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'site']],
   ['إلهام', ['styles', 'gallery']]
@@ -487,6 +488,7 @@ function route3(h) {
   if (h.startsWith('shared/')) { app.innerHTML = viewShared(h.slice(7)); return true; }
   if (h.startsWith('plan-shared/')) { app.innerHTML = viewSharedPlan(h.slice(12)); return true; }
   if (typeof route6 === 'function' && route6(h)) return true;
+  if (typeof route7 === 'function' && route7(h)) return true;
   return false;
 }
 function bind3() {
