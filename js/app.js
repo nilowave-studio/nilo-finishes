@@ -20,6 +20,7 @@ const IC = {
   link: '<path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   bricks: '<path d="M3 8h18v12H3z"/><path d="M3 12h18M3 16h18M9 8v4M15 12v4M9 16v4"/>',
   lib: '<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>',
+  car: '<path d="M3.5 16.5v-3.2c0-.8.3-1.5.8-2.1L6.3 8c.5-1 1.4-1.6 2.5-1.6h6.4c1.1 0 2 .6 2.5 1.6l2 3.2c.5.6.8 1.3.8 2.1v3.2"/><path d="M3.5 16.5h17v2h-3v-1.2H6.5v1.2h-3z"/><path d="M7 11h10"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 15h.01M12 15h.01M15 15h.01"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   compare: '<path d="M8 3v18M16 3v18"/><path d="M3 8h5M3 16h5M16 8h5M16 16h5"/>',
@@ -98,6 +99,7 @@ function sideFoot() {
   return '<div class="side-foot"><div class="sf-label">تطبيقات Nilo</div>' +
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
     '<div class="sf-brand">Nilowave Studio<span class="sf-tag">من أرض النيل إلى العالم</span></div></div>';
 }
 function shell(content, active) {
