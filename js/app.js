@@ -27,6 +27,9 @@ const IC = {
   pdf: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
   xls: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12l6 6M15 12l-6 6"/>',
   back: '<path d="M15 6l-6 6 6 6"/>',
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>',
   date: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/>'
 };
@@ -68,21 +71,46 @@ function applyTheme(t) {
 
 /* ---------- layout ---------- */
 const NAV = [
-  { route: '', icon: 'lib', label: 'المكتبة' },
+  { route: '', icon: 'home', label: 'الرئيسية' },
+  { route: 'library', icon: 'lib', label: 'المكتبة' },
   { route: 'projects', icon: 'folder', label: 'مشاريعي' },
   { route: 'tools', icon: 'calc', label: 'الأدوات' },
   { route: 'about', icon: 'info', label: 'حول' }
 ];
+const MOBILE_NAV = ['', 'library', 'projects', 'tools'];
+const NAV_GROUPS = [
+  ['', ['']],
+  ['الخامات والميزانية', ['library', 'projects', 'compare']],
+  ['الأدوات', ['tools']],
+  ['', ['about']]
+];
+const LOGO = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>';
+const NAV_ALL = NAV.concat([{ route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }]);
+function navGrouped(active, cls) {
+  return NAV_GROUPS.map(g => (g[0] ? '<div class="nav-grp">' + g[0] + '</div>' : '') + g[1].map(k => {
+    const n = NAV_ALL.find(x => x.route === k);
+    return '<a class="' + cls + (active === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>';
+  }).join('')).join('');
+}
 function shell(content, active) {
-  const brand = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>';
-  return '<div class="layout">' +
-    '<aside class="side"><div class="brand">' + brand + '<div><b>Nilo Finishes</b><small>نيلو للتشطيبات</small></div></div>' +
-    NAV.map(n => '<a class="nav-item' + (n.route === active ? ' active' : '') + '" href="#/' + n.route + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>').join('') +
+  const searchLink = '<a class="nav-item' + (active === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>بحث</span></a>';
+  const bottom = MOBILE_NAV.map(k => {
+    const n = NAV.find(x => x.route === k);
+    return '<a class="tab' + (active === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>';
+  }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(active) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>المزيد</span></a>';
+  return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Finishes</b><small>نيلو للتشطيبات</small></div></div><nav>' + searchLink + navGrouped(active, 'nav-item') + '</nav>' +
     '<div class="side-foot">من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside>' +
-    '<div class="main"><div class="top"><div class="brand-m">' + brand + '<b>Nilo Finishes</b></div></div>' +
-    '<div class="content">' + content + '</div></div>' +
-    '<nav class="tabbar">' + NAV.map(n => '<a class="tab' + (n.route === active ? ' active' : '') + '" href="#/' + n.route + '">' + icon(n.icon) + '<span>' + n.label + '</span></a>').join('') + '</nav>' +
-    '</div>';
+    '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Finishes</b></div><span class="grow"></span>' +
+    '<a class="iconbtn" href="#/search" aria-label="بحث">' + icon('search') + '</a>' +
+    '<button type="button" class="iconbtn" data-act="menu" aria-label="القائمة">' + icon('menu') + '</button></header>' +
+    '<div class="content">' + content + '</div></main>' +
+    '<nav class="tabbar">' + bottom + '</nav>' +
+    '<div class="drawer-wrap" id="nf-drawer"><div class="drawer-bg" data-act="menu-close"></div><aside class="drawer">' +
+    '<div class="drawer-h"><div class="brand-m">' + LOGO + '<b>Nilo Finishes</b></div><span class="grow"></span>' +
+    '<button type="button" class="iconbtn" data-act="menu-close" aria-label="إغلاق">×</button></div>' +
+    '<a class="dsearch" href="#/search">' + icon('search') + '<span>ابحث في المكتبة والأدوات والمشاريع</span></a>' +
+    '<nav>' + navGrouped(active, 'd-item') + '</nav>' +
+    '<div class="side-foot">من Nilowave Studio<br>من أرض النيل إلى العالم</div></aside></div></div>';
 }
 
 /* ---------- library ---------- */
@@ -115,7 +143,7 @@ function viewLibrary() {
     '<select id="sort" class="inline-sel"><option value="name">بالاسم</option><option value="lo">السعر: من الأقل</option><option value="hi">السعر: من الأعلى</option></select></div>' +
     chips +
     '<div class="cards">' + cards + '</div>' +
-    '<div class="card" style="margin-top:14px"><small>' + esc(DISCLAIMER) + '</small></div>', '');
+    '<div class="card" style="margin-top:14px"><small>' + esc(DISCLAIMER) + '</small></div>', 'library');
 }
 
 /* ---------- calculators ---------- */
@@ -207,7 +235,7 @@ function calcRun(i) {
 /* ---------- item view ---------- */
 function viewItem(id) {
   const i = itemOf(id);
-  if (!i) { location.hash = '#/'; return ''; }
+  if (!i) { location.hash = '#/library'; return ''; }
   const c = catOf(i.cat);
   setTimeout(() => { runCalc(i); }, 0);
   return shell(
@@ -461,13 +489,18 @@ function exportPDF(p) {
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const app = $('#app');
-  if (h.startsWith('item/')) app.innerHTML = viewItem(h.slice(5));
+  if (h === '') app.innerHTML = viewHome();
+  else if (h === 'search') app.innerHTML = viewSearch();
+  else if (h === 'more') app.innerHTML = viewMore();
+  else if (h === 'library') app.innerHTML = viewLibrary();
+  else if (h.startsWith('item/')) app.innerHTML = viewItem(h.slice(5));
   else if (h.startsWith('project/')) app.innerHTML = viewProject(h.slice(8));
   else if (h === 'projects') app.innerHTML = viewProjects();
   else if (h === 'compare') app.innerHTML = viewCompare();
   else if (h === 'about') app.innerHTML = viewAbout();
   else if (typeof route2 === 'function' && route2(h)) {} // handled in app2.js
   else app.innerHTML = viewLibrary();
+  closeDrawer();
   bind();
   if (typeof bind2 === 'function') bind2();
   window.scrollTo(0, 0);
