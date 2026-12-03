@@ -149,6 +149,9 @@ function viewSiteHub(pid) {
     link('#/site-plan/' + p.id, 'clock', 'الجدول الزمني ومراحل الدفع', pr.st + '% منفذ · ' + money(pr.pt - pr.pd) + ' دفعات متبقية') +
     link('#/site-photos/' + p.id, 'camera', 'صور قبل وبعد وملاحظات الموقع', p.photos.length + ' صورة · ' + p.notes.length + ' ملاحظة') +
     link('#/site-workers/' + p.id, 'users', 'حضور العمال والأجور', p.workers.length + ' عامل مسجل') +
+    link('#/sitelog/' + p.id, 'logbook', 'دفتر يومية الموقع', p.dayLog.length + ' يومية مسجلة') +
+    link('#/siteexp/' + p.id, 'wallet', 'مصاريف الموقع وعهدة العمال', money(p.expenses.reduce((sm, x) => sm + x.amount, 0)) + ' مصاريف · ' + p.custody.length + ' عهدة') +
+    link('#/siteissues/' + p.id, 'bug', 'تتبع عيوب الموقع', p.issues.filter(i2 => !i2.fixed).length + ' عيب مفتوح من ' + p.issues.length) +
     '<div class="row wrap" style="margin-top:10px"><a class="btn ghost small" href="#/project/' + p.id + '">' + icon('folder', 'ic tiny') + ' الميزانية والبنود</a></div>', 'projects');
 }
 

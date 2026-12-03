@@ -21,6 +21,8 @@ const L10N_TOOLS = {
   tiles: ['Tile layout patterns', 'Tile distribution, cuts and waste per laying pattern.'],
   moodboard: ['Color boards', 'Four ready boards with real Jotun codes.'],
   govcost: ['Cost per meter by governorate', 'Turnkey finishing total by city and level.'],
+  gantt: ['Project Gantt timeline', 'Your project stages on a timeline with start dates and expected handover.'],
+  dues: ['Payment due reminders', 'All unpaid payments with due dates, plus a WhatsApp reminder to the client.'],
   assistant: ['Smart assistant', 'Ask about any material or tool - answers instantly from your device.'],
   contract: ['Contract generator', 'A printable contracting agreement with clauses and payments from your project.'],
   quotecompare: ['Compare contractor quotes', 'Log received quotes and compare them to the published range per city.'],

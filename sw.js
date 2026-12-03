@@ -1,8 +1,8 @@
 /* Offline cache: app shell only. No data ever leaves the device. */
-const CACHE = 'nilo-finishes-v1.14.0';
+const CACHE = 'nilo-finishes-v1.15.0';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/theme.css', 'css/finishes.css',
-  'js/data.js', 'js/data2.js', 'js/data3.js', 'js/data4.js', 'js/app3.js', 'js/home.js', 'js/app.js', 'js/app2.js', 'js/app4.js', 'js/app5.js', 'js/app6.js', 'js/app7.js', 'js/app8.js', 'js/app9.js', 'js/app10.js', 'js/app11.js', 'js/app12.js', 'js/vendor-qrcode.js', 'js/shell.js',
+  'js/data.js', 'js/data2.js', 'js/data3.js', 'js/data4.js', 'js/app3.js', 'js/home.js', 'js/app.js', 'js/app2.js', 'js/app4.js', 'js/app5.js', 'js/app6.js', 'js/app7.js', 'js/app8.js', 'js/app9.js', 'js/app10.js', 'js/app11.js', 'js/app12.js', 'js/app13.js', 'js/vendor-qrcode.js', 'js/shell.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/cairo-arabic-400-normal.woff2', 'fonts/cairo-arabic-600-normal.woff2', 'fonts/cairo-arabic-700-normal.woff2',
   'fonts/cairo-latin-400-normal.woff2', 'fonts/cairo-latin-600-normal.woff2', 'fonts/cairo-latin-700-normal.woff2',
