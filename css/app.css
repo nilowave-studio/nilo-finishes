@@ -378,3 +378,7 @@ input[type=file]::file-selector-button{background:var(--card);color:var(--gold,#
 .gantt-track{flex:1;height:16px;background:var(--panel2);border-radius:8px;position:relative;overflow:hidden}
 .gantt-track i{position:absolute;top:2px;bottom:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:6px;opacity:.85}
 .gantt-track i.g-done{background:var(--in)}
+
+/* v1.17.1: keep page actions clear of the fixed install banner */
+body.ib-on .content{padding-bottom:170px}
+body.has-update .content{padding-bottom:70px}
