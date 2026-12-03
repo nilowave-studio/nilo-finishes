@@ -1,5 +1,5 @@
 /* Offline cache: app shell only. No data ever leaves the device. */
-const CACHE = 'nilo-finishes-v1.5.1';
+const CACHE = 'nilo-finishes-v1.5.2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/theme.css', 'css/finishes.css',
   'js/data.js', 'js/data2.js', 'js/data3.js', 'js/data4.js', 'js/app3.js', 'js/home.js', 'js/app.js', 'js/app2.js', 'js/shell.js',
