@@ -12,6 +12,7 @@ Object.assign(IC, {
 function s9() {
   storeInit();
   if (!Array.isArray(store.suppliers)) store.suppliers = [];
+  if (!Array.isArray(store.priceLog)) store.priceLog = [];
   return store;
 }
 
