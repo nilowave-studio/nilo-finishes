@@ -451,6 +451,7 @@ const SOCIALS = [
 ];
 const NILO_SURFACES = [
   { n: 'Nilo Freelance', d: 'تطبيق مجاني للفريلانسر يعمل على جهازك.', u: 'https://nilowave-studio.github.io/nilo-freelance/', ic: 'folder' },
+  { n: 'Nilo Courses', d: 'دورات مجانية بتقدم محفوظ على جهازك.', u: 'https://nilowave-studio.github.io/nilo-courses/', ic: 'link' },
   { n: 'موقع Nilowave Studio', d: 'الاستوديو وكل أدواته المجانية.', u: 'https://nilowave.pages.dev/', ic: 'link' },
   { n: 'متجر Nilowave على Gumroad', d: 'قوالب ومنتجات رقمية.', u: 'https://nilowave.gumroad.com/', ic: 'lib' }
 ];
