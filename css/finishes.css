@@ -213,3 +213,10 @@ textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px soli
 
 .bar-prog{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:6px 0 14px}.bar-prog i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s}
 .qe-opts{display:grid;gap:10px}.qe-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}.qe-opt small{color:var(--mute)}.qe-opt.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;color:var(--gold)}
+
+/* animated app emblem (replaces the sun) */
+.nh-emb{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-emb svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);animation:embG 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes embG{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.nh-embglow{animation:none}}
