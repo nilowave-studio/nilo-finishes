@@ -3,7 +3,17 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.5.0';
+  var VERSION = '1.5.1';
+
+  /* What's new: per-version Arabic changelog shown in the Updates card. */
+  var UPDATES_LOG = [
+    { v: '1.5.1', d: '2026-12-03', items: ['قسم التحديثات أصبح أوضح: حالة التحقق والنتيجة تظهران داخل البطاقة مباشرة.', 'شارة ذهبية على تبويب "المزيد" عند توفر تحديث جديد.', 'قائمة "ما الجديد" بأهم مزايا كل إصدار وتاريخه.', 'زر "حدّث الآن" يجلب أحدث نسخة فورًا ويبقي بياناتك كما هي.', 'إصلاح انقطاع بطاقة التحديثات خلف شريط التبويبات السفلي.'] },
+    { v: '1.5.0', d: '2026-12-03', items: ['ترتيب شبكة الأقسام وتوسيط زر الرئيسية في الشريط السفلي.'] },
+    { v: '1.4.0', d: '2026-12-03', items: ['كل ما كان "قريبًا" أصبح يعمل: المفضلة، وروابط المشاركة، وتنبيهات الأسعار، وملخص الأسعار، ومسرد المصطلحات والنصائح، وتقييماتك الخاصة، وتلوين صورة الغرفة، ووضع المقاول الكامل.', 'أقسام قابلة للطي وقسم جديد لروابطنا وتطبيقاتنا.'] },
+    { v: '1.3.1', d: '2026-12-03', items: ['تحسين التخزين المؤقت وفتح الروابط المشاركة.'] },
+    { v: '1.3.0', d: '2026-12-03', items: ['طبقة حركة أغنى: شمس متحركة وأمواج متدفقة وانتقالات متتابعة بين الصفحات.', 'دليل مقاولين موثق وعروض محلات بدل صفحات "قريبًا".'] },
+    { v: '1.2.0', d: '2026-12-03', items: ['شريط علوي وبحث عام في كل المحتوى وصفحة "المزيد".', 'شاشة رئيسية بأسلوب نايلو ويف.'] }
+  ];
 
   function reducedMotion() {
     try { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
@@ -13,17 +23,60 @@
   var refreshing = false;
 
   function showUpdateBanner() {
+    document.body.classList.add('has-update');
+    setUpd('available');
     if (document.getElementById('upd-banner')) return;
     var b = document.createElement('div');
     b.id = 'upd-banner'; b.className = 'upd-banner';
     b.innerHTML = '<span>يتوفر تحديث جديد للتطبيق.</span><button type="button" class="btn primary small" id="upd-go">حدّث الآن</button>';
     document.body.appendChild(b);
-    document.getElementById('upd-go').addEventListener('click', function () {
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); }
-        else location.reload();
-      });
-    });
+    document.getElementById('upd-go').addEventListener('click', applyUpdate);
+  }
+
+  /* Inline status in the Updates card: checking / latest / available / updating / error. */
+  function setUpd(state, note) {
+    var st = document.getElementById('upd-status');
+    if (!st) return;
+    var chk = document.getElementById('nf-check-updates'), now = document.getElementById('nf-update-now');
+    if (chk) chk.disabled = (state === 'checking' || state === 'updating');
+    if (now) now.hidden = (state !== 'available');
+    st.hidden = false;
+    if (state === 'checking') { st.className = 'upd-status info'; st.innerHTML = '<span class="upd-spin"></span><span>جارٍ التحقق من التحديثات…</span>'; }
+    else if (state === 'latest') { st.className = 'upd-status ok'; st.innerHTML = '<span class="upd-mark">✓</span><span>أنت على أحدث إصدار</span>'; }
+    else if (state === 'available') { st.className = 'upd-status info'; st.innerHTML = '<span class="upd-dot"></span><span>يتوفر تحديث جديد</span>'; }
+    else if (state === 'updating') { st.className = 'upd-status info'; st.innerHTML = '<span class="upd-spin"></span><span>جارٍ تنزيل التحديث وتثبيته…</span><span class="upd-bar"><i></i></span>'; }
+    else { st.className = 'upd-status err'; st.innerHTML = '<span class="upd-mark">!</span><span>' + (note || 'تعذّر التحقق الآن. تحقق من الاتصال وحاول مرة أخرى.') + '</span>'; }
+  }
+
+  function checkUpdates() {
+    if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) { setUpd('latest'); return; }
+    setUpd('checking');
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) { setUpd('latest'); return; }
+      var had = !!reg.waiting;
+      reg.update().then(function () {
+        setTimeout(function () {
+          if (reg.waiting || had) showUpdateBanner(); else setUpd('latest');
+        }, 1500);
+      }).catch(function () { setUpd('error'); });
+    }).catch(function () { setUpd('error'); });
+  }
+
+  /* Force the newest service worker + cache now. User data (IndexedDB/localStorage) is never touched. */
+  function applyUpdate() {
+    setUpd('updating');
+    if (!('serviceWorker' in navigator)) { location.reload(); return; }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); setTimeout(function () { location.reload(); }, 6000); }
+      else if (reg) {
+        reg.update().then(function () {
+          setTimeout(function () {
+            if (reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); setTimeout(function () { location.reload(); }, 6000); }
+            else location.reload();
+          }, 1500);
+        }).catch(function () { location.reload(); });
+      } else location.reload();
+    }).catch(function () { location.reload(); });
   }
 
   function watchReg(reg) {
@@ -160,45 +213,27 @@
     new MutationObserver(function () { animateStats(); }).observe(appEl, { childList: true });
   }
 
-  /* ---------- about view: version + manual update check ---------- */
+  /* ---------- updates card (rendered inside the About view) ---------- */
   function updatesCard() {
-    return '<div class="card"><div class="card-h"><h3>التحديثات</h3></div>' +
+    var log = UPDATES_LOG.map(function (e) {
+      return '<div class="upd-v"><b>v' + e.v + '</b> <small>' + e.d + '</small><ul>' + e.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    return '<div class="card" id="upd-card"><div class="card-h"><h3>التحديثات</h3></div>' +
       '<div class="kv"><span>الإصدار الحالي</span><b>v' + VERSION + '</b></div>' +
       '<p class="muted">يتحقق التطبيق من التحديثات تلقائيًا عند الفتح وكل ٣٠ دقيقة. بياناتك تبقى على جهازك مع كل تحديث.</p>' +
-      '<button type="button" class="btn ghost" id="nf-check-updates">التحقق من التحديثات</button></div>';
-  }
-
-  function patchAbout() {
-    if (typeof viewAbout !== 'function' || viewAbout._nfPatched) return;
-    var orig = viewAbout;
-    var patched = function () {
-      var h = orig();
-      var anchor = '<div class="card"><div class="card-h"><h3>من Nilowave Studio</h3></div>';
-      return h.indexOf(anchor) >= 0 ? h.replace(anchor, updatesCard() + anchor) : h + updatesCard();
-    };
-    patched._nfPatched = true;
-    viewAbout = patched;
+      '<div class="upd-status" id="upd-status" hidden></div>' +
+      '<div class="row"><button type="button" class="btn ghost" id="nf-check-updates">التحقق من التحديثات</button>' +
+      '<button type="button" class="btn primary" id="nf-update-now" hidden>حدّث الآن</button></div>' +
+      '<details class="upd-log"><summary>ما الجديد</summary>' + log + '</details></div>';
   }
 
   document.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'nf-check-updates') {
-      var say = (typeof toast === 'function') ? toast : function () {};
-      if (!('serviceWorker' in navigator)) { say('أنت على أحدث إصدار'); return; }
-      say('جارٍ التحقق من التحديثات…');
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (!reg) { say('أنت على أحدث إصدار'); return; }
-        var had = !!reg.waiting;
-        reg.update().then(function () {
-          setTimeout(function () {
-            if (reg.waiting || had) showUpdateBanner(); else say('أنت على أحدث إصدار');
-          }, 1500);
-        }).catch(function () { say('أنت على أحدث إصدار'); });
-      }).catch(function () { say('أنت على أحدث إصدار'); });
-    }
+    if (!e.target) return;
+    if (e.target.id === 'nf-check-updates') checkUpdates();
+    else if (e.target.id === 'nf-update-now') applyUpdate();
   });
 
   /* ---------- boot ---------- */
-  patchAbout();
   initSW();
   animateStats();
   setTimeout(showInstallBanner, 1800);
@@ -214,6 +249,7 @@
     reducedMotion: reducedMotion,
     native: function () { return !!deferred; },
     howTo: showHowTo,
-    showUpdate: showUpdateBanner
+    showUpdate: showUpdateBanner,
+    updatesCard: updatesCard
   };
 })();
