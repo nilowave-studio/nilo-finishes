@@ -323,3 +323,5 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .p2-room-row{cursor:pointer;border-radius:8px;padding:4px 6px}
 .p2-room-row:hover{background:var(--panel2)}
 .btn.sm{padding:7px 12px;font-size:13px}
+
+.act-cost{width:92px;padding:4px 8px;font-size:12.5px;margin-top:4px}

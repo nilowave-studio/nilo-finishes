@@ -305,13 +305,19 @@ function viewContractor() {
   const c = ctInit(), o = c.opt;
   const projOpts = store.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
   const qs = store.quotes.slice().reverse().map((q, ix) => '<li><div class="grow"><b>' + esc(q.no) + '</b> <span class="chip">' + (q.type === 'boq' ? 'مقايسة' : 'عرض سعر') + '</span><br><small>' + esc(q.date) + ' · ' + esc(q.client || 'بدون اسم عميل') + ' · ' + esc(q.project) + '</small></div>' +
-    '<div style="text-align:end"><b>' + range(q.min, q.max) + '</b></div><button type="button" class="icon-btn" data-nf="qdel:' + q.no + '" title="حذف من السجل" aria-label="حذف من السجل">' + icon('trash') + '</button></li>').join('');
+    '<div style="text-align:end"><b>' + range(q.min, q.max) + '</b>' +
+    '<div class="row wrap" style="margin-top:6px;justify-content:flex-end">' +
+    '<button type="button" class="btn ghost sm" data-q5="qinv:' + q.no + '">فاتورة بالضريبة</button>' +
+    '<button type="button" class="btn ghost sm" data-q5="qappr:' + q.no + '">رابط اعتماد</button>' +
+    '<button type="button" class="btn ghost sm" data-q5="qsign:' + q.no + '">' + (q.sig ? 'التوقيع ✓' : 'توقيع العميل') + '</button></div></div>' +
+    '<button type="button" class="icon-btn" data-nf="qdel:' + q.no + '" title="حذف من السجل" aria-label="حذف من السجل">' + icon('trash') + '</button></li>').join('');
   return pg('وضع المقاول',
     '<p class="muted">أصدر مقايسة تفصيلية أو عرض سعر مختصرًا بهوية شركتك من أي مشروع في التطبيق، وسجّل ما أصدرته. كل شيء محفوظ على جهازك.</p>' +
     acc('ct-id', 'هوية الشركة', '<div class="form"><div class="two">' +
       '<label class="fld"><span>اسم الشركة / المقاول</span><input id="ct-name" value="' + esc(c.name) + '" placeholder="مثال: شركة النيل للتشطيبات"></label>' +
       '<label class="fld"><span>الهاتف</span><input id="ct-phone" value="' + esc(c.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></label></div>' +
       '<label class="fld"><span>سطر تعريفي (اختياري)</span><input id="ct-tag" value="' + esc(c.tagline) + '" placeholder="تشطيبات على المفتاح بضمان"></label>' +
+      '<div class="two"><label class="fld"><span>نسبة ض.ق.م على الفواتير %</span><input id="ct-vat" type="number" min="0" max="30" inputmode="decimal" value="' + (store.vatRate == null ? 14 : store.vatRate) + '"></label><label class="fld"><span></span><small class="muted" style="margin-top:22px">تُطبق عند إصدار أي فاتورة من السجل.</small></label></div>' +
       '<div class="two"><label class="fld"><span>العنوان (اختياري)</span><input id="ct-addr" value="' + esc(c.address) + '"></label>' +
       '<label class="fld"><span>السجل التجاري / رقم القيد (اختياري)</span><input id="ct-reg" value="' + esc(c.reg) + '"></label></div>' +
       '<div class="fld"><span>الشعار (اختياري)</span><div class="row wrap">' + (c.logo ? '<img class="ct-logo" src="' + c.logo + '" alt="شعار الشركة">' : '') +
@@ -330,12 +336,14 @@ function viewContractor() {
       '<button type="button" class="btn primary big" id="ct-pdf">' + icon('pdf', 'ic tiny') + ' إصدار PDF باسم شركتك</button></div>' +
       '<small class="note">الأسعار نطاقات استرشادية من المكتبة مضافًا إليها هامشك. يُطبع المستند من نافذة جديدة: اختر «حفظ كـ PDF».</small>'
       : '<div class="empty">أنشئ مشروعًا أولًا من <a href="#/library">المكتبة</a> أو <a href="#/wizard">معالج الغرف</a>.</div>', true) +
-    acc('ct-hist', 'سجل ما أصدرته', store.quotes.length ? '<ul class="list">' + qs + '</ul>' : '<div class="empty">لم تُصدر مستندات بعد.</div>', false, store.quotes.length || ''));
+    acc('ct-hist', 'سجل ما أصدرته', store.quotes.length ? '<ul class="list">' + qs + '</ul>' : '<div class="empty">لم تُصدر مستندات بعد.</div>', false, store.quotes.length || '') +
+    (typeof profitAcc === 'function' ? profitAcc() : ''));
 }
 function ctReadForm() {
   const c = ctInit(), o = c.opt;
   const g = id => { const e = $(id); return e ? e.value : null; };
   if (g('#ct-name') != null) { c.name = g('#ct-name').trim(); c.phone = g('#ct-phone').trim(); c.tagline = g('#ct-tag').trim(); c.address = g('#ct-addr').trim(); c.reg = g('#ct-reg').trim(); }
+  if (g('#ct-vat') != null) store.vatRate = Math.min(30, num(g('#ct-vat'), 14));
   if (g('#ct-type') != null) {
     o.type = g('#ct-type'); o.client = g('#ct-client').trim();
     o.markup = Math.min(100, num(g('#ct-mk'))); o.valid = Math.max(1, num(g('#ct-valid'), 14)) || 14;
@@ -364,7 +372,16 @@ function contractorPDF(p) {
     if (o.type === 'boq') body += '<tr><td colspan="2" style="background:#f0ead9;font-weight:700">' + esc(ph2) + '</td></tr>' + rows + '<tr><td class="n"><b>إجمالي المرحلة</b></td><td class="n"><b>' + range(pMin, pMax) + '</b></td></tr>';
     else body += '<tr><td>' + esc(ph2) + ' <small style="color:#6b7488">(' + items.length + ' بند)</small></td><td class="n">' + range(pMin, pMax) + '</td></tr>';
   });
-  store.quotes.push({ no: no, type: o.type, date: today(), client: o.client, project: p.name, min: Math.round(tot.min), max: Math.round(tot.max) });
+  const snapRows = [];
+  PHASES.forEach(ph2 => {
+    const its = p.items.filter(e => e.phase === ph2);
+    if (!its.length) return;
+    let pMin = 0, pMax = 0;
+    its.forEach(e => { const et = entryTotals(e); pMin += et.min * mk; pMax += et.max * mk; });
+    snapRows.push([ph2, range(pMin, pMax)]);
+  });
+  store.quotes.push({ no: no, type: o.type, date: today(), client: o.client, project: p.name, min: Math.round(tot.min), max: Math.round(tot.max),
+    items: JSON.parse(JSON.stringify(p.items)), rows: snapRows, terms: o.terms, notes: o.notes, valid: o.valid, markup: o.markup });
   save();
   const logo = c.logo ? '<img src="' + c.logo + '" alt="" style="max-height:56px;max-width:140px;margin-inline-end:12px">' : '';
   const w = window.open('', '_blank');
@@ -402,7 +419,7 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'installment', 'rental', 'appliances', 'colors']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'installment', 'rental', 'appliances', 'colors']],
   ['أدلة ومراجع', ['labor', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
   ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor']],
   ['إلهام', ['styles', 'gallery']]
@@ -463,6 +480,10 @@ function route3(h) {
   const map = { favs: viewFavs, alerts: viewAlerts, summary: viewSummary, glossary: viewGlossary, tips: viewTips, ratings: viewRatings };
   if (map[h]) { app.innerHTML = map[h](); return true; }
   if (h === 'plan2d') { app.innerHTML = viewPlan2D(); initPlan2D(); return true; }
+  if (h === 'packages') { app.innerHTML = viewPackages(); return true; }
+  if (h.startsWith('purchase/')) { app.innerHTML = viewPurchase(h.slice(9)); return true; }
+  if (h.startsWith('quote-view/')) { app.innerHTML = viewQuoteView(h.slice(11)); return true; }
+  if (h.startsWith('quote-sign/')) { const no = h.slice(11); app.innerHTML = viewQuoteSign(no); initQuoteSign(no); return true; }
   if (h.startsWith('shared/')) { app.innerHTML = viewShared(h.slice(7)); return true; }
   if (h.startsWith('plan-shared/')) { app.innerHTML = viewSharedPlan(h.slice(12)); return true; }
   return false;

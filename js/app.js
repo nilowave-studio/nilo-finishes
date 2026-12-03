@@ -354,7 +354,8 @@ function viewProject(id) {
       const t = entryTotals(e); pMin += t.min; pMax += t.max;
       return '<li><div class="grow"><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + ' · ' + range(e.min, e.max) + ' / ' + esc(e.unit) +
         ((e.laborMin || e.laborMax) ? ' · مصنعية ' + range(e.laborMin, e.laborMax) + '/' + esc(e.laborUnit) : '') + '</small></div>' +
-        '<div style="text-align:end"><b>' + range(t.min, t.max) + '</b></div>' +
+        '<div style="text-align:end"><b>' + range(t.min, t.max) + '</b>' +
+        '<input class="input act-cost" data-actcost="' + e.key + '" type="number" min="0" inputmode="decimal" placeholder="الفعلي" value="' + (e.actual == null ? '' : e.actual) + '"></div>' +
         '<button type="button" class="icon-btn" data-del="' + e.key + '" title="حذف">' + icon('trash') + '</button></li>';
     }).join('');
     html += '<div class="card"><div class="card-h"><h3>' + esc(ph) + '</h3><b class="gold-t">' + range(pMin, pMax) + '</b></div><ul class="list">' + rows + '</ul></div>';
@@ -365,6 +366,7 @@ function viewProject(id) {
     '<div class="page-h"><a class="btn ghost small" href="#/projects">' + icon('back', 'ic tiny') + ' مشاريعي</a>' +
     '<div class="row">' +
     '<button type="button" class="btn ghost small" id="p-pdf">' + icon('pdf', 'ic tiny') + ' PDF</button>' +
+    '<a class="btn ghost small" href="#/purchase/' + p.id + '">' + icon('lib', 'ic tiny') + ' المشتريات</a>' +
     '<button type="button" class="btn ghost small" id="p-csv">' + icon('xls', 'ic tiny') + ' Excel</button>' +
     '<button type="button" class="btn danger small" id="p-del">' + icon('trash', 'ic tiny') + ' حذف</button></div></div>' +
     '<h1>' + esc(p.name) + '</h1>' +
@@ -373,6 +375,7 @@ function viewProject(id) {
     '<div class="stat warn"><small>الحد الأعلى</small><b>' + money(t.max) + '</b><em>تقريبي</em></div>' +
     '<div class="stat"><small>هامش التوقع</small><b>' + money(t.max - t.min) + '</b><em>بين الأقل والأعلى</em></div></div>' +
     html +
+    '<div class="card"><div class="card-h"><h3>الفعلي مقابل التقديري</h3></div><div id="act-summary">' + actualSummaryHtml(actualRows(p)) + '</div></div>' +
     '<div class="card"><small>الأسعار محفوظة بتاريخ مراجعتها عند الإضافة. حدّث البند من المكتبة إذا تغير سعر السوق. ' + esc(DISCLAIMER) + '</small></div>', 'projects');
 }
 
