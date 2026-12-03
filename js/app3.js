@@ -419,10 +419,10 @@ function logoLoad(file) {
 
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
-  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'installment', 'rental', 'appliances', 'colors']],
+  ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'concrete', 'currency', 'installment', 'rental', 'appliances', 'colors']],
   ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure', 'pricelog']],
   ['أدلة ومراجع', ['labor', 'quotecompare', 'pricecmp', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
-  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'assistant', 'suppliers', 'export', 'backup']],
+  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'assistant', 'suppliers', 'boq', 'export', 'backup']],
   ['إلهام', ['styles', 'gallery']]
 ];
 function viewTools() {
@@ -491,6 +491,7 @@ function route3(h) {
   if (typeof route7 === 'function' && route7(h)) return true;
   if (typeof route8 === 'function' && route8(h)) return true;
   if (typeof route9 === 'function' && route9(h)) return true;
+  if (typeof route10 === 'function' && route10(h)) return true;
   return false;
 }
 function bind3() {
