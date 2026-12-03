@@ -2,16 +2,32 @@
   "name": "Nilo Finishes - نيلو للتشطيبات",
   "short_name": "Nilo Finishes",
   "description": "مكتبة خامات التشطيب بأسعار محدثة، حاسبات كميات، وميزانيات مشاريع. بالعربية، يعمل دون اتصال.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "/nilo-finishes/",
+  "start_url": "/nilo-finishes/",
+  "scope": "/nilo-finishes/",
   "display": "standalone",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#0B1220",
   "theme_color": "#0B1220",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
