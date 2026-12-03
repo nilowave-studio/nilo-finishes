@@ -312,3 +312,14 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 #nf-check-updates:disabled{opacity:.55;cursor:default}
 
 [hidden]{display:none!important}
+
+/* 2D plan designer */
+.p2-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.p2-bar .input{flex:1;min-width:120px}
+.p2-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.p2-t.active{background:var(--gold);color:#0B1220;border-color:var(--gold)}
+.p2-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+#p2-cv{display:block;cursor:crosshair;max-width:none}
+.p2-room-row{cursor:pointer;border-radius:8px;padding:4px 6px}
+.p2-room-row:hover{background:var(--panel2)}
+.btn.sm{padding:7px 12px;font-size:13px}
