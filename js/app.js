@@ -50,6 +50,22 @@ function itemOf(id) { return ITEMS.find(i => i.id === id); }
 function num(v, d) { const n = parseFloat(v); return isNaN(n) || n < 0 ? (d || 0) : n; }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
+/* ---------- theme (6 themes, dark navy/gold is the brand default) ---------- */
+const THEMES = [
+  { id: 'dark', name: 'داكن - هوية نايلو ويف' },
+  { id: 'light', name: 'فاتح' },
+  { id: 'sand', name: 'رملي' },
+  { id: 'ocean', name: 'محيطي' },
+  { id: 'emerald', name: 'زمردي' },
+  { id: 'rose', name: 'وردي' }
+];
+function currentTheme() { try { return localStorage.getItem('nf-theme') || 'dark'; } catch (e) { return 'dark'; } }
+function applyTheme(t) {
+  if (!THEMES.some(x => x.id === t)) t = 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('nf-theme', t); } catch (e) {}
+}
+
 /* ---------- layout ---------- */
 const NAV = [
   { route: '', icon: 'lib', label: 'المكتبة' },
@@ -360,6 +376,9 @@ function viewAbout() {
     '<div class="page-h"><h1>عن Nilo Finishes</h1></div>' +
     '<div class="card"><p>أداة مجانية من Nilowave Studio لأصحاب التشطيبات في مصر: مكتبة خامات بأسعار محدثة وموثقة بتاريخها ومصدرها، حاسبات كميات لكل بند، وميزانيات مشاريع كاملة تصدّرها PDF أو Excel.</p>' +
     '<p class="muted">كل البيانات تُحفظ على جهازك فقط. لا تسجيل ولا خوادم.</p></div>' +
+    '<div class="card"><div class="card-h"><h3>المظهر</h3></div>' +
+    '<p class="muted" style="margin-top:0">الداكن بهوية نايلو ويف هو الافتراضي. اختر ما يريح عينك.</p>' +
+    '<select id="theme-sel" class="sel">' + THEMES.map(t => '<option value="' + t.id + '">' + t.name + '</option>').join('') + '</select></div>' +
     '<div class="card"><div class="card-h"><h3>من Nilowave Studio</h3></div><ul class="list">' +
     '<li><span class="grow">موقع الاستوديو وكل الأدوات المجانية</span><a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">nilowave.pages.dev</a></li>' +
     '<li><span class="grow">متجر القوالب والمنتجات الرقمية</span><a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></li>' +
@@ -490,6 +509,8 @@ function bind() {
     cmpSel = Array.from(document.querySelectorAll('.cmp:checked')).map(x => x.value);
     route();
   });
+  const th = $('#theme-sel');
+  if (th) { th.value = currentTheme(); th.onchange = () => { applyTheme(th.value); toast('تم تغيير المظهر'); }; }
 }
 function refreshLibrary() {
   const active = document.activeElement;
