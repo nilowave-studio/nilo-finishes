@@ -420,9 +420,9 @@ function logoLoad(file) {
 /* ---------- tools hub (grouped, collapsible) ---------- */
 const TOOL_GROUPS = [
   ['احسب وخطّط', ['wizard', 'plan2d', 'packages', 'templates', 'elecplumb', 'aclight', 'govcost', 'installment', 'rental', 'appliances', 'colors']],
-  ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure']],
-  ['أدلة ومراجع', ['labor', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
-  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'site']],
+  ['صمّم ووثّق', ['tiles', 'moodboard', 'cammeasure', 'pricelog']],
+  ['أدلة ومراجع', ['labor', 'quotecompare', 'contractors', 'deals', 'glossary', 'tips', 'faq', 'checklists', 'timeline', 'index']],
+  ['خاصّ بك على جهازك', ['favs', 'alerts', 'summary', 'ratings', 'home-record', 'contractor', 'contract', 'site', 'assistant', 'backup']],
   ['إلهام', ['styles', 'gallery']]
 ];
 function viewTools() {
@@ -489,6 +489,7 @@ function route3(h) {
   if (h.startsWith('plan-shared/')) { app.innerHTML = viewSharedPlan(h.slice(12)); return true; }
   if (typeof route6 === 'function' && route6(h)) return true;
   if (typeof route7 === 'function' && route7(h)) return true;
+  if (typeof route8 === 'function' && route8(h)) return true;
   return false;
 }
 function bind3() {
