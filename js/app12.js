@@ -32,6 +32,8 @@ const L10N_TOOLS = {
   citycmp: ['Cross-city price comparison', 'Your logged prices grouped by each supplier city - cheapest city first.'],
   profits: ['Project profits dashboard', 'All your projects: cost, value, expected profit and per-item margin.'],
   cprofile: ['Contractor profile', 'Your identity, works and client ratings in one page.'],
+  quickadd: ['Quick-code material add', 'Add a material to your project by its short code or by searching for it.'],
+  projalerts: ['Project price-rise alerts', 'Project materials that rose past your threshold since your approved snapshot.'],
   assistant: ['Smart assistant', 'Ask about any material or tool - answers instantly from your device.'],
   contract: ['Contract generator', 'A printable contracting agreement with clauses and payments from your project.'],
   quotecompare: ['Compare contractor quotes', 'Log received quotes and compare them to the published range per city.'],

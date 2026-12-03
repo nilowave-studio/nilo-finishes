@@ -8,8 +8,14 @@ const P2_TOOLS = [
   ['wall', 'جدار', 'اسحب لرسم خط جدار بطوله.'],
   ['pen', 'قلم', 'ارسم يدويًا بحرية.'],
   ['dim', 'قياس', 'اسحب بين نقطتين لقياس المسافة.'],
+  ['furn', 'أثاث', 'اسحب مستطيل قطعة الأثاث، أو اضغط لوضعها بمقاسها القياسي.'],
   ['text', 'نص', 'اضغط في مكان لكتابة ملاحظة.'],
   ['select', 'تحديد', 'اضغط على عنصر لتحديده أو اسحبه لتحريكه.']
+];
+const P2_FURN = [
+  ['سرير', 1.8, 2.1], ['كنبة', 2.2, 0.95], ['سفرة', 1.6, 1.0], ['دولاب', 1.8, 0.6],
+  ['مكتب', 1.2, 0.6], ['ترابيزة', 0.9, 0.9], ['تسريحة', 1.4, 0.5], ['ثلاجة', 0.7, 0.7],
+  ['غسالة', 0.6, 0.6], ['بوتاجاز', 0.6, 0.6]
 ];
 const P2_CELL = 26; /* px per grid cell */
 let p2 = null;      /* current plan */
@@ -49,6 +55,7 @@ function viewPlan2D() {
         '</select>' +
       '</div>' +
       '<div class="p2-tools" id="p2-tools">' + tools + '</div>' +
+      '<div id="p2-fkind-wrap" hidden style="margin-top:6px"><label class="fld"><span>نوع الأثاث</span><select id="p2-fkind" class="sel">' + P2_FURN.map((f, ix) => '<option value="' + ix + '">' + f[0] + ' (' + f[1] + '×' + f[2] + ' م)</option>').join('') + '</select></label></div>' +
       '<p class="muted" id="p2-hint" style="margin:6px 0 10px">' + P2_TOOLS[0][2] + '</p>' +
       '<div class="p2-wrap"><canvas id="p2-cv"></canvas></div>' +
       '<div class="p2-bar" style="margin-top:10px">' +
@@ -170,6 +177,15 @@ function initPlan2D() {
       ctx.fillStyle = it.t === 'wall' ? '#EAE6DA' : gold;
       ctx.font = '700 12px Cairo, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(dimLabel({ x: it.x1, y: it.y1 }, { x: it.x2, y: it.y2 }), (a.x + b.x) / 2, (a.y + b.y) / 2 - 8);
+    } else if (it.t === 'furn') {
+      const x = it.x * P2_CELL, y = it.y * P2_CELL, w = it.w * P2_CELL, h = it.h * P2_CELL;
+      ctx.fillStyle = 'rgba(234,230,218,.13)';
+      ctx.strokeStyle = selected ? selC : '#EAE6DA'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+      ctx.fillStyle = '#EAE6DA'; ctx.textAlign = 'center'; ctx.font = '700 12px Cairo, sans-serif';
+      ctx.fillText(it.label || '', x + w / 2, y + h / 2 - 2);
+      ctx.font = '11px Cairo, sans-serif'; ctx.fillStyle = '#9AA3B5';
+      ctx.fillText(p2Fmt(it.w * p2.cellM) + ' × ' + p2Fmt(it.h * p2.cellM) + ' م', x + w / 2, y + h / 2 + 14);
     } else if (it.t === 'pen') {
       ctx.strokeStyle = selected ? selC : '#EAE6DA'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.beginPath();
@@ -186,7 +202,7 @@ function initPlan2D() {
   function drawPreview() {
     const d = p2Drag, s = d.start, c = d.cur;
     ctx.save(); ctx.strokeStyle = '#e0bf72'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
-    if (p2Tool === 'room') {
+    if (p2Tool === 'room' || p2Tool === 'furn') {
       const x = Math.min(s.x, c.x), y = Math.min(s.y, c.y), w = Math.abs(c.x - s.x), h = Math.abs(c.y - s.y);
       ctx.strokeRect(x * P2_CELL, y * P2_CELL, w * P2_CELL, h * P2_CELL);
       ctx.setLineDash([]); ctx.fillStyle = '#e0bf72'; ctx.font = '700 13px Cairo, sans-serif'; ctx.textAlign = 'center';
@@ -400,6 +416,12 @@ function initPlan2D() {
           p2.items.push({ t: 'room', x: Math.min(s.x, pos.x), y: Math.min(s.y, pos.y), w, h, label: 'غرفة ' + n });
           p2Sel = p2.items.length - 1;
         } else p2Undo.pop();
+      } else if (p2Tool === 'furn') {
+        const fk = P2_FURN[+((document.getElementById('p2-fkind') || {}).value || 0)] || P2_FURN[0];
+        let fw = w, fh = h, fx = Math.min(s.x, pos.x), fy = Math.min(s.y, pos.y);
+        if (fw < 1 || fh < 1) { fw = Math.max(1, Math.round(fk[1] / p2.cellM)); fh = Math.max(1, Math.round(fk[2] / p2.cellM)); fx = s.x; fy = s.y; }
+        p2.items.push({ t: 'furn', x: fx, y: fy, w: fw, h: fh, label: fk[0] });
+        p2Sel = p2.items.length - 1;
       } else if (p2Tool === 'wall' || p2Tool === 'dim') {
         if (Math.hypot(pos.x - s.x, pos.y - s.y) >= 1) {
           p2.items.push({ t: p2Tool, x1: s.x, y1: s.y, x2: pos.x, y2: pos.y });
@@ -415,6 +437,7 @@ function initPlan2D() {
     p2Tool = b.dataset.p2tool;
     document.querySelectorAll('[data-p2tool]').forEach(x => x.classList.toggle('active', x === b));
     $('#p2-hint').textContent = P2_TOOLS.find(t => t[0] === p2Tool)[2];
+    const fw = document.getElementById('p2-fkind-wrap'); if (fw) fw.hidden = p2Tool !== 'furn';
     if (p2Tool !== 'select') { p2Sel = -1; $('#p2-del').disabled = true; draw(); }
   });
   $('#p2-undo').onclick = doUndo;
