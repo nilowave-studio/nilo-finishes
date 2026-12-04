@@ -234,3 +234,21 @@ textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px soli
 .afoot .af-tag{margin:4px 0 8px;color:var(--gold-v,#c9a24b);font-size:.66rem;letter-spacing:.2em}
 .afoot .af-by{margin:0;font-size:.72rem}
 .afoot .af-by a{color:var(--gold-v,#c9a24b);text-decoration:none}
+
+/* v1.25.8 — wet paint: strokes that follow the finger or cursor, then dry and fade */
+#nilo-paint{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+html[data-theme=light] #nilo-paint,html[data-theme=sand] #nilo-paint{opacity:.75}
+body.is-print #nilo-paint{display:none}
+html.paint-on,html.paint-on *{user-select:none;-webkit-user-select:none}
+#nilo-roller{position:fixed;left:0;top:0;width:64px;height:64px;z-index:95;pointer-events:none;
+  opacity:0;transition:opacity .16s linear;will-change:transform;transform-origin:23px 48px;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
+html.roller-live #nilo-roller{opacity:1}
+@media (pointer:fine){
+  html.roller-live,html.roller-live *{cursor:none!important}
+  html.roller-live input,html.roller-live textarea,html.roller-live select,html.roller-live [contenteditable]{cursor:auto!important}
+}
+body.is-print #nilo-roller{display:none}
+@media (prefers-reduced-motion:reduce){#nilo-roller{display:none}}
+
+@media (prefers-reduced-motion:reduce){#nilo-paint{display:none}}
