@@ -112,6 +112,9 @@ function sideFoot() {
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
     '<div class="sf-brand">Nilowave Studio<span class="sf-tag">من أرض النيل إلى العالم</span></div></div>';
 }
+function footHtml() {
+  return '<footer class="afoot"><div class="af-art" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="af-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c876" stop-opacity=".8"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".3"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="96" r="70" fill="url(#af-glow)"/><circle cx="720" cy="96" r="24" fill="#c9a24b"/><path d="M0 104C180 78 300 128 480 106S780 80 960 104S1260 130 1440 100V160H0Z" fill="#3f7d8c" opacity=".26"/><path d="M0 122C160 100 320 140 500 122S820 98 1000 120S1300 142 1440 118V160H0Z" fill="#3f7d8c" opacity=".45"/><path d="M0 138C200 118 360 152 560 138S900 116 1100 136S1340 152 1440 134V160H0Z" fill="#c9a24b" opacity=".32"/><path d="M0 150C220 134 420 162 640 152S1000 132 1200 150S1380 160 1440 148V160H0Z" fill="var(--af-base,#0b1220)"/></svg></div><div class="af-body"><span class="af-brand">' + niloMini('house', 26) + '<b>Nilo Finishes</b><small>نيلو للتشطيبات</small></span><p class="af-tag">من أرض النيل إلى العالم</p><p class="af-by">من <a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">Nilowave Studio</a> · v' + (window.NF_VERSION || '') + '</p></div></footer>';
+}
 function shell(content, active) {
   const searchLink = '<a class="nav-item' + (active === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>بحث</span></a>';
   const bottom = MOBILE_NAV.map(k => {
@@ -123,7 +126,8 @@ function shell(content, active) {
     '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Finishes</b><span class="dev-badge">قيد التطوير</span></div><span class="grow"></span>' +
     '<a class="iconbtn" href="#/search" aria-label="بحث">' + icon('search') + '</a>' +
     '<button type="button" class="iconbtn" data-act="menu" aria-label="القائمة">' + icon('menu') + '</button></header>' +
-    '<div class="content">' + content + '</div></main>' +
+    '<div class="content">' + content + footHtml() + '</div></main>' +
+
     '<nav class="tabbar">' + bottom + '</nav>' +
     '<div class="drawer-wrap" id="nf-drawer"><div class="drawer-bg" data-act="menu-close"></div><aside class="drawer">' +
     '<div class="drawer-h"><div class="brand-m">' + LOGO + '<b>Nilo Finishes</b></div><span class="grow"></span>' +
