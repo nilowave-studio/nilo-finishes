@@ -244,10 +244,8 @@ html.paint-on,html.paint-on *{user-select:none;-webkit-user-select:none}
   opacity:0;transition:opacity .16s linear;will-change:transform;transform-origin:23px 48px;
   filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
 html.roller-live #nilo-roller{opacity:1}
-@media (pointer:fine){
-  html.roller-live,html.roller-live *{cursor:none!important}
-  html.roller-live input,html.roller-live textarea,html.roller-live select,html.roller-live [contenteditable]{cursor:auto!important}
-}
+html.roller-mouse.roller-live,html.roller-mouse.roller-live *{cursor:none!important}
+html.roller-mouse.roller-live input,html.roller-mouse.roller-live textarea,html.roller-mouse.roller-live select,html.roller-mouse.roller-live [contenteditable]{cursor:auto!important}
 body.is-print #nilo-roller{display:none}
 @media (prefers-reduced-motion:reduce){#nilo-roller{display:none}}
 

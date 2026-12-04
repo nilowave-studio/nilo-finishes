@@ -241,11 +241,13 @@
   /* Mouse and pen go through pointer events. */
   window.addEventListener('pointerdown', function (e) {
     if (dead || e.pointerType === 'touch') return;
+    try { document.documentElement.classList.add('roller-mouse'); } catch (err) {}
     startStroke(e.clientX, e.clientY);
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
     if (dead || e.pointerType === 'touch') return;
+    try { document.documentElement.classList.add('roller-mouse'); } catch (err) {}
     addPoint({ x: e.clientX, y: e.clientY, t: Date.now() });
   }, { passive: true });
 
