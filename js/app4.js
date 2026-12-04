@@ -148,7 +148,7 @@ function initPlan2D() {
   function dimLabel(a, b) { return p2Fmt(p2Len(a, b)) + ' م'; }
 
   function drawItem(it, selected) {
-    const gold = '#C9A24B', selC = '#e0bf72';
+    const gold = '#C9A24B', selC = '#D4AE56';
     ctx.save();
     if (selected) { ctx.shadowColor = 'rgba(201,162,75,.9)'; ctx.shadowBlur = 10; }
     if (it.t === 'room') {
@@ -156,16 +156,16 @@ function initPlan2D() {
       ctx.strokeStyle = selected ? selC : gold; ctx.lineWidth = 2;
       const x = it.x * P2_CELL, y = it.y * P2_CELL, w = it.w * P2_CELL, h = it.h * P2_CELL;
       ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
-      ctx.fillStyle = '#EAE6DA'; ctx.textAlign = 'center';
-      ctx.font = '700 13px Cairo, sans-serif';
+      ctx.fillStyle = '#F4F1E8'; ctx.textAlign = 'center';
+      ctx.font = '700 13px 'Noto Sans Arabic', sans-serif';
       ctx.fillText(it.label || '', x + w / 2, y + h / 2 - 14);
-      ctx.font = '12px Cairo, sans-serif'; ctx.fillStyle = '#9AA3B5';
+      ctx.font = '12px 'Noto Sans Arabic', sans-serif'; ctx.fillStyle = '#93A1B8';
       ctx.fillText(p2Fmt(it.w * p2.cellM) + ' × ' + p2Fmt(it.h * p2.cellM) + ' م', x + w / 2, y + h / 2 + 4);
-      ctx.fillStyle = gold; ctx.font = '700 12px Cairo, sans-serif';
+      ctx.fillStyle = gold; ctx.font = '700 12px 'Noto Sans Arabic', sans-serif';
       ctx.fillText(p2Fmt(p2RoomArea(it)) + ' م²', x + w / 2, y + h / 2 + 22);
     } else if (it.t === 'wall' || it.t === 'dim') {
       const a = { x: it.x1 * P2_CELL, y: it.y1 * P2_CELL }, b = { x: it.x2 * P2_CELL, y: it.y2 * P2_CELL };
-      ctx.strokeStyle = it.t === 'wall' ? '#EAE6DA' : gold;
+      ctx.strokeStyle = it.t === 'wall' ? '#F4F1E8' : gold;
       ctx.lineWidth = it.t === 'wall' ? 4 : 1.5;
       if (selected) ctx.strokeStyle = selC;
       if (it.t === 'dim') ctx.setLineDash([6, 4]);
@@ -174,26 +174,26 @@ function initPlan2D() {
       if (it.t === 'dim') {
         [a, b].forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fillStyle = gold; ctx.fill(); });
       }
-      ctx.fillStyle = it.t === 'wall' ? '#EAE6DA' : gold;
-      ctx.font = '700 12px Cairo, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = it.t === 'wall' ? '#F4F1E8' : gold;
+      ctx.font = '700 12px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(dimLabel({ x: it.x1, y: it.y1 }, { x: it.x2, y: it.y2 }), (a.x + b.x) / 2, (a.y + b.y) / 2 - 8);
     } else if (it.t === 'furn') {
       const x = it.x * P2_CELL, y = it.y * P2_CELL, w = it.w * P2_CELL, h = it.h * P2_CELL;
       ctx.fillStyle = 'rgba(234,230,218,.13)';
-      ctx.strokeStyle = selected ? selC : '#EAE6DA'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = selected ? selC : '#F4F1E8'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
       ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
-      ctx.fillStyle = '#EAE6DA'; ctx.textAlign = 'center'; ctx.font = '700 12px Cairo, sans-serif';
+      ctx.fillStyle = '#F4F1E8'; ctx.textAlign = 'center'; ctx.font = '700 12px 'Noto Sans Arabic', sans-serif';
       ctx.fillText(it.label || '', x + w / 2, y + h / 2 - 2);
-      ctx.font = '11px Cairo, sans-serif'; ctx.fillStyle = '#9AA3B5';
+      ctx.font = '11px 'Noto Sans Arabic', sans-serif'; ctx.fillStyle = '#93A1B8';
       ctx.fillText(p2Fmt(it.w * p2.cellM) + ' × ' + p2Fmt(it.h * p2.cellM) + ' م', x + w / 2, y + h / 2 + 14);
     } else if (it.t === 'pen') {
-      ctx.strokeStyle = selected ? selC : '#EAE6DA'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = selected ? selC : '#F4F1E8'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.beginPath();
       it.pts.forEach((p, i) => { const px = p[0] * P2_CELL, py = p[1] * P2_CELL; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
       ctx.stroke();
     } else if (it.t === 'text') {
       ctx.fillStyle = selected ? selC : gold;
-      ctx.font = '700 14px Cairo, sans-serif'; ctx.textAlign = 'right';
+      ctx.font = '700 14px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'right';
       ctx.fillText(it.txt, it.x * P2_CELL, it.y * P2_CELL);
     }
     ctx.restore();
@@ -201,15 +201,15 @@ function initPlan2D() {
 
   function drawPreview() {
     const d = p2Drag, s = d.start, c = d.cur;
-    ctx.save(); ctx.strokeStyle = '#e0bf72'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
+    ctx.save(); ctx.strokeStyle = '#D4AE56'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2;
     if (p2Tool === 'room' || p2Tool === 'furn') {
       const x = Math.min(s.x, c.x), y = Math.min(s.y, c.y), w = Math.abs(c.x - s.x), h = Math.abs(c.y - s.y);
       ctx.strokeRect(x * P2_CELL, y * P2_CELL, w * P2_CELL, h * P2_CELL);
-      ctx.setLineDash([]); ctx.fillStyle = '#e0bf72'; ctx.font = '700 13px Cairo, sans-serif'; ctx.textAlign = 'center';
+      ctx.setLineDash([]); ctx.fillStyle = '#D4AE56'; ctx.font = '700 13px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(p2Fmt(w * p2.cellM) + ' × ' + p2Fmt(h * p2.cellM) + ' م', (x + w / 2) * P2_CELL, (y - 0.4) * P2_CELL);
     } else if (p2Tool === 'wall' || p2Tool === 'dim') {
       ctx.beginPath(); ctx.moveTo(s.x * P2_CELL, s.y * P2_CELL); ctx.lineTo(c.x * P2_CELL, c.y * P2_CELL); ctx.stroke();
-      ctx.setLineDash([]); ctx.fillStyle = '#e0bf72'; ctx.font = '700 12px Cairo, sans-serif'; ctx.textAlign = 'center';
+      ctx.setLineDash([]); ctx.fillStyle = '#D4AE56'; ctx.font = '700 12px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(dimLabel(s, c), (s.x + c.x) / 2 * P2_CELL, (s.y + c.y) / 2 * P2_CELL - 8);
     }
     ctx.restore();
@@ -353,11 +353,11 @@ function initPlan2D() {
       poly([[P[0][0], P[0][1], hz], [P[1][0], P[1][1], hz], [P[2][0], P[2][1], hz], [P[3][0], P[3][1], hz]]);
       ctx.fillStyle = 'rgba(201,162,75,.28)'; ctx.fill(); ctx.strokeStyle = '#C9A24B'; ctx.lineWidth = 1.5; ctx.stroke();
       const c = iso(r.x + r.w / 2, r.y + r.h / 2, hz);
-      ctx.fillStyle = '#EAE6DA'; ctx.font = '700 12px Cairo, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#F4F1E8'; ctx.font = '700 12px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
       ctx.fillText((r.label || '') + ' · ' + p2Fmt(p2RoomArea(r)) + ' م²', c[0], c[1] + 4);
     });
     if (!rooms.length) {
-      ctx.fillStyle = '#9AA3B5'; ctx.font = '14px Cairo, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#93A1B8'; ctx.font = '14px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('ارسم غرفًا في وضع 2D أولًا', cx, H / 2);
     }
   }

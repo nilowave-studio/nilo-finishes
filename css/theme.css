@@ -1,13 +1,17 @@
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-600-italic.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Nilo Freelance v6 theme: Nilowave shared style spec (ink/navy + gold, serif display).
    Dark theme only; light theme keeps the classic look. Self-hosted fonts, offline-safe.
    All visual rules are screen-only: print output is identical to v5. */
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+
+
+
 
 @media screen{
-[data-theme=dark]{--gold-v:#c9a24b;--gold-soft-v:#a8863c;--papyrus-v:#e8d5a3;--nile-v:#3f7d8c;--mist-v:#93a1b8;--white-v:#f4f1e8;--line-v:rgba(201,162,75,.26)}
+[data-theme=dark]{--gold-v:#c9a24b;--gold-soft-v:#a8863c;--papyrus-v:#e8d5a3;--nile-v:#3f7d8c;--mist-v:#93a1b8;--white-v:#f4f1e8;--line-v:rgba(201,162,75,.14)}
 html[data-theme=dark]{background:#0b1220}
 [data-theme=dark] body{
   background:
@@ -33,9 +37,9 @@ html[data-theme=dark]{background:#0b1220}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* keep brand + badge on one line */
 [data-theme=dark] .top .brand-m b{white-space:nowrap}
-/* serif display headlines (Latin); Arabic keeps Cairo, heavier */
-[data-theme=dark] h1,[data-theme=dark] h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em;color:var(--white-v)}
-[data-theme=dark][lang=ar] h1,[data-theme=dark][lang=ar] h2{font-family:'Cairo',sans-serif;font-weight:800}
+/* serif display headlines (Latin); Arabic keeps Noto Sans Arabic, heavier */
+[data-theme=dark] h1,[data-theme=dark] h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em;color:#F1E6CB}
+[data-theme=dark][lang=ar] h1,[data-theme=dark][lang=ar] h2{font-family:'Noto Sans Arabic',sans-serif;font-weight:700}
 [data-theme=dark] h1{font-size:30px;position:relative;padding-bottom:12px;margin-bottom:18px}
 /* small gold wave underline under section headers */
 [data-theme=dark] h1::after{
@@ -47,16 +51,16 @@ html[data-theme=dark]{background:#0b1220}
   font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;letter-spacing:.05em;
   background:linear-gradient(90deg,var(--papyrus-v),var(--gold-v));-webkit-background-clip:text;background-clip:text;color:transparent;
 }
-[data-theme=dark][lang=ar] .top .brand-m b,[data-theme=dark][lang=ar] .side .brand b,[data-theme=dark][lang=ar] .drawer .brand-m b{font-family:'Cairo',sans-serif}
+[data-theme=dark][lang=ar] .top .brand-m b,[data-theme=dark][lang=ar] .side .brand b,[data-theme=dark][lang=ar] .drawer .brand-m b{font-family:'Noto Sans Arabic',sans-serif}
 [data-theme=dark] .top{box-shadow:0 1px 0 rgba(201,162,75,.45), 0 12px 32px rgba(0,0,0,.3);background:linear-gradient(90deg,#101a30,#0e1830)}
 /* cards: 18px radius, 1px gold .26 border, ink-2 gradient, gold-tinted lift shadow */
 [data-theme=dark] .card,[data-theme=dark] .stat{
   background:linear-gradient(180deg,#101a30,#0d1729);
-  border:1px solid var(--line-v);border-radius:18px;
+  border:1px solid var(--line-v);border-radius:1.1rem;
   box-shadow:inset 0 1px 0 rgba(232,213,163,.14), 0 14px 34px rgba(3,7,18,.5), 0 4px 14px rgba(201,162,75,.06);
 }
 [data-theme=dark] .card-h h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--papyrus-v);letter-spacing:.02em}
-[data-theme=dark][lang=ar] .card-h h3{font-family:'Cairo',sans-serif;font-weight:700}
+[data-theme=dark][lang=ar] .card-h h3{font-family:'Noto Sans Arabic',sans-serif;font-weight:700}
 [data-theme=dark] .stat{border-inline-start:3px solid rgba(201,162,75,.5)}
 [data-theme=dark] .card-h b{color:var(--papyrus-v)}
 [data-theme=dark] .bar{height:8px;border-radius:6px}

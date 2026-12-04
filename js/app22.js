@@ -225,7 +225,7 @@
     }
     else if (act === 'pdf') {
       const r = calc(qe.a), w = window.open('', '_blank'); if (!w) { toast('اسمح بالنوافذ المنبثقة'); return; }
-      w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مقايسة سريعة</title><style>body{font-family:Cairo,Arial,sans-serif;padding:24px;color:#14213d}h1{color:#a8863c}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:right}.t{font-size:20px;color:#a8863c;margin:14px 0}.s{color:#667;font-size:12px}</style></head><body>' +
+      w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مقايسة سريعة</title><style>body{font-family:'Noto Sans Arabic',Arial,sans-serif;padding:24px;color:#14213d}h1{color:#a8863c}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:right}.t{font-size:20px;color:#a8863c;margin:14px 0}.s{color:#667;font-size:12px}</style></head><body>' +
         '<h1>مقايسة سريعة تقديرية</h1><p class="s">Nilo Finishes · من Nilowave Studio · ' + today() + '</p>' +
         '<p>المساحة: ' + r.area + ' م² · المستوى: ' + (LEVELS.find(l => l[0] === qe.a.level) || LEVELS[1])[1] + '</p>' +
         '<table><tr><th>البند</th><th>الكمية</th><th>التقدير (ج)</th></tr>' + r.lines.map(l => '<tr><td>' + esc(l.name) + '</td><td>' + esc(l.label) + '</td><td>' + range(l.totMin, l.totMax) + '</td></tr>').join('') + '</table>' +
