@@ -383,7 +383,11 @@ function viewProjects() {
   const chips = '<div class="tf-chips">' + [['all', 'الكل (' + store.projects.length + ')'], ['active', 'نشط'], ['done', 'مكتمل'], ['archived', 'مؤرشف']].map(f =>
     '<button type="button" class="tf-chip' + (projFilter === f[0] ? ' on' : '') + '" data-pf="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>';
   return shell(
-    '<div class="page-h"><h1>مشاريعي</h1><div class="row"><a class="btn ghost" href="#/compare">' + icon('compare', 'ic tiny') + ' قارن</a><button type="button" class="btn primary" id="p-new">' + icon('plus', 'ic tiny') + ' مشروع جديد</button></div></div>' +
+    '<div class="page-h"><h1>مشاريعي</h1><div class="row wrap"><a class="btn ghost" href="#/compare">' + icon('compare', 'ic tiny') + ' قارن</a><button type="button" class="btn primary" id="p-new">' + icon('plus', 'ic tiny') + ' مشروع جديد</button></div></div>' +
+    '<div class="card" id="p-newform" style="display:none"><label class="fld"><span>اسم المشروع الجديد</span>' +
+    '<input id="p-newname" type="text" placeholder="شقتي" value="شقتي" autocomplete="off"></label>' +
+    '<div class="row wrap" style="margin-top:10px"><button type="button" class="btn primary" id="p-create">' + icon('plus', 'ic tiny') + ' أنشئ المشروع</button>' +
+    '<button type="button" class="btn ghost" id="p-cancel">إلغاء</button></div></div>' +
     '<p class="muted">كل مشروع هو ميزانية تشطيب مستقلة بعميلها وحالتها وموقعها. من صفحة المشروع تدخل «إدارة الموقع» للمراحل والدفعات والعمال.</p>' +
     dash + chips + list, 'projects');
 }
@@ -410,7 +414,7 @@ function viewProject(id) {
   const t = projectTotals(p);
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/projects">' + icon('back', 'ic tiny') + ' مشاريعي</a>' +
-    '<div class="row">' +
+    '<div class="row wrap">' +
     '<button type="button" class="btn ghost small" id="p-pdf">' + icon('pdf', 'ic tiny') + ' PDF</button>' +
     '<a class="btn ghost small" href="#/purchase/' + p.id + '">' + icon('lib', 'ic tiny') + ' المشتريات</a>' +
     '<a class="btn ghost small" href="#/projshare/' + p.id + '">' + icon('share', 'ic tiny') + ' مشاركة</a>' +
@@ -536,13 +540,22 @@ function bind() {
   const sort = $('#sort');
   if (sort) { sort.value = libState.sort; sort.onchange = () => { libState.sort = sort.value; refreshLibrary(); }; }
   document.querySelectorAll('.tf-chip').forEach(ch => ch.onclick = () => { libState.cat = ch.dataset.cat; refreshLibrary(); });
-  const pn = $('#p-new');
-  if (pn) pn.onclick = () => {
-    const name = prompt('اسم المشروع الجديد:', 'شقتي');
-    if (!name) return;
-    const p = { id: uid(), name, created: new Date().toISOString().slice(0, 10), items: [] };
+  const pn = $('#p-new'), pnf = $('#p-newform');
+  if (pn && pnf) pn.onclick = () => {
+    pnf.style.display = '';
+    const inp = $('#p-newname');
+    if (inp) { inp.focus(); inp.select(); }
+    pnf.scrollIntoView({ block: 'center' });
+  };
+  const pcreate = $('#p-create');
+  if (pcreate) pcreate.onclick = () => {
+    const inp = $('#p-newname');
+    const name = ((inp && inp.value) || '').trim() || 'مشروعي';
+    const p = { id: uid(), name: name, created: new Date().toISOString().slice(0, 10), items: [] };
     store.projects.push(p); save(); location.hash = '#/project/' + p.id;
   };
+  const pcancel = $('#p-cancel');
+  if (pcancel && pnf) pcancel.onclick = () => { pnf.style.display = 'none'; };
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     const h = location.hash.replace(/^#\/?/, '').slice(8);
     const p = store.projects.find(x => x.id === h);
