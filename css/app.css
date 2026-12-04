@@ -403,3 +403,7 @@ body.has-update .content{padding-bottom:70px}
 .ht-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
 .ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
 .ht-steps li::marker{color:#c9a24b;font-weight:700}
+
+/* Selection colour: keep the browser default blue off the navy/gold identity */
+::selection{background:rgba(201,162,75,.38);color:#0B1220}
+::-moz-selection{background:rgba(201,162,75,.38);color:#0B1220}
