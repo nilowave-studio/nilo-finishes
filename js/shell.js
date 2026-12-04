@@ -4,7 +4,6 @@
   'use strict';
 
   var VERSION = '1.25.5';
-  window.NF_VERSION = VERSION;
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
