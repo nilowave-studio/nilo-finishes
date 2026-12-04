@@ -52,9 +52,23 @@ function viewHome() {
 }
 
 function viewMore() {
-  const items = NAV.filter(n => MOBILE_NAV.indexOf(n.route) < 0).concat([{ route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }, { route: 'search', icon: 'search', label: 'بحث' }]);
+  const items = NAV.filter(n => MOBILE_NAV.indexOf(n.route) < 0).concat([{ route: 'howto', icon: 'lib', label: 'كيفية الاستخدام' }, { route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }, { route: 'search', icon: 'search', label: 'بحث' }]);
   return shell('<div class="page-h"><h1>المزيد</h1></div><div class="cards">' + items.map(n =>
     '<a class="card click" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) + '<div><h3>' + n.label + '</h3></div></div></a>').join('') + '</div>', 'more');
+}
+
+/* ---------- how to use ---------- */
+function viewHowto() {
+  return shell('<div class="page-h"><h1>كيفية الاستخدام</h1></div>' +
+    '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-ar.jpg">' +
+    '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video></div>' +
+    '<p class="muted">فيديو قصير بلا صوت: من المكتبة إلى إضافة بند في مشروع وحساب التكلفة. أقل من نصف دقيقة.</p></div>' +
+    '<div class="card"><h3>أربع خطوات</h3><ol class="ht-steps">' +
+    '<li>افتح «المكتبة» واختر الخامة. كل خامة فيها نطاق سعر وماركات ومقاسات الوحدة.</li>' +
+    '<li>ابدأ مشروعًا جديدًا وأضف البنود: الكمية والمقاس والسعر، والتطبيق يحسب الإجمالي.</li>' +
+    '<li>استخدم الحاسبات للدهانات والسيراميك والخرسانة والألوميتال قبل ما تشتري.</li>' +
+    '<li>كل ما تحفظه يبقى على جهازك، وتقدر تصدّر المشروع CSV أو PDF للعميل.</li>' +
+    '</ol></div>', 'more');
 }
 
 /* ---------- global search ---------- */
