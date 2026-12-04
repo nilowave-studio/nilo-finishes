@@ -111,6 +111,7 @@ function sideFoot() {
   return '<div class="side-foot"><div class="sf-label">تطبيقات Nilo</div>' +
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M12 2.2v2.4M12 13.4v2.4M5.2 9h2.4M16.4 9h2.4" opacity=".5"/><path d="M3 19c1.5-1.7 3-1.7 4.5 0s3 1.7 4.5 0 3-1.7 4.5 0 3 1.7 4.5 0"/></svg>' + '<span><b>اكتب اسمك بالهيروغليفي</b><small>أداة مجانية</small></span></a>' +
     '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
     '<div class="sf-brand">Nilowave Studio<span class="sf-tag">من أرض النيل إلى العالم</span></div></div>';
 }
