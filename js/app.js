@@ -97,7 +97,9 @@ function niloMini(kind, size) {
   };
   return '<svg class="mini-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true">' + g[kind] + '<path d="M5 54c6-5 12-5 18 0s12 5 18 0 12-5 18 0" ' + S + ' opacity=".9"/></svg>';
 }
-const LOGO = niloMini('house', 34);
+
+const NILO_MARK = function (s) { return '<svg class="mini-logo" viewBox="0 0 48 48" width="' + s + '" height="' + s + '" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>'; };
+const LOGO = NILO_MARK(30);
 const NAV_ALL = NAV.concat([{ route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }]);
 function navGrouped(active, cls) {
   return NAV_GROUPS.map(g => (g[0] ? '<div class="nav-grp">' + g[0] + '</div>' : '') + g[1].map(k => {
