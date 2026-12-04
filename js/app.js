@@ -313,14 +313,18 @@ function runCalc(i) {
     store.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') +
     '<option value="__new">+ مشروع جديد</option></select>' +
     '<button type="button" class="btn primary" id="c-add">' + icon('plus', 'ic tiny') + ' أضف إلى المشروع</button></div>' +
+    '<label class="fld" id="c-newwrap" style="display:none;margin-top:8px"><span>اسم المشروع الجديد</span>' +
+    '<input id="c-newname" type="text" placeholder="شقتي" value="شقتي" autocomplete="off"></label>' +
     '<small class="note">يُحفظ البند بأسعار اليوم الاسترشادية، ويمكنك تعديل الكمية والمصنعية داخل المشروع.</small></div>';
+  const projSel = $('#c-proj'), newWrap = $('#c-newwrap');
+  if (projSel && newWrap) projSel.onchange = () => { newWrap.style.display = projSel.value === '__new' ? '' : 'none'; };
   $('#c-add').onclick = () => {
-    let pid = $('#c-proj').value;
+    let pid = projSel.value;
     if (pid === '__new') {
-      const name = prompt('اسم المشروع الجديد:', 'شقتي');
-      if (!name) return;
+      const ni = $('#c-newname');
+      const name = ((ni && ni.value) || '').trim() || 'مشروعي';
       pid = uid();
-      store.projects.push({ id: pid, name, created: new Date().toISOString().slice(0, 10), items: [] });
+      store.projects.push({ id: pid, name: name, created: new Date().toISOString().slice(0, 10), items: [] });
     }
     if (!pid) { toast('اختر مشروعًا أولًا'); return; }
     const p = store.projects.find(x => x.id === pid);
