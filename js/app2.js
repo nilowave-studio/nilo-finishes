@@ -350,6 +350,9 @@ function viewHomeRecord() {
 }
 
 /* ---------- room-by-room wizard ---------- */
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arDateLabel(d) { return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+
 const ROOM_TYPES = [
   { id: 'reception', name: 'ريسبشن', l: 5, w: 6, h: 3, points: 16, ceiling: true },
   { id: 'bedroom', name: 'غرفة نوم', l: 4, w: 4, h: 3, points: 10, ceiling: false },
@@ -399,7 +402,7 @@ function runWizard() {
     points += r.points;
     if (r.ceiling && withCeil) {} // counted below
   });
-  const p = { id: uid(), name: 'شقة بالمعالج - ' + new Date().toISOString().slice(0, 10), created: new Date().toISOString().slice(0, 10), items: [] };
+  const p = { id: uid(), name: 'شقة بالمعالج - ' + arDateLabel(new Date()), created: new Date().toISOString().slice(0, 10), items: [] };
   const push = (i, qty, label) => p.items.push({
     key: uid(), itemId: i.id, name: i.name, unit: i.unit, phase: i.phase,
     qty: +qty.toFixed(2), qtyLabel: label, min: i.min, max: i.max,
