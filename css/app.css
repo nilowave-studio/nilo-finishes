@@ -423,3 +423,6 @@ body.has-update .content{padding-bottom:70px}
 .af-policy a:hover{color:#c9a24b}
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 .afoot{padding-bottom:calc(0px + env(safe-area-inset-bottom,0px))}
+
+/* trim the app-level bottom reserve so the footer sits just above the install banner */
+.content{padding-bottom:84px}
