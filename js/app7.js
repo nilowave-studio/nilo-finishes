@@ -164,7 +164,7 @@ function cmDraw() {
   ctx.drawImage(cm.img, 0, 0, cm.W, cm.H);
   const line = (a, b, col, lbl) => {
     ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-    ctx.fillStyle = col; ctx.font = 'bold 13px 'Noto Sans Arabic', sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = col; ctx.font = 'bold 13px "Noto Sans Arabic", sans-serif'; ctx.textAlign = 'center';
     if (lbl) ctx.fillText(lbl, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 6);
   };
   if (cm.refLine) line(cm.refLine[0], cm.refLine[1], '#e74c3c', 'المرجع ' + cm.refCm + ' سم');
