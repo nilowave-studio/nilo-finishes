@@ -22,3 +22,7 @@ All user data stays on the device (localStorage). Offline-first PWA.
 
 Identity: Nilowave navy/gold. Fonts: Cairo (Arabic), Cormorant Garamond (display).
 From the land of the Nile to the world.
+
+## License
+
+Licensed under the Nilowave Studio Licence 1.0: free to use, no modification or redistribution without written permission. See [LICENSE](LICENSE).
