@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.17';
+  var VERSION = '1.25.18';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
