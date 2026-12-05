@@ -1,5 +1,5 @@
 // App version (also in sw.js CACHE and js/shell.js VERSION)
-window.NF_VERSION = '1.25.20';
+window.NF_VERSION = '1.25.21';
 /* Nilo Finishes - materials database
    Prices are indicative EGP ranges collected from published Egyptian sources,
    each item carries its own review date. Sources are named per item. */
@@ -330,13 +330,19 @@ const DISCLAIMER = 'الأسعار استرشادية من مصادر منشور
 /* Version drift guard: the number the UI shows must match the build stamp in index.html.
    Silent when they agree, never throws, never blocks. */
 (function () {
+  function check() {
+    try {
+      var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
+      if (!el) return;
+      var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
+      var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
+      if (m && shown && m[1] !== String(shown)) {
+        console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
+      }
+    } catch (e) {}
+  }
   try {
-    var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
-    if (!el) return;
-    var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
-    var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
-    if (m && shown && m[1] !== String(shown)) {
-      console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check);
+    else check();
   } catch (e) {}
 })();
