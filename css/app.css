@@ -289,6 +289,7 @@ body:has(.upd-banner) #app{padding-top:46px}
 
 /* v6: install banner + under-development badge */
 .install-banner{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.install-banner.ib-wait{display:none}
 .install-banner .ib-text{flex:1;min-width:0}
 .install-banner .ib-text b{display:block;font-size:14px}
 .install-banner .ib-text small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
