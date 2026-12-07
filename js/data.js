@@ -1,5 +1,5 @@
 // App version (also in sw.js CACHE and js/shell.js VERSION)
-window.NF_VERSION = '1.25.22';
+window.NF_VERSION = '1.25.23';
 /* Nilo Finishes - materials database
    Prices are indicative EGP ranges collected from published Egyptian sources,
    each item carries its own review date. Sources are named per item. */
@@ -50,22 +50,22 @@ const ITEMS = [
   /* ---------------- الدهانات ---------------- */
   { id: 'paint-plastic-mat', cat: 'paints', phase: 'الحوائط والدهانات', calc: 'paint',
     name: 'دهان بلاستيك مطفي داخلي', brands: ['GLC سوبر داي تون 3030', 'جوتن', 'سايبس'],
-    unit: 'عبوة 14 كجم', min: 200, max: 420, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'عبوة 14 كجم', min: 200, max: 420, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     size: 14, coverage: 8,
     desc: 'الدهان الأشهر للحوائط الداخلية. مطفي، اقتصادي، ويصلح لغرف النوم والمعيشة.' },
   { id: 'paint-acrylic-half', cat: 'paints', phase: 'الحوائط والدهانات', calc: 'paint',
     name: 'دهان أكريليك نصف لمعة', brands: ['GLC 7070 أكريليك', 'جوتن', 'كابسي'],
-    unit: 'عبوة 15 كجم', min: 751, max: 1250, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'عبوة 15 كجم', min: 751, max: 1250, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     size: 15, coverage: 8,
     desc: 'نصف لمعة قابل للغسيل، مناسب داخليًا وخارجيًا وللأماكن كثيرة الاستخدام.' },
   { id: 'paint-quarter', cat: 'paints', phase: 'الحوائط والدهانات', calc: 'paint',
     name: 'دهان ربع لمعة', brands: ['GLC ربع لمعة'],
-    unit: 'عبوة 15 كجم', min: 950, max: 1200, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'عبوة 15 كجم', min: 950, max: 1200, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     size: 15, coverage: 8,
     desc: 'لمعان خفيف أنيق للمنازل والمكاتب، أسهل في التنظيف من المطفي.' },
   { id: 'paint-exterior', cat: 'paints', phase: 'الحوائط والدهانات', calc: 'paint',
     name: 'دهان أكريليك خارجي مقاوم', brands: ['GLC أكريليك 20000'],
-    unit: 'عبوة 15 كجم', min: 1790, max: 1800, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'عبوة 15 كجم', min: 1790, max: 1800, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     size: 15, coverage: 8,
     desc: 'مقاومة عالية للعوامل الجوية، للواجهات والأسطح المعرضة للشمس والمطر.' },
   { id: 'paint-local', cat: 'paints', phase: 'الحوائط والدهانات', calc: 'paint',
@@ -86,15 +86,15 @@ const ITEMS = [
   /* ---------------- السيراميك والبورسلين ---------------- */
   { id: 'ceramic-1', cat: 'ceramic', phase: 'الأرضيات', calc: 'floor',
     name: 'سيراميك أرضيات فرز أول', brands: ['ليسيكو', 'كليوباترا', 'إينوفا'],
-    unit: 'م²', min: 80, max: 190, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'م²', min: 80, max: 190, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     desc: 'أفضل فرز: مقاسات منتظمة ولون ثابت. ميلو بيج كليوباترا 60×30 حوالي 183 ج/م² في المعارض.' },
   { id: 'ceramic-2', cat: 'ceramic', phase: 'الأرضيات', calc: 'floor',
     name: 'سيراميك أرضيات فرز ثاني', brands: ['جرانيتو', 'مارسيليا', 'اليجانت'],
-    unit: 'م²', min: 80, max: 189, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'م²', min: 80, max: 189, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     desc: 'فروق بسيطة في الفرز بسعر أقل، مناسب للغرف الداخلية.' },
   { id: 'ceramic-3', cat: 'ceramic', phase: 'الأرضيات', calc: 'floor',
     name: 'سيراميك فرز ثالث اقتصادي', brands: ['ماركات متنوعة'],
-    unit: 'م²', min: 43, max: 80, date: '3 ديسمبر 2026', src: 'بورصة البناء', est: true,
+    unit: 'م²', min: 43, max: 80, date: '7 ديسمبر 2026', src: 'بورصة البناء', est: true,
     desc: 'الأقل سعرًا. راجع الفرز والمقاسات بنفسك قبل الشراء. (سعر تقديري)' },
   { id: 'porcelain-lux', cat: 'ceramic', phase: 'الأرضيات', calc: 'floor',
     name: 'بورسلين فاخر / مقاسات كبيرة', brands: ['الجوهرة', 'بورسلين 60×120 وأكبر'],
@@ -309,19 +309,19 @@ const ITEMS = [
   /* ---------------- خامات أساسية ---------------- */
   { id: 'raw-cement', cat: 'raw', phase: 'التأسيس والمحارة', calc: 'count',
     name: 'أسمنت رمادي 42.5', brands: ['السويس', 'حلوان', 'العسكري', 'المخصوص'],
-    unit: 'طن', min: 2850, max: 3880, date: '3 ديسمبر 2026', src: 'بورصة البناء',
-    desc: 'أسمنت السويس 3880 وحلوان 3850 والعسكري 3680 ج للطن، شامل الضريبة.' },
+    unit: 'طن', min: 2850, max: 4030, date: '7 ديسمبر 2026', src: 'بورصة البناء',
+    desc: 'أسمنت السويس 3880 وحلوان 4030 والعسكري 3850 ج للطن، شامل الضريبة.' },
   { id: 'raw-gypsum', cat: 'raw', phase: 'التأسيس والمحارة', calc: 'count',
     name: 'جبس محارة', brands: ['جبسينا'],
-    unit: 'طن', min: 2100, max: 2100, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'طن', min: 2100, max: 2100, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     desc: 'جبس المحارة الأساسي قبل الدهانات.' },
   { id: 'raw-sand', cat: 'raw', phase: 'التأسيس والمحارة', calc: 'count',
     name: 'رمل', brands: ['محاجر محلية'],
-    unit: 'م³', min: 125, max: 125, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'م³', min: 125, max: 125, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     desc: 'سعر المتر المكعب للخلطات والمحارة.' },
   { id: 'raw-bricks', cat: 'raw', phase: 'التأسيس والمحارة', calc: 'count',
     name: 'طوب طفلي مثقب 24×11×6', brands: ['مصانع محلية'],
-    unit: 'ألف طوبة', min: 3100, max: 3100, date: '3 ديسمبر 2026', src: 'بورصة البناء',
+    unit: 'ألف طوبة', min: 3100, max: 3100, date: '7 ديسمبر 2026', src: 'بورصة البناء',
     desc: 'الطوب الطفلي الأشهر للمباني الداخلية.' }
 ];
 
