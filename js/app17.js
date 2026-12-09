@@ -27,7 +27,7 @@ function qaSearch() {
   const box = $('#qa-results');
   if (!q) { box.innerHTML = ''; return; }
   const ql = q.toLowerCase();
-  const hits = ITEMS.filter(i => i.name.includes(q) || i.id.toLowerCase().includes(ql)).slice(0, 6);
+  const hits = ITEMS.filter(i => i.name.includes(q) || normId(i.id).includes(normId(ql))).slice(0, 6);
   box.innerHTML = hits.length ? hits.map(qaRow).join('') : '<div class="empty">لا نتائج مطابقة.</div>';
 }
 function qaAdd(itemId, qty) {

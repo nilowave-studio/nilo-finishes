@@ -52,7 +52,16 @@ function money(n) { return fmt(n) + ' ج'; }
 function range(a, b) { return a === b ? money(a) : money(a) + ' - ' + money(b); }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function catOf(id) { return CATS.find(c => c.id === id) || CATS[0]; }
-function itemOf(id) { return ITEMS.find(i => i.id === id); }
+/* Lookup is normalised on purpose: some data ids contain a space (e.g. "granite-halaye b")
+   and data saved on a device may hold either form. The data ids are never rewritten here. */
+function normId(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s\u00a0\u200b\u200c\u200d\u200e\u200f\u202a-\u202e]+/g, ''); }
+let ITEMS_BY_NORM = null;
+function itemOf(id) {
+  const exact = ITEMS.find(i => i.id === id);
+  if (exact) return exact;
+  if (!ITEMS_BY_NORM) { ITEMS_BY_NORM = {}; ITEMS.forEach(i => { const k = normId(i.id); if (!ITEMS_BY_NORM[k]) ITEMS_BY_NORM[k] = i; }); }
+  return ITEMS_BY_NORM[normId(id)];
+}
 function num(v, d) { const n = parseFloat(v); return isNaN(n) || n < 0 ? (d || 0) : n; }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
@@ -541,7 +550,7 @@ function route() {
   else if (h === 'search') app.innerHTML = viewSearch();
   else if (h === 'more') app.innerHTML = viewMore();
   else if (h === 'library') app.innerHTML = viewLibrary();
-  else if (h.startsWith('item/')) app.innerHTML = viewItem(h.slice(5));
+  else if (h.startsWith('item/')) { let iid = h.slice(5); try { iid = decodeURIComponent(iid); } catch (e) {} app.innerHTML = viewItem(iid); }
   else if (h.startsWith('project/')) app.innerHTML = viewProject(h.slice(8));
   else if (h === 'projects') app.innerHTML = viewProjects();
   else if (h === 'compare') app.innerHTML = viewCompare();

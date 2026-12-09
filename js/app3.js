@@ -546,7 +546,7 @@ document.addEventListener('click', e => {
   else if (act === 'favdel') { store.favs = store.favs.filter(x => x !== id); save(); route(); }
   else if (act === 'favclear') { if (confirm('إفراغ قائمة المفضلة؟')) { store.favs = []; save(); route(); } }
   else if (act === 'favshare') shareLink('#/shared/' + store.favs.map(encodeURIComponent).join(','), 'قائمة خامات من Nilo Finishes');
-  else if (act === 'favimport') { (n.dataset.ids || '').split(',').forEach(x => { if (itemOf(x) && store.favs.indexOf(x) < 0) store.favs.push(x); }); save(); location.hash = '#/favs'; toast('أُضيفت إلى مفضلتك'); }
+  else if (act === 'favimport') { (n.dataset.ids || '').split(',').forEach(x => { const it = itemOf(x); if (it && store.favs.indexOf(it.id) < 0) store.favs.push(it.id); }); save(); location.hash = '#/favs'; toast('أُضيفت إلى مفضلتك'); }
   else if (act === 'share') { const i = itemOf(id); shareLink('#/item/' + id, i ? i.name : 'Nilo Finishes'); }
   else if (act === 'watch') { const i = itemOf(id); if (store.watch[id]) delete store.watch[id]; else if (i) store.watch[id] = { min: i.min, max: i.max, date: i.date }; save(); refreshExtras(id); toast(store.watch[id] ? 'تمت المتابعة' : 'أُوقفت المتابعة'); }
   else if (act === 'wadd') { const i = itemOf($('#al-item').value); if (i) { store.watch[i.id] = { min: i.min, max: i.max, date: i.date }; save(); route(); toast('تمت المتابعة'); } }
