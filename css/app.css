@@ -451,3 +451,6 @@ body.ib-on .content{padding-bottom:inherit!important}
 [data-theme=light] .tabbar{background:var(--ink)}
 .tabbar .tab{background:var(--ink)}
 .tabbar .tab.tab-home{background:var(--ink)}
+
+/* theme.css sets a 94% bar; the bar must be fully opaque */
+[data-theme=dark] .tabbar,[data-theme=light] .tabbar{background:var(--ink)!important;border-top:1px solid rgba(201,162,75,.32)!important;backdrop-filter:none!important}
