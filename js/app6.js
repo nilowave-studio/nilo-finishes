@@ -8,11 +8,30 @@ Object.assign(IC, {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.8.4 5 2.6 5 5"/>',
   wa: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .7a4.2 4.2 0 0 1-1.7-1.7l.7-1-1-2z"/>',
-  check: '<path d="M4 12.5l5 5L20 6.5"/>'
+  check: '<path d="M4 12.5l5 5L20 6.5"/>',
+  edit: '<path d="M4 20h4L20 8l-4-4L4 16z"/>'
 });
 
 /* ---------- storage ---------- */
-function s6() { storeInit(); if (!Array.isArray(store.templates)) store.templates = []; return store; }
+/* BUG-005 repair: the 100/150 m² templates stored cement in bags while the item is
+   priced per ton, so a saved project or template holds 60/90 "bags" as 60/90 tons.
+   50 kg a bag means 20 bags a ton; convert once, keep the label readable. */
+function migCement6() {
+  if (store.__migCement5) return;
+  store.__migCement5 = 1;
+  let changed = false;
+  const fix = list => (list || []).forEach(p => (p.items || []).forEach(e => {
+    if (e.itemId !== 'raw-cement' || !(e.qty > 10) || !/شيكارة/.test(e.qtyLabel || '')) return;
+    const bags = e.qty;
+    e.qty = +(bags / 20).toFixed(2);
+    e.qtyLabel = (Math.round(e.qty * 100) / 100) + ' طن أسمنت (' + Math.round(bags) + ' شيكارة × 50 كجم)';
+    changed = true;
+  }));
+  fix(store.projects);
+  fix(store.templates);
+  if (changed) save();
+}
+function s6() { storeInit(); if (!Array.isArray(store.templates)) store.templates = []; migCement6(); return store; }
 function ensureP6(p) {
   if (!p) return p;
   if (!Array.isArray(p.stages)) p.stages = [];
@@ -22,6 +41,11 @@ function ensureP6(p) {
   if (!Array.isArray(p.workers)) p.workers = [];
   if (!p.attendance) p.attendance = {};
   if (!Array.isArray(p.wagePaid)) p.wagePaid = [];
+  if (!Array.isArray(p.dayLog)) p.dayLog = [];
+  if (!Array.isArray(p.expenses)) p.expenses = [];
+  if (!Array.isArray(p.custody)) p.custody = [];
+  if (!Array.isArray(p.issues)) p.issues = [];
+  if (!Array.isArray(p.supplies)) p.supplies = [];
   if (p.client == null) p.client = '';
   if (p.clientPhone == null) p.clientPhone = '';
   if (!p.status) p.status = 'active';
@@ -42,7 +66,7 @@ const TPL_PRESETS = [
   {
     id: 'preset-100', builtin: true, name: 'شقة 100م² - تشطيب كامل', desc: 'أرضيات بورسلين ودهانات بلاستيك وسباكة وكهرباء وألوميتال وأبواب، بكميات نموذجية لشقة 100 متر.',
     items: [
-      tplEntry('raw-cement', 60, '60 شيكارة أسمنت للمحارة والتأسيسات'),
+      tplEntry('raw-cement', 3, '3 طن أسمنت (60 شيكارة × 50 كجم) للمحارة والتأسيسات'),
       tplEntry('raw-sand', 8, '8 م³ رمل'),
       tplEntry('ceramic-2', 112, '112 م² أرضيات (صافي 100 + هادر 12%)', 60, 90, 'م²', 100),
       tplEntry('ceramic-wall', 60, '60 م² سيراميك حوائط حمامين ومطبخ', 60, 90, 'م²', 60),
@@ -60,7 +84,7 @@ const TPL_PRESETS = [
   {
     id: 'preset-150', builtin: true, name: 'شقة 150م² - مستوى متوسط', desc: 'بورسلين فاخر ودهانات نص لمعة وباركيه غرفة وسباكة وكهرباء، بكميات نموذجية لشقة 150 متر.',
     items: [
-      tplEntry('raw-cement', 90, '90 شيكارة أسمنت'),
+      tplEntry('raw-cement', 4.5, '4.5 طن أسمنت (90 شيكارة × 50 كجم)'),
       tplEntry('raw-sand', 12, '12 م³ رمل'),
       tplEntry('porcelain-lux', 130, '130 م² أرضيات بورسلين (صافي 116 + هادر)', 70, 110, 'م²', 116),
       tplEntry('hdf-installed', 20, '20 م² باركيه HDF لغرفة ماستر', 40, 70, 'م²', 20),
@@ -280,7 +304,7 @@ function viewSiteWorkers(pid) {
 }
 function workerHistoryHtml(p) {
   const dates = [];
-  for (let d = 13; d >= 0; d--) dates.push(new Date(Date.now() - d * 864e5).toISOString().slice(0, 10));
+  for (let d = 13; d >= 0; d--) dates.push(localISO(new Date(Date.now() - d * 864e5)));
   if (!p.workers.length) return '';
   return '<div class="table-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>العامل</th>' +
     dates.map(d => '<th class="num"><small>' + d.slice(5) + '</small></th>').join('') + '</tr></thead><tbody>' +

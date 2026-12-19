@@ -427,3 +427,21 @@ body.has-update .content{padding-bottom:70px}
 
 /* trim the app-level bottom reserve so the footer sits just above the install banner */
 body.ib-on .content{padding-bottom:84px!important}
+
+/* ---- v1.25.28: bug-report fixes (Dec 2026) ---- */
+/* BUG-011: the global input rule made every checkbox a full-width 42px block */
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;padding:0;margin:0;accent-color:var(--gold);flex:0 0 auto}
+.crow{display:flex;align-items:center;gap:8px}
+.crow input[type=checkbox]{width:18px;height:18px;flex:0 0 18px}
+/* BUG-012: the sidebar was taller than the window with no scroll of its own */
+.side{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.side-foot{flex:none}
+/* BUG-008: quantity and labour editor inside a project row */
+.list li.item-row{flex-wrap:wrap}
+.item-edit{flex-basis:100%;width:100%;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.item-edit[hidden]{display:none}
+/* install banner: reserve its real height so it never sits over the content */
+body.ib-on .content{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:900px){body.ib-on .content{padding-bottom:120px!important}}
+/* bottom nav: keep the last block clear of the fixed tab bar on phones */
+@media(max-width:899px){.afoot{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}}

@@ -8,8 +8,8 @@ function ensure20() {
 }
 function fmt20(n) { return Math.round(n * 100) / 100; }
 function money20(n) { return Math.round(n).toLocaleString('en-US'); }
-function dayDiff20(iso) { return Math.round((new Date(iso + 'T00:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / 86400000); }
-function addMonths20(iso, m) { const d = new Date(iso + 'T00:00:00'); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 10); }
+function dayDiff20(iso) { return Math.round((new Date(iso + 'T00:00:00') - new Date(localISO() + 'T00:00:00')) / 86400000); }
+function addMonths20(iso, m) { const d = new Date(iso + 'T00:00:00'); d.setMonth(d.getMonth() + m); return localISO(d); }
 
 /* ---------- 1. aluminum windows / doors calculator ---------- */
 function viewAluminum() {
@@ -78,7 +78,7 @@ function viewMaint() {
   return pg('تذكيرات الصيانة بعد التسليم',
     '<p class="muted">أدخل تاريخ تسليم الشقة لتحصل على مواعيد فحص بعد 3 و6 و12 شهرًا مع قائمة بما يُفحص في كل موعد. الاطلاع داخل التطبيق فقط؛ لا يُرسل شيء تلقائيًا.</p>' +
     '<div class="card"><div class="two"><label class="fld"><span>الشقة / المشروع</span><input id="mt-n" list="mt-list" placeholder="اسم الشقة"><datalist id="mt-list">' + projOpts + '</datalist></label>' +
-    '<label class="fld"><span>تاريخ التسليم</span><input id="mt-d" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></label></div>' +
+    '<label class="fld"><span>تاريخ التسليم</span><input id="mt-d" type="date" value="' + localISO() + '"></label></div>' +
     '<button type="button" class="btn primary" data-q20="madd">أضف التذكيرات</button></div>' +
     (cards || '<div class="card"><p class="muted" style="margin:0">لا تذكيرات بعد.</p></div>'));
 }
@@ -171,7 +171,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'snadd') {
     const s = $('#sn-s').value.trim(), t = $('#sn-n').value.trim();
     if (!s || !t) { toast('أدخل المورد والملاحظة'); return; }
-    store.suppNotes.push({ id: 's' + Date.now().toString(36), s, r: $('#sn-r').value, t, d: new Date().toISOString().slice(0, 10) });
+    store.suppNotes.push({ id: 's' + Date.now().toString(36), s, r: $('#sn-r').value, t, d: localISO() });
     save(); $('#app').innerHTML = viewSuppNotes(); toast('سُجلت الملاحظة');
   } else if (act === 'sndel') { store.suppNotes = store.suppNotes.filter((x) => x.id !== parts[1]); save(); $('#app').innerHTML = viewSuppNotes(); }
   else if (act === 'madd') {

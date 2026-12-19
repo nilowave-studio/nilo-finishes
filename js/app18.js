@@ -19,7 +19,7 @@ function viewSupplies() {
   ensureP18(p);
   const stageOpts = (p.stages && p.stages.length ? p.stages.map(s => '<option>' + esc(s.name) + '</option>').join('') : '') + '<option>أخرى</option>';
   const t = today();
-  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  const tomorrow = localISO(new Date(Date.now() + 864e5));
   const rows = p.supplies.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((s) => {
     const ix = p.supplies.indexOf(s);
     let chip = '';
@@ -86,7 +86,7 @@ function viewClientReport() {
   if (!p) return pg('تقرير العميل الأسبوعي', '<div class="empty">أنشئ مشروعًا وسجّل يومية الموقع أولًا.</div>');
   ensureP13(p);
   const to = today();
-  const from = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+  const from = localISO(new Date(Date.now() - 6 * 864e5));
   const logs = p.dayLog.filter(l => l.date >= from && l.date <= to).sort((a, b) => a.date < b.date ? -1 : 1);
   const exps = p.expenses.filter(x => x.date >= from && x.date <= to);
   const expTotal = exps.reduce((s, x) => s + x.amount, 0);

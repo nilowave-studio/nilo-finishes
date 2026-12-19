@@ -44,25 +44,28 @@ function viewPackages() {
 function viewPurchase(pid) {
   const p = store.projects.find(x => x.id === pid);
   if (!p) { location.hash = '#/projects'; return ''; }
+  /* BUG-007: every item used to fall into "أخرى" because the lookup used the row key
+     instead of the item id. Group by execution phase, as the printed version does, and
+     show the supplier section on each line. */
   const groups = {};
   p.items.forEach((e, ix) => {
-    const it = itemOf(e.key.split('@')[0]);
-    const g = (it && CATS.find(c => c.id === it.cat) || {}).name || 'أخرى';
-    (groups[g] = groups[g] || []).push({ e: e, ix: ix });
+    const it = itemOf(e.itemId || e.key.split('@')[0]);
+    const g = (PHASES.indexOf(e.phase) >= 0 ? e.phase : 'أخرى');
+    (groups[g] = groups[g] || []).push({ e: e, ix: ix, cat: (it && CATS.find(c => c.id === it.cat) || {}).name || '' });
   });
   const boughtCount = p.items.filter(e => e.bought).length;
   const cards = Object.keys(groups).map(g => {
     const rows = groups[g].map(x => {
       const e = x.e, t = entryTotals(e);
-      return '<li><label class="crow" style="gap:8px;align-items:center"><input type="checkbox" data-q5="pubuy:' + p.id + ':' + x.ix + '"' + (e.bought ? ' checked' : '') + '>' +
-        '<div class="grow"' + (e.bought ? ' style="opacity:.55;text-decoration:line-through"' : '') + '><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + '</small></div><b>' + range(t.min, t.max) + '</b></label></li>';
+      return '<li><label class="crow"><input type="checkbox" data-q5="pubuy:' + p.id + ':' + x.ix + '"' + (e.bought ? ' checked' : '') + '>' +
+        '<div class="grow"' + (e.bought ? ' style="opacity:.55;text-decoration:line-through"' : '') + '><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + (x.cat ? ' · ' + esc(x.cat) : '') + '</small></div><b>' + range(t.min, t.max) + '</b></label></li>';
     }).join('');
     const t = groups[g].reduce((s2, x) => { const tt = entryTotals(x.e); return { min: s2.min + tt.min, max: s2.max + tt.max }; }, { min: 0, max: 0 });
     return '<div class="card"><div class="card-h"><h3>' + esc(g) + '</h3><b class="gold-t">' + range(t.min, t.max) + '</b></div><ul class="list">' + rows + '</ul></div>';
   }).join('');
   const boughtStat = p.items.length ? '<div class="stats"><div class="stat"><small>تم شراؤه</small><b>' + boughtCount + '/' + p.items.length + '</b><em>علّم ما اشتريته ليبقى محفوظًا</em></div></div>' : '';
   return shell('<div class="page-h"><a class="btn ghost small" href="#/project/' + p.id + '">' + icon('back', 'ic tiny') + ' ' + esc(p.name) + '</a><h1>قائمة المشتريات</h1></div>' +
-    '<p class="muted">بنود «' + esc(p.name) + '» مجمعة حسب قسم المورد - اطبعها أو انسخها لكل مورد.</p>' +
+    '<p class="muted">بنود «' + esc(p.name) + '» مجمعة حسب مرحلة التنفيذ - مثل النسخة المطبوعة - ومع كل بند قسم المورّد الذي تشتريه منه.</p>' +
     boughtStat +
     '<div class="row wrap" style="margin-bottom:10px"><button type="button" class="btn ghost small" data-q5="puprint:' + p.id + '">' + icon('pdf', 'ic tiny') + ' طباعة / PDF</button>' +
     '<button type="button" class="btn ghost small" data-q5="puwa:' + p.id + '">نسخ نص واتساب</button></div>' +

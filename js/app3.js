@@ -21,7 +21,14 @@ function s3() {
   if (!Array.isArray(store.quotes)) store.quotes = [];
   return store;
 }
-const today = () => new Date().toISOString().slice(0, 10);
+/* Local calendar date. toISOString() is UTC, so between midnight and 02:00 Egypt time
+   it reported yesterday (BUG-010). */
+function localISO(d) {
+  const x = d instanceof Date ? d : new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate());
+}
+const today = () => localISO();
 function mid(i) { return (i.min + i.max) / 2; }
 function pctText(p) { return (p > 0 ? '+' : '') + (Math.round(p * 10) / 10) + '%'; }
 
@@ -48,8 +55,24 @@ function setAcc(sec, open) {
 }
 
 /* ---------- small helpers ---------- */
+function backLabel(href) {
+  if (!href || href === '#/tools') return 'الأدوات';
+  const h = String(href).replace(/^#\/?/, '');
+  if (h === '') return 'الرئيسية';
+  if (h === 'projects') return 'مشاريعي';
+  if (h === 'library') return 'المكتبة';
+  if (h === 'more') return 'المزيد';
+  if (h === 'compare') return 'قارن';
+  if (h === 'search') return 'بحث';
+  if (h.startsWith('project/')) return 'المشروع';
+  if (h === 'site' || h.startsWith('site/') || h.startsWith('site-')) return 'إدارة الموقع';
+  if (h.startsWith('item/')) return 'الخامة';
+  if (h.startsWith('profits')) return 'لوحة الأرباح';
+  if (h.startsWith('purchase/')) return 'المشتريات';
+  return 'رجوع';
+}
 function pg(title, body, back) {
-  return shell('<div class="page-h"><a class="btn ghost small" href="' + (back || '#/tools') + '">' + icon('back', 'ic tiny') + ' ' + (back ? 'مفضلتي' : 'الأدوات') + '</a><h1>' + title + '</h1></div>' + body, 'tools');
+  return shell('<div class="page-h"><a class="btn ghost small" href="' + (back || '#/tools') + '">' + icon('back', 'ic tiny') + ' ' + backLabel(back) + '</a><h1>' + title + '</h1></div>' + body, 'tools');
 }
 function shareLink(hash, title) {
   const url = location.href.split('#')[0] + hash;
@@ -480,7 +503,7 @@ function viewAbout() {
     acc('about-links', 'روابطنا وتطبيقاتنا', aboutLinks(), true) +
     acc('about-founder', 'المؤسس', '<div class="card founder"><p class="kicker">المؤسس</p>' + '<p class="founder-name">محمد عبد الرحيم</p>' + '<p class="founder-bio">أنا مؤسس نايلو ويف، استوديو رقمي مستقل يطوّر أدوات عملية وكورسات منظّمة للمستقلين. يقوم منهجي على تعريف واضح لكل مشروع، وسجل واحد منظّم لسياق كل عميل، ومراجعة منهجية لكل عمل قبل تسليمه. تقدّم كورساتي هذا المنهج كما يجري في جلسات عمل حقيقية، بما فيها الحالات التي يحتاج فيها الناتج إلى تصحيح. وكل مواد نايلو ويف تسعى لأن تكون دقيقة وصريحة إزاء قدرات الأدوات التي تعلّمها وحدودها.</p>' + '<div class="founder-advisor"><p class="a-name">محمد رأفت</p><p class="a-role">مستشار ومختبِر للمسائل القانونية والمالية</p><p class="a-desc">يقدّم الاستشارة ويختبر المحتوى القانوني والمالي في حاسبات وأدوات نايلو ويف.</p></div>' + '</div>', false) +
     acc('about-theme', 'المظهر', '<p class="muted" style="margin-top:0">الداكن بهوية نايلو ويف هو الافتراضي. اختر ما يريح عينك.</p><select id="theme-sel" class="sel">' + THEMES.map(t => '<option value="' + t.id + '">' + t.name + '</option>').join('') + '</select>', false) +
-    acc('about-lang', 'اللغة', '<p class="muted" style="margin-top:0">English translates the app frame: navigation, tools list, home and common buttons. Detailed tool content and prices stay in Arabic.<br>الإنجليزية تترجم إطار التطبيق: التنقل وقائمة الأدوات والرئيسية والأزرار الشائعة، ويبقى المحتوى التفصيلي والأسعار بالعربية.</p><select id="lang-sel" class="sel"><option value="ar">العربية</option><option value="en">English</option></select>', false) +
+    acc('about-lang', 'اللغة', '<p class="muted" style="margin-top:0">English translates the whole app: navigation, the tools list, the home page, the library, materials, projects, the item calculators and the common buttons. A few long reference pages inside individual tools are still Arabic.<br>الإنجليزية تترجم التطبيق كله: التنقل وقائمة الأدوات والرئيسية والمكتبة والخامات ومشاريعي والحاسبات والأزرار الشائعة، ويتبقى بالعربية بعض الصفحات المرجعية الطويلة داخل الأدوات.</p><select id="lang-sel" class="sel"><option value="ar">العربية</option><option value="en">English</option></select>', false) +
     acc('about-data', 'بياناتك وإخلاء المسؤولية', '<p class="muted" style="margin-top:0">كل البيانات تُحفظ على جهازك فقط. لا تسجيل ولا خوادم. ويمكنك حذف كل ما حفظته الآن.</p><div class="row"><button type="button" class="btn ghost" id="nf-del-data">احذف بياناتي</button></div><small>' + esc(DISCLAIMER) + '</small>', false) +
     (window.NiloShell ? NiloShell.updatesCard() : ''), 'about');
 }

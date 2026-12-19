@@ -45,7 +45,7 @@ function viewGantt() {
     const to = new Date(start); to.setDate(to.getDate() + (cum + w) * 7);
     const left = (cum / totalWeeks * 100).toFixed(1), width = (w / totalWeeks * 100).toFixed(1);
     cum += w;
-    return '<div class="gantt-row"><div class="gantt-name' + (s2.done ? ' done' : '') + '">' + esc(s2.name) + '<small>' + from.toISOString().slice(0, 10) + ' ← ' + to.toISOString().slice(0, 10) + '</small></div>' +
+    return '<div class="gantt-row"><div class="gantt-name' + (s2.done ? ' done' : '') + '">' + esc(s2.name) + '<small>' + localISO(from) + ' ← ' + localISO(to) + '</small></div>' +
       '<div class="gantt-track"><i class="' + (s2.done ? 'g-done' : '') + '" style="inset-inline-start:' + left + '%;width:' + width + '%"></i></div></div>';
   }).join('');
   const end = new Date(start); end.setDate(end.getDate() + totalWeeks * 7);
@@ -54,7 +54,7 @@ function viewGantt() {
     '<div class="card"><div class="two"><label class="fld"><span>المشروع</span><select id="g-proj" class="sel" data-q13change="gproj">' + projOpts(p.id) + '</select></label>' +
     '<label class="fld"><span>تاريخ البداية</span><input type="date" id="g-start" value="' + esc(start) + '" data-q13change="gstart"></label></div>' +
     '<div class="stats"><div class="stat"><small>المدة الكلية</small><b>' + totalWeeks + ' أسبوع</b><em>تقريبية من مدد المراحل</em></div>' +
-    '<div class="stat"><small>التسليم المتوقع</small><b>' + end.toISOString().slice(0, 10) + '</b><em>' + p.stages.filter(s2 => s2.done).length + '/' + p.stages.length + ' مرحلة منفذة</em></div></div></div>' +
+    '<div class="stat"><small>التسليم المتوقع</small><b>' + localISO(end) + '</b><em>' + p.stages.filter(s2 => s2.done).length + '/' + p.stages.length + ' مرحلة منفذة</em></div></div></div>' +
     '<div class="card">' + rows + '<small class="note">المدد والمواعيد تقديرية تتغير بتقدم التنفيذ الفعلي.</small></div>');
 }
 

@@ -22,9 +22,9 @@ const WARR_MONTHS = {
 function warrStatus(start, months) {
   const end = new Date(start); end.setMonth(end.getMonth() + months);
   const left = Math.ceil((end - new Date()) / 86400000 / 30);
-  if (left <= 0) return { chip: '<span class="chip s-overdue">انتهى</span>', end: end.toISOString().slice(0, 10) };
-  if (left <= 2) return { chip: '<span class="chip s-partial">شارف على الانتهاء · ' + left + ' شهر</span>', end: end.toISOString().slice(0, 10) };
-  return { chip: '<span class="chip st-active">ساري · يتبقى ' + left + ' شهر</span>', end: end.toISOString().slice(0, 10) };
+  if (left <= 0) return { chip: '<span class="chip s-overdue">انتهى</span>', end: localISO(end) };
+  if (left <= 2) return { chip: '<span class="chip s-partial">شارف على الانتهاء · ' + left + ' شهر</span>', end: localISO(end) };
+  return { chip: '<span class="chip st-active">ساري · يتبقى ' + left + ' شهر</span>', end: localISO(end) };
 }
 
 /* ---------- handover + warranty tracking ---------- */

@@ -247,6 +247,58 @@ function laborUnit(i) {
   if (i.calc === 'meter') return 'متر';
   return 'م²';
 }
+/* BUG-001: every calculator field must hold a real, positive number before a result shows. */
+function calcFieldIds(i) {
+  if (i.calc === 'paint') return [['c-l', 'طول الغرفة'], ['c-w', 'العرض'], ['c-h', 'الارتفاع'], ['c-coats', 'عدد الأوجه']];
+  if (i.calc === 'floor') return [['c-l', 'طول الغرفة'], ['c-w', 'العرض'], ['c-waste', 'نسبة الهادر']];
+  if (i.calc === 'wallpaper') return [['c-perim', 'محيط الحوائط'], ['c-h', 'الارتفاع']];
+  if (i.calc === 'ceiling') return [['c-l', 'طول الغرفة'], ['c-w', 'العرض']];
+  if (i.calc === 'aluminium') return [['c-count', 'عدد الشبابيك'], ['c-ww', 'عرض الشباك'], ['c-wh', 'ارتفاع الشباك']];
+  if (i.calc === 'count' || i.calc === 'points') return [['c-count', 'العدد']];
+  if (i.calc === 'meter') return [['c-len', 'طول المطبخ']];
+  if (i.calc === 'area') return [['c-area', 'المساحة']];
+  return [];
+}
+function calcCheck(i) {
+  const bad = [];
+  calcFieldIds(i).forEach(f => {
+    const el = $('#' + f[0]);
+    if (!el) return;
+    const raw = String(el.value == null ? '' : el.value).trim();
+    if (raw === '') { bad.push([f[0], 'اكتب ' + f[1]]); return; }
+    const v = num(raw);
+    if (!isFinite(v)) { bad.push([f[0], 'اكتب رقمًا صحيحًا في ' + f[1]]); return; }
+    if (v < 0) { bad.push([f[0], f[1] + ' لا يكون بالسالب']); return; }
+    if (v === 0 && f[0] !== 'c-waste') { bad.push([f[0], f[1] + ' يجب أن يكون أكبر من صفر']); return; }
+    if (f[0] === 'c-count' && v > 5000) bad.push([f[0], 'العدد أكبر من المعتاد']);
+    if (f[0] === 'c-coats' && v > 6) bad.push([f[0], 'عدد الأوجه من 1 إلى 6']);
+    if (f[0] === 'c-waste' && v > 60) bad.push([f[0], 'نسبة الهادر حتى 60%']);
+    if (f[0] === 'c-waste' && v < 0) bad.push([f[0], 'نسبة الهادر لا تكون بالسالب']);
+  });
+  return bad;
+}
+function markFieldErrors(bad) {
+  clearFieldErrors();
+  bad.forEach(b => {
+    const el = $('#' + b[0]);
+    if (!el) return;
+    el.setAttribute('aria-invalid', 'true');
+    el.style.borderColor = 'var(--out)';
+    const msg = document.createElement('small');
+    msg.className = 'fld-err';
+    msg.textContent = b[1];
+    msg.style.color = 'var(--out)';
+    msg.style.display = 'block';
+    msg.style.marginTop = '4px';
+    if (el.parentNode) el.parentNode.appendChild(msg);
+  });
+  const first = $('#' + bad[0][0]);
+  if (first && first.focus) first.focus();
+}
+function clearFieldErrors() {
+  document.querySelectorAll('.fld-err').forEach(n => n.remove());
+  document.querySelectorAll('[aria-invalid=true]').forEach(n => { n.removeAttribute('aria-invalid'); n.style.borderColor = ''; });
+}
 function calcRun(i) {
   const v = id => num(($('#' + id) || {}).value);
   let qty = 0, qtyLabel = '', area = 0, extra = null;
@@ -326,6 +378,14 @@ function viewItem(id) {
 function runCalc(i) {
   const go = $('#c-go');
   if (go) go.onclick = () => runCalc(i);
+  const bad = calcCheck(i);
+  if (bad.length) {
+    markFieldErrors(bad);
+    const res = $('#c-result');
+    if (res) res.innerHTML = '';
+    return;
+  }
+  clearFieldErrors();
   const r = calcRun(i);
   const rows = [
     '<div class="kv"><span>الكمية المطلوبة</span><b>' + esc(r.qtyLabel) + '</b></div>',
@@ -353,7 +413,7 @@ function runCalc(i) {
       const ni = $('#c-newname');
       const name = ((ni && ni.value) || '').trim() || 'مشروعي';
       pid = uid();
-      store.projects.push({ id: pid, name: name, created: new Date().toISOString().slice(0, 10), items: [] });
+      store.projects.push({ id: pid, name: name, created: localISO(), items: [] });
     }
     if (!pid) { toast('اختر مشروعًا أولًا'); return; }
     const p = store.projects.find(x => x.id === pid);
@@ -380,6 +440,13 @@ function entryTotals(e) {
   const labMin = (e.laborBase || 0) * (e.laborMin || 0), labMax = (e.laborBase || 0) * (e.laborMax || 0);
   const ex = e.extra ? e.extra.min : 0;
   return { min: matMin + labMin + ex, max: matMax + labMax + ex };
+}
+/* The descriptive part of a saved quantity label, so editing the quantity keeps it. */
+function qtyNote(e) {
+  const raw = String(e.qtyLabel || '').trim();
+  const m = raw.match(/^[\d.,]+\s*(م²|م³|متر طولي|متر|طن|نقطة|باب|طقم|عبوة|رول|لتر)?\s*(·|—|-)?\s*/);
+  if (!m) return raw;
+  return raw.slice(m[0].length).trim();
 }
 function projectTotals(p) {
   let min = 0, max = 0;
@@ -431,11 +498,18 @@ function viewProject(id) {
     let pMin = 0, pMax = 0;
     const rows = byPhase[ph].map(e => {
       const t = entryTotals(e); pMin += t.min; pMax += t.max;
-      return '<li><div class="grow"><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + ' · ' + range(e.min, e.max) + ' / ' + esc(e.unit) +
+      return '<li class="item-row"><div class="grow"><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + ' · ' + range(e.min, e.max) + ' / ' + esc(e.unit) +
         ((e.laborMin || e.laborMax) ? ' · مصنعية ' + range(e.laborMin, e.laborMax) + '/' + esc(e.laborUnit) : '') + '</small></div>' +
         '<div style="text-align:end"><b>' + range(t.min, t.max) + '</b>' +
         '<input class="input act-cost" data-actcost="' + e.key + '" type="number" min="0" inputmode="decimal" placeholder="الفعلي" value="' + (e.actual == null ? '' : e.actual) + '"></div>' +
-        '<button type="button" class="icon-btn" data-del="' + e.key + '" title="حذف">' + icon('trash') + '</button></li>';
+        '<button type="button" class="icon-btn" data-edit="' + e.key + '" title="تعديل الكمية والمصنعية">' + icon('edit') + '</button>' +
+        '<button type="button" class="icon-btn" data-del="' + e.key + '" title="حذف">' + icon('trash') + '</button>' +
+        '<div class="item-edit" id="ie-' + e.key + '" hidden><div class="three">' +
+        '<label class="fld"><span>الكمية (' + esc(e.unit) + ')</span><input type="number" min="0" step="any" inputmode="decimal" id="ie-q-' + e.key + '" value="' + e.qty + '"></label>' +
+        '<label class="fld"><span>مصنعية أقل (ج / ' + esc(e.laborUnit || e.unit) + ')</span><input type="number" min="0" step="any" inputmode="decimal" id="ie-l1-' + e.key + '" value="' + (e.laborMin || 0) + '"></label>' +
+        '<label class="fld"><span>مصنعية أعلى (ج / ' + esc(e.laborUnit || e.unit) + ')</span><input type="number" min="0" step="any" inputmode="decimal" id="ie-l2-' + e.key + '" value="' + (e.laborMax || 0) + '"></label>' +
+        '</div><div class="row wrap"><button type="button" class="btn primary small" data-editsave="' + e.key + '">حفظ التعديل</button>' +
+        '<button type="button" class="btn ghost small" data-editcancel="' + e.key + '">إلغاء</button></div></div></li>';
     }).join('');
     html += '<div class="card"><div class="card-h"><h3>' + esc(ph) + '</h3><b class="gold-t">' + range(pMin, pMax) + '</b></div><ul class="list">' + rows + '</ul></div>';
   });
@@ -450,7 +524,12 @@ function viewProject(id) {
     '<a class="btn primary small" href="#/site/' + p.id + '">' + icon('bricks', 'ic tiny') + ' إدارة الموقع</a>' +
     '<button type="button" class="btn ghost small" id="p-csv">' + icon('xls', 'ic tiny') + ' Excel</button>' +
     '<button type="button" class="btn danger small" id="p-del">' + icon('trash', 'ic tiny') + ' حذف</button></div></div>' +
-    '<h1>' + esc(p.name) + '</h1>' +
+    '<div class="row wrap" style="gap:8px;align-items:center"><h1 style="margin:0">' + esc(p.name) + '</h1>' +
+    '<button type="button" class="btn ghost small" id="p-rename-btn">' + icon('edit', 'ic tiny') + ' تعديل الاسم</button></div>' +
+    '<div class="card" id="p-rename-wrap" style="display:none"><label class="fld"><span>اسم المشروع</span>' +
+    '<input id="p-rename" type="text" value="' + esc(p.name) + '" autocomplete="off"></label>' +
+    '<div class="row wrap" style="margin-top:8px"><button type="button" class="btn primary small" id="p-rename-save">حفظ الاسم</button>' +
+    '<button type="button" class="btn ghost small" id="p-rename-cancel">إلغاء</button></div></div>' +
     '<div class="stats"><div class="stat"><small>عدد البنود</small><b>' + p.items.length + '</b><em>في ' + phases.length + ' مراحل</em></div>' +
     '<div class="stat warn"><small>الحد الأدنى</small><b>' + money(t.min) + '</b><em>تقريبي</em></div>' +
     '<div class="stat warn"><small>الحد الأعلى</small><b>' + money(t.max) + '</b><em>تقريبي</em></div>' +
@@ -531,7 +610,7 @@ function exportPDF(p) {
     '<div class="print-stage"><div class="paper">' +
     '<div class="p-head"><div class="p-id"><div><b style="font-size:15pt">Nilo Finishes</b><br><span style="color:#6b7488">من Nilowave Studio · من أرض النيل إلى العالم</span></div></div>' +
     '<div class="p-title"><h1>ميزانية تشطيب</h1><div class="p-num">' + esc(p.name) + '</div></div></div>' +
-    '<div class="p-meta"><div>تاريخ الإنشاء: ' + esc(p.created) + '</div><div>تاريخ الطباعة: ' + new Date().toISOString().slice(0, 10) + '</div></div>' +
+    '<div class="p-meta"><div>تاريخ الإنشاء: ' + esc(p.created) + '</div><div>تاريخ الطباعة: ' + localISO() + '</div></div>' +
     '<table class="p-tbl"><thead><tr><th>البند</th><th class="n">سعر الوحدة</th><th class="n">الإجمالي</th></tr></thead><tbody>' + body + '</tbody></table>' +
     '<div class="p-tot"><div><span>الحد الأدنى التقريبي</span><b>' + money(t.min) + '</b></div>' +
     '<div><span>الحد الأعلى التقريبي</span><b>' + money(t.max) + '</b></div>' +
@@ -542,8 +621,76 @@ function exportPDF(p) {
   w.document.close();
 }
 
+/* ---------- input guard for every calculator button ---------- */
+document.addEventListener('click', function (e) {
+  const b = e.target && e.target.closest && e.target.closest('button');
+  if (!b) return;
+  const label = (b.textContent || '').trim();
+  if (!/^(احسب|Calculate)/.test(label)) return;
+  const scope = b.closest('.card') || b.closest('.acc-body') || b.closest('.content');
+  if (!scope) return;
+  if (scope.querySelector('#c-go')) return; /* the item calculator validates itself */
+  const bad = [];
+  scope.querySelectorAll('input[type=number],input[inputmode=decimal],input[inputmode=numeric]').forEach(inp => {
+    const raw = String(inp.value == null ? '' : inp.value).trim();
+    const fld = inp.closest('.fld');
+    const nameEl = fld && fld.querySelector('span');
+    const name = nameEl ? nameEl.textContent.trim() : 'هذا الحقل';
+    if (/اختياري/.test(name)) return; /* the app marks optional fields in the label */
+    if (raw === '') { bad.push([inp, 'اكتب ' + name]); return; }
+    const v = num(raw);
+    if (!isFinite(v)) { bad.push([inp, 'اكتب رقمًا صحيحًا في ' + name]); return; }
+    const min = inp.getAttribute('min'), max = inp.getAttribute('max');
+    if (min !== null && min !== '' && v < +min) { bad.push([inp, name + ' لا يقل عن ' + min]); return; }
+    if (max !== null && max !== '' && v > +max) { bad.push([inp, name + ' لا يزيد عن ' + max]); return; }
+    if (v < 0) bad.push([inp, name + ' لا يكون بالسالب']);
+  });
+  if (!bad.length) return;
+  e.preventDefault();
+  e.stopPropagation();
+  bad.forEach(x => {
+    const inp = x[0];
+    inp.style.borderColor = 'var(--out)';
+    inp.setAttribute('aria-invalid', 'true');
+    const old = inp.parentNode && inp.parentNode.querySelector('.fld-err');
+    if (old) old.remove();
+    const msg = document.createElement('small');
+    msg.className = 'fld-err';
+    msg.textContent = x[1];
+    msg.style.color = 'var(--out)';
+    msg.style.display = 'block';
+    msg.style.marginTop = '4px';
+    if (inp.parentNode) inp.parentNode.appendChild(msg);
+  });
+  if (bad[0][0].focus) bad[0][0].focus();
+}, true);
+document.addEventListener('input', function (e) {
+  const t = e.target;
+  if (!t || t.tagName !== 'INPUT') return;
+  if (t.getAttribute('aria-invalid') !== 'true') return;
+  t.removeAttribute('aria-invalid');
+  t.style.borderColor = '';
+  const msg = t.parentNode && t.parentNode.querySelector('.fld-err');
+  if (msg) msg.remove();
+});
+
 /* ---------- router ---------- */
 function route() {
+  try { routeInner(); } catch (err) { routeFail(err); }
+}
+/* A broken page used to leave the screen empty with no message (BUG-004). */
+function routeFail(err) {
+  try { console.error(err); } catch (e) {}
+  const app = $('#app');
+  if (!app) return;
+  app.innerHTML = shell('<div class="card"><div class="card-h"><h3>تعذّر فتح الصفحة</h3></div>' +
+    '<p class="muted">حدث خطأ غير متوقع أثناء عرض هذه الصفحة. بياناتك محفوظة على جهازك.</p>' +
+    '<div class="row wrap"><a class="btn primary" href="#/projects">مشاريعي</a>' +
+    '<a class="btn ghost" href="#/">الرئيسية</a>' +
+    '<button type="button" class="btn ghost" onclick="location.reload()">إعادة تحميل التطبيق</button></div></div>', '');
+  closeDrawer();
+}
+function routeInner() {
   const h = location.hash.replace(/^#\/?/, '');
   const app = $('#app');
   if (h === '') app.innerHTML = viewHome();
@@ -580,7 +727,7 @@ function bind() {
   if (pcreate) pcreate.onclick = () => {
     const inp = $('#p-newname');
     const name = ((inp && inp.value) || '').trim() || 'مشروعي';
-    const p = { id: uid(), name: name, created: new Date().toISOString().slice(0, 10), items: [] };
+    const p = { id: uid(), name: name, created: localISO(), items: [] };
     store.projects.push(p); save(); location.hash = '#/project/' + p.id;
   };
   const pcancel = $('#p-cancel');
@@ -601,6 +748,41 @@ function bind() {
       save(); location.hash = '#/projects'; toast('تم حذف المشروع');
     }
   };
+  const rn = $('#p-rename-btn'), rw = $('#p-rename-wrap');
+  if (rn && rw) {
+    rn.onclick = () => { rw.style.display = ''; const inp = $('#p-rename'); if (inp) { inp.focus(); inp.select(); } };
+    const rc = $('#p-rename-cancel');
+    if (rc) rc.onclick = () => { rw.style.display = 'none'; };
+    const rs = $('#p-rename-save');
+    if (rs) rs.onclick = () => {
+      const h2 = location.hash.replace(/^#\/?/, '').slice(8);
+      const pj = store.projects.find(x => x.id === h2);
+      const nm = (($('#p-rename') || {}).value || '').trim();
+      if (!pj) return;
+      if (!nm) { toast('اكتب اسمًا للمشروع'); return; }
+      pj.name = nm; save(); route(); toast('تم تعديل اسم المشروع');
+    };
+  }
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+    const box = $('#ie-' + b.dataset.edit); if (box) box.hidden = !box.hidden;
+  });
+  document.querySelectorAll('[data-editcancel]').forEach(b => b.onclick = () => {
+    const box = $('#ie-' + b.dataset.editcancel); if (box) box.hidden = true;
+  });
+  document.querySelectorAll('[data-editsave]').forEach(b => b.onclick = () => {
+    const h2 = location.hash.replace(/^#\/?/, '').slice(8);
+    const pj = store.projects.find(x => x.id === h2); if (!pj) return;
+    const e = pj.items.find(x => x.key === b.dataset.editsave); if (!e) return;
+    const q = num(($('#ie-q-' + e.key) || {}).value);
+    const l1 = num(($('#ie-l1-' + e.key) || {}).value);
+    const l2 = num(($('#ie-l2-' + e.key) || {}).value);
+    if (!isFinite(q) || q <= 0) { toast('اكتب كمية أكبر من صفر'); return; }
+    if (!isFinite(l1) || !isFinite(l2) || l1 < 0 || l2 < 0) { toast('اكتب مصنعية صحيحة'); return; }
+    const note = qtyNote(e);
+    e.qty = q; e.laborMin = l1; e.laborMax = l2;
+    e.qtyLabel = (Math.round(q * 100) / 100) + ' ' + (e.unit || '') + (note ? ' · ' + note : '');
+    save(); route(); toast('حُدّث البند');
+  });
   const pc = $('#p-csv');
   if (pc) pc.onclick = () => { const p = store.projects.find(x => x.id === location.hash.replace(/^#\/?/, '').slice(8)); if (p) exportCSV(p); };
   const pp = $('#p-pdf');

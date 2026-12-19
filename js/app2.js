@@ -84,6 +84,7 @@ const NAV2 = [
 ];
 
 function storeInit() {
+  if (typeof migCement6 === 'function') migCement6();
   if (!store.checks) store.checks = {};
   if (!store.homeRecords) store.homeRecords = [];
   if (!store.contractor) store.contractor = { name: '', phone: '', tagline: '' };
@@ -340,7 +341,7 @@ function viewHomeRecord() {
     '<div class="card"><div class="card-h"><h3>إضافة سجل</h3></div><div class="form"><div class="two">' +
     '<label class="fld"><span>النوع</span><select id="hr-type">' + RECORD_TYPES.map(t => '<option>' + t + '</option>').join('') + '</select></label>' +
     '<label class="fld"><span>العنوان</span><input id="hr-title" placeholder="مثال: عقد مقاول التشطيب"></label></div><div class="two">' +
-    '<label class="fld"><span>التاريخ</span><input type="date" id="hr-date" value="' + new Date().toISOString().slice(0, 10) + '"></label>' +
+    '<label class="fld"><span>التاريخ</span><input type="date" id="hr-date" value="' + localISO() + '"></label>' +
     '<label class="fld"><span>مدة الضمان (شهر) - للضمانات</span><input type="number" id="hr-warr" min="0" value="12"></label></div>' +
     '<label class="fld"><span>ملاحظة</span><input id="hr-note" placeholder="رقم هاتف المقاول، رقم الفاتورة..."></label>' +
     '<button type="button" class="btn primary" id="hr-add">' + icon('plus', 'ic tiny') + ' أضف السجل</button></div>' +
@@ -402,7 +403,7 @@ function runWizard() {
     points += r.points;
     if (r.ceiling && withCeil) {} // counted below
   });
-  const p = { id: uid(), name: 'شقة بالمعالج - ' + arDateLabel(new Date()), created: new Date().toISOString().slice(0, 10), items: [] };
+  const p = { id: uid(), name: 'شقة بالمعالج - ' + arDateLabel(new Date()), created: localISO(), items: [] };
   const push = (i, qty, label) => p.items.push({
     key: uid(), itemId: i.id, name: i.name, unit: i.unit, phase: i.phase,
     qty: +qty.toFixed(2), qtyLabel: label, min: i.min, max: i.max,
@@ -573,7 +574,7 @@ function bind2() {
   });
   document.querySelectorAll('[data-maint]').forEach(b => b.onclick = () => {
     storeInit();
-    store.checks['maint-' + b.dataset.maint] = new Date().toISOString().slice(0, 10);
+    store.checks['maint-' + b.dataset.maint] = localISO();
     save(); route(); toast('سُجلت الصيانة اليوم');
   });
   const wz = $('#wz-go'); if (wz) wz.onclick = runWizard;

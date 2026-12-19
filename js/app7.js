@@ -36,7 +36,9 @@ function viewElecPlumb() {
 function epCalc() {
   const v = id => num(($('#' + id) || {}).value);
   const area = v('ep-area');
-  const normal = v('ep-bed') * 7 + v('ep-rec') * 11 + v('ep-kit') * 9 + v('ep-bath') * 4;
+  /* BUG-002: the area is the main driver - a 100 m² flat needs about 70-90 points, as the
+     note on this screen says - and rooms and wet areas refine the count. */
+  const normal = Math.max(0, Math.round(area * 0.6 + v('ep-bed') * 4 + v('ep-rec') * 5 + v('ep-kit') * 5 + v('ep-bath') * 4));
   const heavy = v('ep-ac') + ($('#ep-heater').checked ? 1 : 0);
   const breakers = Math.max(4, Math.ceil(normal / 8) + heavy);
   const main = area < 100 ? 40 : area < 160 ? 50 : area < 220 ? 63 : 80;
