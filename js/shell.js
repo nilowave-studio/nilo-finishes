@@ -3,10 +3,11 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.29';
+  var VERSION = '1.25.30';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
+    { v: '1.25.30', d: '2026-12-19', items: ['شريط «ثبّت Nilo Finishes» بقى جزء من الصفحة فوق المحتوى بدل ما يكون عايم فوقه ويغطي البنود والقائمة الجانبية'] },
     { v: '1.25.29', d: '2026-12-19', items: ['الواجهة الإنجليزية بقت تغطي كل صفحات الأدوات كمان: النصوص اللي كانت بتفضل عربي جوه الـ78 أداة اتترجمت'] },
     { v: '1.25.28', d: '2026-12-19', items: ['إدارة الموقع تفتح مباشرة بعد التحديث (كانت صفحة فاضية بخطأ جافاسكربت)', 'قالب 100م²: 60 شيكارة أسمنت = 3 طن بدل ما كانت بتتحسب 60 طن - الميزانية نزلت من 315-472 ألف لـ153-243 ألف، والمشاريع المحفوظة القديمة اتصلحت', 'كل حاسبة بترفض المدخل الفاضي أو السالب أو النص وتوري رسالة تحت الحقل بدل نتيجة صفر', 'حاسبة الكهرباء بقت تحسب النقاط حسب مساحة الشقة (100م² = 70-90 نقطة) مش عدد الغرف بس', 'قائمة المشتريات بقت مجمعة حسب مرحلة التنفيذ زي النسخة المطبوعة', 'يمكنك تعديل الكمية والمصنعية لأي بند داخل المشروع، وتعديل اسم المشروع بعد إنشائه', 'التواريخ بقت بتوقيت الجهاز مش UTC (كانت بتسجل يوم فات من 12 لـ2 صباحًا)', 'رابط العميل مابقاش يغيّر أرقام اسم المشروع', 'زر الرجوع في الصفحات الفرعية بقى بيقول اسم الصفحة اللي هيفتحها', 'مربعات الاختيار في قائمة المشتريات رجعت صغيرة، والقائمة الجانبية بقت بتتحرك لوحدها في الشاشات القصيرة', 'شريط التثبيت وشريط التنقل السفلي مابقوش يغطوا المحتوى', 'الواجهة الإنجليزية بقت تترجم المكتبة والخامات والمشاريع والحاسبات كمان، مش التنقل بس'] },
     { v: '1.25.27', d: '2026-12-19', items: ['مراجعة أسعار الأسبوع (١٩ ديسمبر ٢٠٢٦): تصحيح مدى الأسمنت لأربع ماركات ٢٨٥٠–٤٠٣٠ ← ٣٨٥٠–٤٠٣٠؛ الجبس ٢١٠٠ ← ٢٠٥٠–٢١٠٠؛ بقية البنود المراجعة ثابتة'] },
@@ -200,8 +201,12 @@
       '<div class="ib-text"><b>ثبّت Nilo Finishes</b><small>مجانًا، يعمل دون اتصال، ولا يحتاج حسابًا.</small></div>' +
       '<button type="button" class="btn primary small" id="ib-now">تثبيت</button>' +
       '<button type="button" class="ib-x" id="ib-x" aria-label="إغلاق">×</button>';
-    document.body.appendChild(b);
-    gateBanner(b);
+    /* In-flow at the top of the page: a fixed banner sat over the content and over the
+       sidebar on short windows, whatever the bottom reserve was. */
+    b.className = 'install-banner ib-inline';
+    var host = document.querySelector('.content') || document.body;
+    host.insertBefore(b, host.firstChild);
+    document.body.classList.remove('ib-on');
     document.getElementById('ib-x').addEventListener('click', function () {
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
       hideInstallBanner();
