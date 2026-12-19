@@ -445,3 +445,9 @@ input[type=checkbox],input[type=radio]{width:auto;min-height:0;padding:0;margin:
 body.ib-on .content{padding-bottom:inherit!important}
 /* bottom nav: keep the last block clear of the fixed tab bar on phones */
 @media(max-width:899px){.afoot{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
+
+/* v1.25.31: the bottom bar must read as a solid surface, never as a window on the page */
+.tabbar{background:var(--ink);border-top:1px solid rgba(201,162,75,.3);box-shadow:0 -6px 18px rgba(0,0,0,.45);backdrop-filter:none}
+[data-theme=light] .tabbar{background:var(--ink)}
+.tabbar .tab{background:var(--ink)}
+.tabbar .tab.tab-home{background:var(--ink)}
