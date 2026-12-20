@@ -199,10 +199,43 @@ const GALLERY = [
 ];
 const GALLERY_NOTE = 'تكاليف محسوبة من أسعار المكتبة الاسترشادية بتاريخ مراجعتها، للخامات فقط بدون مصنعية إلا حيث ذُكر أنها شاملة. صور توضيحية بالهوية وليست صور مشاريع فعلية.';
 
-/* مؤشر أسعار التشطيب الأسبوعي: خط أساس 100 عند إطلاق الأداة (أول ديسمبر 2026)
-   مرجّح بمتوسط فئات: دهانات، أرضيات، ألوميتال، أبواب، صحي، خامات أساسية. */
-const PRICE_INDEX = { base: 100, baseDate: '3 ديسمبر 2026', general: 100.1, asOf: '19 ديسمبر 2026', cats: { raw: 100.9 },
-  note: 'المؤشر يقيس متوسط حركة أسعار خامات المكتبة مقارنة بتاريخ الإطلاق = 100. يتحدث مع كل مراجعة أسعار. قيمة 105 تعني ارتفاع المتوسط 5% منذ الإطلاق.' };
+/* ==== PRICE_INDEX START (owned by scripts/sync-app-data.mjs in the site repo) ==== */
+/* مؤشر أسعار التشطيب — محسوب من المكتبة نفسها، مش مكتوب بالإيد.
+   الطريقة: منتصف مدى كل بند (min+max)/2 مقسومًا على منتصفه يوم خط الأساس،
+   والمتوسط داخل كل فئة هو مؤشر الفئة، ومتوسط الفئات هو المؤشر العام.
+   خط الأساس = أول مراجعة بأسعار متحققة لكل بند (19 ديسمبر 2026). ما قبلها
+   كان تعريف بند الأسمنت نفسه متغير، فأي مقارنة بيه بتقيس تصحيح بيانات مش حركة سوق.
+   أي بند مالوش قيمة في BASE (اتضاف بعد خط الأساس) ميدخلش في الحساب. */
+const PRICE_INDEX = {
+  base: 100,
+  baseDate: '19 ديسمبر 2026',
+  asOf: '19 ديسمبر 2026',
+  BASE: {
+'paint-plastic-mat': 310,'paint-acrylic-half': 1000.5,'paint-quarter': 1075,    'paint-exterior': 1795,'paint-local': 525,'paint-imported': 1875,'paint-sealer': 419,    'ceramic-1': 135,'ceramic-2': 134.5,'ceramic-3': 61.5,'porcelain-lux': 349,    'ceramic-wall': 185,'marble-galala': 500,'marble-triesta': 606.5,'granite-aswan': 643,    'granite-halaye b': 628,'granite-ghazal': 538,'hdf-turkish': 600,'hdf-german': 800,    'hdf-installed': 975,'wallpaper-local': 950,'wallpaper-vinyl': 1850,    'wallpaper-imported': 2900,'gypsum-simple': 355,'gypsum-flat': 520,'gypsum-cove': 650,    'gypsum-moisture': 575,'gypsum-partition': 500,'al-ps-single': 2900,'al-ps-double': 3500,    'al-jumbo': 5000,'al-tango': 5500,'al-imported': 6250,'door-melamine': 6275,    'door-cpl': 6999,'door-wpc': 7250,'door-ukrainian': 7700,'door-muski-mdf': 8820,    'door-hpl': 13500,'kitchen-aluminium': 4700,'kitchen-hpl': 5150,'kitchen-pvc': 6750,    'kitchen-woodmetal': 6250,'kitchen-acrylic': 9750,'sanitary-mikavit': 4128.5,    'sanitary-ideal': 8636,'sanitary-sanipure': 10285,'sanitary-duravit': 13344,    'sanitary-roca': 30254.5,'elec-point-normal': 130,'elec-point-heavy': 250,    'light-spot': 250,'light-chandelier': 5000,'ins-bitumen': 185,'ins-cement': 200,    'ins-foam': 565,'raw-cement': 3940,'raw-gypsum': 2075,'raw-sand': 125,    'raw-bricks': 3100,  },
+  general: 100,
+  cats: {},
+  note: 'المؤشر نسبي: خط الأساس = 100 عند أول مراجعة بأسعار متحققة (19 ديسمبر 2026). محسوب من بنود المكتبة نفسها: منتصف مدى كل بند اليوم مقسومًا على منتصفه يوم خط الأساس، متوسطًا داخل كل فئة، ثم متوسطًا بين الفئات. قيمة 105 تعني ارتفاع متوسط الأسعار 5% منذ خط الأساس. بيتحدث مع كل مراجعة أسعار.'
+};
+
+(function () {
+  var sums = {}, counts = {}, catIdx = [];
+  ITEMS.forEach(function (it) {
+    var b = PRICE_INDEX.BASE[it.id];
+    if (b == null) return;
+    var mid = (it.min + it.max) / 2;
+    if (!(mid > 0) || !(b > 0)) return;
+    var r = mid / b;
+    sums[it.cat] = (sums[it.cat] || 0) + r;
+    counts[it.cat] = (counts[it.cat] || 0) + 1;
+  });
+  Object.keys(sums).forEach(function (c) {
+    var v = sums[c] / counts[c] * 100;
+    PRICE_INDEX.cats[c] = Math.round(v * 10) / 10;
+    catIdx.push(v);
+  });
+  PRICE_INDEX.general = catIdx.length ? Math.round(catIdx.reduce(function (a, b) { return a + b; }, 0) / catIdx.length * 10) / 10 : 100;
+})();
+/* ==== PRICE_INDEX END ==== */
 
 /* ألوان دهانات شائعة في الكتالوجات المصرية (تقريبية للمعاينة على الشاشة) */
 const PAINT_COLORS = [
