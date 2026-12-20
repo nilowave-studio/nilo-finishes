@@ -296,13 +296,14 @@ function viewIndex() {
   }).join('');
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>مؤشر أسعار التشطيب</h1></div>' +
+    '<div class="card"><b>نقطة بداية لسلسلة أسبوعية، مش قراءة سوق.</b><br><small>السلسلة بدأت ' + esc(PRICE_INDEX.baseDate) + '، وكل مراجعة أسبوعية بتضيف نقطة جديدة. أول أسبوعين الرقم هيفضل قريب من 100 — ده طبيعي، ومعناه بيبان لما النقاط تتراكم.</small></div>' +
     '<div class="stats"><div class="stat warn"><small>المؤشر العام</small><b>' + PRICE_INDEX.general.toFixed(1) + '</b><em>مراجعة ' + PRICE_INDEX.asOf + '</em></div>' +
-    '<div class="stat"><small>تاريخ خط الأساس</small><b style="font-size:15px">' + PRICE_INDEX.baseDate + '</b><em>إطلاق الأداة</em></div>' +
+    '<div class="stat"><small>بداية السلسلة</small><b style="font-size:15px">' + esc(PRICE_INDEX.baseDate) + '</b><em>أول مراجعة متحققة</em></div>' +
     '<div class="stat"><small>الأقسام المغطاة</small><b>' + CATS.length + '</b><em>' + ITEMS.length + ' خامة</em></div>' +
-    '<div class="stat"><small>التغير منذ الإطلاق</small><b dir="ltr">' + (PRICE_INDEX.general - 100 >= 0 ? '+' : '') + (PRICE_INDEX.general - 100).toFixed(1) + '%</b><em>منذ الإطلاق</em></div></div>' +
+    '<div class="stat"><small>التغير منذ بداية السلسلة</small><b dir="ltr">' + (PRICE_INDEX.general - 100 >= 0 ? '+' : '') + (PRICE_INDEX.general - 100).toFixed(1) + '%</b><em>من ' + esc(PRICE_INDEX.baseDate) + '</em></div></div>' +
     '<div class="card"><div class="card-h"><h3>المؤشر حسب القسم</h3></div>' +
     '<div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>القسم</th><th class="num">متوسط السعر (ج)</th><th class="num">المؤشر</th><th>آخر مراجعة</th></tr></thead><tbody>' + perCat + '</tbody></table></div></div>' +
-    '<div class="card"><small><b>المؤشر نسبي: بداية التتبع = 100 (وليس سعرًا).</b> آخر مراجعة: ' + esc(PRICE_INDEX.asOf) + '.<br>' + esc(PRICE_INDEX.note) + '</small></div>', 'tools');
+    '<div class="card"><small><b>المؤشر نسبي: نقطة البداية = 100، وليس سعرًا.</b> آخر مراجعة: ' + esc(PRICE_INDEX.asOf) + '.<br>' + esc(PRICE_INDEX.note) + '</small></div>', 'tools');
 }
 
 /* ---------- home record ---------- */
