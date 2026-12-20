@@ -214,12 +214,34 @@ const PRICE_INDEX = {
 'paint-plastic-mat': 310,'paint-acrylic-half': 1000.5,'paint-quarter': 1075,    'paint-exterior': 1795,'paint-local': 525,'paint-imported': 1875,'paint-sealer': 419,    'ceramic-1': 135,'ceramic-2': 134.5,'ceramic-3': 61.5,'porcelain-lux': 349,    'ceramic-wall': 185,'marble-galala': 500,'marble-triesta': 606.5,'granite-aswan': 643,    'granite-halaye b': 628,'granite-ghazal': 538,'hdf-turkish': 600,'hdf-german': 800,    'hdf-installed': 975,'wallpaper-local': 950,'wallpaper-vinyl': 1850,    'wallpaper-imported': 2900,'gypsum-simple': 355,'gypsum-flat': 520,'gypsum-cove': 650,    'gypsum-moisture': 575,'gypsum-partition': 500,'al-ps-single': 2900,'al-ps-double': 3500,    'al-jumbo': 5000,'al-tango': 5500,'al-imported': 6250,'door-melamine': 6275,    'door-cpl': 6999,'door-wpc': 7250,'door-ukrainian': 7700,'door-muski-mdf': 8820,    'door-hpl': 13500,'kitchen-aluminium': 4700,'kitchen-hpl': 5150,'kitchen-pvc': 6750,    'kitchen-woodmetal': 6250,'kitchen-acrylic': 9750,'sanitary-mikavit': 4128.5,    'sanitary-ideal': 8636,'sanitary-sanipure': 10285,'sanitary-duravit': 13344,    'sanitary-roca': 30254.5,'elec-point-normal': 130,'elec-point-heavy': 250,    'light-spot': 250,'light-chandelier': 5000,'ins-bitumen': 185,'ins-cement': 200,    'ins-foam': 565,'raw-cement': 3940,'raw-gypsum': 2075,'raw-sand': 125,    'raw-bricks': 3100,  },
   general: 100,
   cats: {},
-  note: 'نقطة بداية سلسلة أسبوعية: أول نقطة = 100 يوم 19 ديسمبر 2026، أول مراجعة بأسعار متحققة لكل بند. محسوب من بنود المكتبة نفسها: منتصف مدى كل بند اليوم مقسومًا على منتصفه يوم البداية، متوسطًا داخل كل فئة، ثم بين الفئات. كل مراجعة أسبوعية بتضيف نقطة، والرقم بياخد معناه مع تراكم النقاط — قيمة 105 تعني ارتفاع متوسط الأسعار 5% عن نقطة البداية.'
+  note: 'نقطة بداية سلسلة أسبوعية: أول نقطة = 100 يوم 19 ديسمبر 2026، أول مراجعة بأسعار متحققة لكل بند. محسوب من بنود المكتبة نفسها: منتصف مدى كل بند اليوم مقسومًا على منتصفه يوم البداية، متوسطًا داخل كل فئة، ثم بين الفئات. كل مراجعة أسبوعية بتضيف نقطة، والرقم بياخد معناه مع تراكم النقاط — قيمة 105 تعني ارتفاع متوسط الأسعار 5% عن نقطة البداية. المؤشر العام بيتحسب من الأقسام اللي اتأكد سعرها خلال آخر 30 يوم بس؛ القسم اللي عدّى عليه أكتر من كده بيتعلّم «لم تُراجع» وميدخلش في الحساب.'
 };
 
 (function () {
+  var AR_MONTHS = { 'يناير': 0, 'فبراير': 1, 'مارس': 2, 'أبريل': 3, 'مايو': 4, 'يونيو': 5, 'يوليو': 6, 'أغسطس': 7, 'سبتمبر': 8, 'أكتوبر': 9, 'نوفمبر': 10, 'ديسمبر': 11 };
+  /* تاريخ مراجعة البند كنص عربي ('19 ديسمبر 2026' أو 'نوفمبر 2026' أو '2026'). */
+  function reviewTime(v) {
+    if (!v) return null;
+    var t = String(v), y = (t.match(/(\d{4})/) || [])[1];
+    if (!y) return null;
+    var mon = 0, day = 1;
+    Object.keys(AR_MONTHS).forEach(function (k) { if (t.indexOf(k) >= 0) mon = AR_MONTHS[k]; });
+    var d = t.match(/^\s*(\d{1,2})(?!\d)/);
+    if (d) day = +d[1];
+    return new Date(+y, mon, day).getTime();
+  }
+  var DAY = 86400000, now = Date.now(), latest = {};
+  ITEMS.forEach(function (it) {
+    var t = reviewTime(it.date);
+    if (t && (!latest[it.cat] || t > latest[it.cat])) latest[it.cat] = t;
+  });
+  PRICE_INDEX.catAge = {};
+  Object.keys(latest).forEach(function (c) { PRICE_INDEX.catAge[c] = Math.floor((now - latest[c]) / DAY); });
+
   var sums = {}, counts = {}, catIdx = [];
   ITEMS.forEach(function (it) {
+    var age = PRICE_INDEX.catAge[it.cat];
+    if (age == null || age > 30) return; /* قسم آخر مراجعة له أقدم من ٣٠ يوم: ميدخلش في المؤشر */
     var b = PRICE_INDEX.BASE[it.id];
     if (b == null) return;
     var mid = (it.min + it.max) / 2;
@@ -234,6 +256,10 @@ const PRICE_INDEX = {
     catIdx.push(v);
   });
   PRICE_INDEX.general = catIdx.length ? Math.round(catIdx.reduce(function (a, b) { return a + b; }, 0) / catIdx.length * 10) / 10 : 100;
+  PRICE_INDEX.verifiedCats = catIdx.length;
+  PRICE_INDEX.totalCats = CATS.length;
+  PRICE_INDEX.reviewTime = reviewTime;
+  PRICE_INDEX.verifiedItems = ITEMS.filter(function (it) { var a = PRICE_INDEX.catAge[it.cat]; return a != null && a <= 30; }).length;
 })();
 /* ==== PRICE_INDEX END ==== */
 

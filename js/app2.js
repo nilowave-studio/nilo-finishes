@@ -287,22 +287,28 @@ function viewGallery() {
 
 /* ---------- price index ---------- */
 function viewIndex() {
+  const rt = PRICE_INDEX.reviewTime || (() => 0);
   const perCat = CATS.map(c => {
     const items = ITEMS.filter(i => i.cat === c.id);
     if (!items.length) return '';
+    const age = (PRICE_INDEX.catAge || {})[c.id];
+    if (age == null || age > 90) return ''; /* أقدم من ٩٠ يوم: مش في الجدول، وبيتبعت في تقرير المراجعة */
     const mid = items.reduce((a, i) => a + (i.min + i.max) / 2, 0) / items.length;
-    const latest = items.map(i => i.date).sort().pop();
-    return '<tr><td>' + esc(c.name) + '</td><td class="num">' + fmt(mid) + '</td><td class="num">' + ((PRICE_INDEX.cats && PRICE_INDEX.cats[c.id]) || 100).toFixed(1) + '</td><td><small>' + esc(latest) + '</small></td></tr>';
+    const idx = (PRICE_INDEX.cats || {})[c.id];
+    const newest = items.slice().sort((a, b) => (rt(b.date) || 0) - (rt(a.date) || 0))[0];
+    const cell = idx == null ? '<span class="muted">لم تُراجع</span>' : idx.toFixed(1);
+    return '<tr><td>' + esc(c.name) + '</td><td class="num">' + fmt(mid) + '</td><td class="num">' + cell + '</td><td><small>' + esc(newest ? newest.date : '') + '</small></td></tr>';
   }).join('');
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>مؤشر أسعار التشطيب</h1></div>' +
     '<div class="card"><b>نقطة بداية لسلسلة أسبوعية، مش قراءة سوق.</b><br><small>السلسلة بدأت ' + esc(PRICE_INDEX.baseDate) + '، وكل مراجعة أسبوعية بتضيف نقطة جديدة. أول أسبوعين الرقم هيفضل قريب من 100 — ده طبيعي، ومعناه بيبان لما النقاط تتراكم.</small></div>' +
     '<div class="stats"><div class="stat warn"><small>المؤشر العام</small><b>' + PRICE_INDEX.general.toFixed(1) + '</b><em>مراجعة ' + PRICE_INDEX.asOf + '</em></div>' +
     '<div class="stat"><small>بداية السلسلة</small><b style="font-size:15px">' + esc(PRICE_INDEX.baseDate) + '</b><em>أول مراجعة متحققة</em></div>' +
-    '<div class="stat"><small>الأقسام المغطاة</small><b>' + CATS.length + '</b><em>' + ITEMS.length + ' خامة</em></div>' +
+    '<div class="stat"><small>الأقسام المتحققة</small><b dir="ltr">' + PRICE_INDEX.verifiedCats + ' / ' + PRICE_INDEX.totalCats + '</b><em>' + PRICE_INDEX.verifiedItems + ' من ' + ITEMS.length + ' خامة</em></div>' +
     '<div class="stat"><small>التغير منذ بداية السلسلة</small><b dir="ltr">' + (PRICE_INDEX.general - 100 >= 0 ? '+' : '') + (PRICE_INDEX.general - 100).toFixed(1) + '%</b><em>من ' + esc(PRICE_INDEX.baseDate) + '</em></div></div>' +
     '<div class="card"><div class="card-h"><h3>المؤشر حسب القسم</h3></div>' +
-    '<div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>القسم</th><th class="num">متوسط السعر (ج)</th><th class="num">المؤشر</th><th>آخر مراجعة</th></tr></thead><tbody>' + perCat + '</tbody></table></div></div>' +
+    '<div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>القسم</th><th class="num">متوسط السعر (ج)</th><th class="num">المؤشر</th><th>آخر مراجعة</th></tr></thead><tbody>' + perCat + '</tbody></table></div>' +
+    '<small class="muted">الجدول فيه الأقسام اللي آخر مراجعة ليها خلال ٩٠ يوم. «لم تُراجع» = عدّى عليها أكتر من ٣٠ يوم، فمش داخلة في المؤشر العام. الأقسام الأقدم من ٩٠ يوم اتشالت من الجدول لحد ما تتحدث.</small></div>' +
     '<div class="card"><small><b>المؤشر نسبي: نقطة البداية = 100، وليس سعرًا.</b> آخر مراجعة: ' + esc(PRICE_INDEX.asOf) + '.<br>' + esc(PRICE_INDEX.note) + '</small></div>', 'tools');
 }
 
